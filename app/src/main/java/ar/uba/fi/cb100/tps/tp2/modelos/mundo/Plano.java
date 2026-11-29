@@ -98,6 +98,19 @@ public class Plano {
         return this.grilla[posicion.fila()][posicion.columna()].esTransitable();
     }
 
+    //Tiene en cuenta la celda, no solo tiene en cuenta el terreno sino tambíen lo que hay encima
+    private boolean puedeAlojarConexion(Posicion posicion) {
+        Celda celda = this.celda(posicion);
+        return celda.terreno().esLibreParaConexion()
+                && celda.estaVacia()
+                && !posicion.equals(this.posicionEntrada);
+    }
+
+    /**
+     * Busca una celda libre coincidente entre este plano y otro plano dado. Una celda libre coincidente es aquella que es transitable y está vacía en ambos planos.
+     * Si no se encuentra ninguna celda libre coincidente, se intentará abrir una pared en uno de los planos para crear una celda libre coincidente.
+     * @param otroPlano el otro plano con el cual buscar la celda libre coincidente
+     */
     public List<Posicion> buscarCeldaLibreCoincidente(Plano otroPlano) {
         int filas = cantidadFilas();
         int columnas = cantidadColumna();
@@ -107,25 +120,23 @@ public class Plano {
 
         List<Posicion> posiciones = new ArrayList<>();
 
-        for (int f = 1; f < filas - 1; f++) {
+       for (int f = 1; f < filas - 1; f++) {
             for (int c = 1; c < columnas - 1; c++) {
                 Posicion posicion = new Posicion(f, c);
 
-                Terreno terrenoOrigen = terreno(posicion);
-                Terreno terrenoDestino = otroPlano.terreno(posicion);
+                boolean libreAqui = this.puedeAlojarConexion(posicion);
+                boolean libreAlla = otroPlano.puedeAlojarConexion(posicion);
 
-                if (terrenoOrigen.esLibreParaConexion() && terrenoDestino.esLibreParaConexion()) {
-                    posiciones.add(posicion);  //si en ambos planos la posicion esta libre, lo devuelve
+                if (libreAqui && libreAlla) {
+                    posiciones.add(posicion);
                 }
 
-                if (posicionFallback == null) { //guarda el primer candidata a romper pared si no lo hay.
-                    if (terrenoOrigen.esLibreParaConexion() && terrenoDestino == Terreno.PARED) {
-                        posicionFallback = posicion;
-                        planoAAbrir = otroPlano; //otro plano
-                    } else if (terrenoDestino.esLibreParaConexion() && terrenoOrigen == Terreno.PARED) {
-                        posicionFallback = posicion;
-                        planoAAbrir = this; //plano actual
-                    }
+                if (libreAqui && otroPlano.esParedVacia(posicion)) {
+                    posicionFallback = posicion;
+                    planoAAbrir = otroPlano;
+                } else if (libreAlla && this.esParedVacia(posicion)) {
+                    posicionFallback = posicion;
+                    planoAAbrir = this;
                 }
             }
         }
@@ -146,6 +157,10 @@ public class Plano {
         this.grilla[posicion.fila()][posicion.columna()].cambiarTerreno(terreno);
     }
 
+    /**
+     * Obtiene las posiciones candidatas para colocar un pasillo en el borde izquierdo del plano.
+     * @return una lista de posiciones candidatas en el borde izquierdo del plano
+     */
     public List<Posicion> obtenerCandidatoBordeIzquierdo() {
         List<Posicion> candidatas = new ArrayList<>(); //se utiliza una lista para elegir una al azar y que no sea siempre la superior izquierda/derecha
         int filas = cantidadFilas();
@@ -157,6 +172,10 @@ public class Plano {
         return candidatas;
     }
 
+    /**
+     * Obtiene las posiciones candidatas para colocar un pasillo en el borde derecho del plano.
+     * @return una lista de posiciones candidatas en el borde derecho del plano
+     */
     public List<Posicion> obtenerCandidatoBordeDerecho() {
         List<Posicion> candidatas = new ArrayList<>();
         int filas = cantidadFilas();
@@ -170,7 +189,8 @@ public class Plano {
             for (int f = 1; f < filas - 1; f++) {
                 Posicion posBorde = new Posicion(f, colDerecha);
                 Posicion posInterior = new Posicion(f, colDerecha - 1);
-                if (terreno(posBorde) != Terreno.PASILLO && terreno(posBorde) != Terreno.ESCALERA) {
+                if (terreno(posBorde) != Terreno.PASILLO && terreno(posBorde) != Terreno.ESCALERA
+                        && esParedVacia(posInterior)) {
                     cambiarTerreno(posInterior, Terreno.PISO);
                     candidatas.add(posBorde);
                 }
@@ -180,15 +200,30 @@ public class Plano {
         return candidatas;
     }
 
+    /**
+     * Indica si la celda en la posición dada es una pared vacía (sin contenido).
+     * @param posicion la posición a verificar
+     * @return true si la celda es una pared vacía, false en caso contrario
+     */
+    private boolean esParedVacia(Posicion posicion) {
+        Celda celda = this.celda(posicion);
+        return celda.terreno() == Terreno.PARED && celda.estaVacia();
+    }
+
+    /**
+     * Carga una posición candidata al borde del plano.
+     * @param posicionBorde posición del borde
+     * @param posicionInterior posición interior
+     * @param candidatas lista de posiciones candidatas
+     */
     private void cargarCandidataBorde(Posicion posicionBorde, Posicion posicionInterior, List<Posicion> candidatas) {
-        Terreno terrenoInterior = terreno(posicionInterior);
+        Celda interior = celda(posicionInterior);
         Terreno terrenoBorde = terreno(posicionBorde);
 
-        boolean bordeDisponible = (terrenoBorde != Terreno.PASILLO && terrenoBorde != Terreno.ESCALERA);
-        boolean interiorTransitable = terrenoInterior.esTransitable() && terrenoInterior != Terreno.PARED;
+        boolean bordeDisponible = terrenoBorde != Terreno.PASILLO && terrenoBorde != Terreno.ESCALERA;
+        boolean interiorLibre = interior.terreno().esTransitable() && interior.estaVacia();
 
-        //la celda de borde debe estar libre (no tener otra conexión previa) y la celda interior contigua debe ser transitable (no ser pared)
-        if (bordeDisponible && interiorTransitable) {
+        if (bordeDisponible && interiorLibre) {
             candidatas.add(posicionBorde);
         }
     }

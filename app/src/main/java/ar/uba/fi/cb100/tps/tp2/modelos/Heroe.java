@@ -1,11 +1,14 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
-public class Heroe {
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
+
+public class Heroe implements Entidad {
     private int energia;
     private Posicion posicionActual;
     private final Inventario inventario = new Inventario();
     private int puntos = 0;
     private final EfectosActivos efectosActivos = new EfectosActivos();
+    public static char SIMBOLO = 'E';
 
     public Heroe(Posicion pos, int energiaInicial) {
         if (energiaInicial <= 0) {
@@ -66,4 +69,10 @@ public class Heroe {
         this.posicionActual = posicion;
     }
 
+    //El símbolo por defecto 
+    @Override
+    public char simbolo() { return SIMBOLO; }
+
+    @Override
+    public boolean permitePaso() { return true; }
 }

@@ -18,7 +18,7 @@ public class Partida {
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
         this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
-        this.planoActual.celda(this.planoActual.posicionEntrada()).cargarContenido(Entidad.HEROE); //se carga la celda con el heroe
+        this.planoActual.celda(this.planoActual.posicionEntrada()).cargarContenido(this.heroe); //se carga la celda con el heroe
         this.victoria = false;
     }
 
@@ -62,7 +62,7 @@ public class Partida {
         celdaActual.vaciarContenido(); //se saca al heroe de la celda
 
         heroe.movimiento(direccion); //se mueve al heroe
-        celdaDestino.cargarContenido(Entidad.HEROE);
+        celdaDestino.cargarContenido(this.heroe);
 
 //        int costo = this.heroe.efectos().costoDe(terreno);
         this.heroe.quitarEnergia(terreno.costoEnergia()/*costo*/); //se quita la energia
@@ -84,7 +84,7 @@ public class Partida {
                 this.planoActual.celda(posicionDestino).vaciarContenido(); //se saca al heroe de la celda de pasillo y escalera, porque se transporta al otro plano
                 this.planoActual = planoDestino;
                 this.heroe.cambiarDePlano(posicionPlanoDestino);
-                this.planoActual.celda(posicionPlanoDestino).cargarContenido(Entidad.HEROE); //Se carga el heroe en la celda, asi se puede visualizar en la consola.
+                this.planoActual.celda(posicionPlanoDestino).cargarContenido(this.heroe); //Se carga el heroe en la celda, asi se puede visualizar en la consola.
             }
         }
 
