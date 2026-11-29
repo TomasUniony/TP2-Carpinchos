@@ -1,10 +1,15 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
+import java.util.Scanner;
+
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
+import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
@@ -13,8 +18,12 @@ public class Partida {
     private final Heroe heroe;
     private Plano planoActual;
     private boolean victoria;
+    private final Agenda agenda;
+    private long pasos;
 
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
+        this.agenda = new Agenda();
+        this.pasos = 0;
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
         this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
@@ -25,6 +34,53 @@ public class Partida {
     public boolean finalizada() {
         return this.victoria || !this.heroe.tieneEnergia();
     };
+    
+    /**
+     * Avanza un paso en la partida.
+     * @param pasos Cantidad de pasos a avanzar.
+     */
+    private void avanzarPaso() {
+        this.pasos++;
+        this.agenda.ejecutarHasta(this.pasos);
+    }
+
+
+    /**
+     * Usa un item del inventario. Si el heroe no lo tiene, no pasa nada. Si lo tiene cuenta como paso
+     * @param item item a usar
+     */
+    public void usarItem(Item item) {
+        if (!this.heroe.getInventario().quitar(item)) {
+            return;
+        }
+        this.avanzarPaso();
+        item.usar(this.heroe, this.agenda);
+    }
+
+    private static void menuInventario(Scanner scanner, Partida partida) {
+        Inventario inventario = partida.heroe().getInventario();
+        List<Item> items = inventario.itemsOrdenados();
+
+        VistaConsola.imprimirInventarioNumerado(items, inventario);
+        if (items.isEmpty()) {
+            return;
+        }
+
+        System.out.print("Numero de item a usar (0 para volver): ");
+        try {
+            int eleccion = Integer.parseInt(scanner.nextLine().trim());
+            if (eleccion == 0) {
+                return;
+            }
+            if (eleccion < 1 || eleccion > items.size()) {
+                System.out.println("Numero invalido.");
+                return;
+            }
+            partida.usarItem(items.get(eleccion - 1));
+        } catch (NumberFormatException e) {
+            System.out.println("Entrada invalida.");
+        }
+    }
 
     public void ejecutarTurno(String entrada) {
         if(entrada.length() != 1) { //solo se acepta un caracter de entrada
@@ -59,6 +115,7 @@ public class Partida {
             celdaDestino.vaciarContenido();
         }
 
+        this.avanzarPaso(); //se verifica el movimiento -> avanza el paso
         celdaActual.vaciarContenido(); //se saca al heroe de la celda
 
         heroe.movimiento(direccion); //se mueve al heroe

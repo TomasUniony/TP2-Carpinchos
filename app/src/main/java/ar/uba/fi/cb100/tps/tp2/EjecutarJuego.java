@@ -10,6 +10,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Partida;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.VistaConsola;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
+import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 
 public class EjecutarJuego {
 
@@ -38,7 +39,8 @@ public class EjecutarJuego {
             Heroe heroe = partida.heroe();
 
             VistaConsola.imprimirTablero(planoActual, heroe.posicion(), heroe.energia()); //se imprime la vista por consola
-
+            VistaConsola.imprimirInventario(heroe.getInventario().getInventarioOrdenado());
+            
             System.out.println("\nIngrese movimiento (w: arriba, s: abajo, a: izquierda, d: derecha): ");
 
             String entrada = scanner.nextLine().trim().toLowerCase(); //el usuario escribe la entrada
