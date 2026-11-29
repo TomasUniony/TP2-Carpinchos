@@ -90,8 +90,7 @@ public class Plano {
         int filas = cantidadFilas();
         int columnas = cantidadColumna();
 
-        Posicion posicionFallback = null;
-        Plano planoAAbrir = null; // Guarda la referencia del plano donde habrá que romper la pared
+        Posicion posicionFallback = null;// Guarda la referencia del plano donde habrá que romper la pared
 
         List<Posicion> posiciones = new ArrayList<>();
 
@@ -102,18 +101,15 @@ public class Plano {
                 Terreno terrenoOrigen = terreno(posicion);
                 Terreno terrenoDestino = otroPlano.terreno(posicion);
 
-                if (terrenoOrigen.esLibreParaConexion() && terrenoDestino.esLibreParaConexion()) {
+                boolean origenLibre = terrenoOrigen.esLibreParaConexion();
+                boolean destinoLibre = terrenoDestino.esLibreParaConexion();
+
+                if (origenLibre && destinoLibre) {
                     posiciones.add(posicion);  //si en ambos planos la posicion esta libre, lo devuelve
                 }
 
-                if (posicionFallback == null) { //guarda el primer candidata a romper pared si no lo hay.
-                    if (terrenoOrigen.esLibreParaConexion() && terrenoDestino == Terreno.PARED) {
-                        posicionFallback = posicion;
-                        planoAAbrir = otroPlano; //otro plano
-                    } else if (terrenoDestino.esLibreParaConexion() && terrenoOrigen == Terreno.PARED) {
-                        posicionFallback = posicion;
-                        planoAAbrir = this; //plano actual
-                    }
+                if (posicionFallback == null && (origenLibre && terrenoDestino == Terreno.PARED || destinoLibre && terrenoOrigen == Terreno.PARED)) {
+                    posicionFallback = posicion;
                 }
             }
         }
@@ -121,10 +117,13 @@ public class Plano {
         if (!posiciones.isEmpty()) {
             return posiciones;
         } else if (posicionFallback != null) { //si se encontro una celda libre, se rompe pared del plano a abrir y se devuelve la posicion
-            planoAAbrir.cambiarTerreno(posicionFallback, Terreno.PISO); //la lista tiene una sola posicion.
-            posiciones.add(posicionFallback);
-
-            return posiciones;
+            if (terreno(posicionFallback) == Terreno.PARED) {
+                cambiarTerreno(posicionFallback, Terreno.PISO);
+            }
+            if (otroPlano.terreno(posicionFallback) == Terreno.PARED) {
+                otroPlano.cambiarTerreno(posicionFallback, Terreno.PISO);
+            }
+            return List.of(posicionFallback);
         }
 
         throw new IllegalStateException("No fue posible encontrar ni abrir una celda coincidente entre los dos planos.");
@@ -134,51 +133,32 @@ public class Plano {
         this.grilla[posicion.fila()][posicion.columna()].cambiarTerreno(terreno);
     }
 
-    public List<Posicion> obtenerCandidatoBordeIzquierdo() {
-        List<Posicion> candidatas = new ArrayList<>(); //se utiliza una lista para elegir una al azar y que no sea siempre la superior izquierda/derecha
-        int filas = cantidadFilas();
-
-        for (int f = 1; f < filas - 1; f++) {
-            cargarCandidataBorde(new Posicion(f, 0), new Posicion(f, 1), candidatas);
-        }
-
-        return candidatas;
+    public List<Posicion> obtenerCandidatosBordeIzquierdo() {
+        return obtenerCandidatosBorde(0, 1);
     }
 
-    public List<Posicion> obtenerCandidatoBordeDerecho() {
+    public List<Posicion> obtenerCandidatosBordeDerecho() {
+        return obtenerCandidatosBorde(cantidadColumna() - 1, cantidadColumna() - 2);
+    }
+
+    private List<Posicion> obtenerCandidatosBorde(int colBorde, int colInterior) { //busca los candidatos que son aptos para el borde en el que se encuentra
         List<Posicion> candidatas = new ArrayList<>();
         int filas = cantidadFilas();
-        int colDerecha = cantidadColumna() - 1;
 
         for (int f = 1; f < filas - 1; f++) {
-            cargarCandidataBorde(new Posicion(f, colDerecha), new Posicion(f, colDerecha - 1), candidatas);
-        }
+            Posicion posBorde = new Posicion(f, colBorde);
+            Posicion posInterior = new Posicion(f, colInterior);
 
-        if (candidatas.isEmpty()) {
-            for (int f = 1; f < filas - 1; f++) {
-                Posicion posBorde = new Posicion(f, colDerecha);
-                Posicion posInterior = new Posicion(f, colDerecha - 1);
-                if (terreno(posBorde) != Terreno.PASILLO && terreno(posBorde) != Terreno.ESCALERA) {
-                    cambiarTerreno(posInterior, Terreno.PISO);
-                    candidatas.add(posBorde);
-                }
+            if (esAptaParaPasillo(posBorde, posInterior)) {
+                candidatas.add(posBorde);
             }
         }
 
         return candidatas;
     }
 
-    private void cargarCandidataBorde(Posicion posicionBorde, Posicion posicionInterior, List<Posicion> candidatas) {
-        Terreno terrenoInterior = terreno(posicionInterior);
-        Terreno terrenoBorde = terreno(posicionBorde);
-
-        boolean bordeDisponible = (terrenoBorde != Terreno.PASILLO && terrenoBorde != Terreno.ESCALERA);
-        boolean interiorTransitable = terrenoInterior.esTransitable() && terrenoInterior != Terreno.PARED;
-
-        //la celda de borde debe estar libre (no tener otra conexión previa) y la celda interior contigua debe ser transitable (no ser pared)
-        if (bordeDisponible && interiorTransitable) {
-            candidatas.add(posicionBorde);
-        }
+    private boolean esAptaParaPasillo(Posicion posBorde, Posicion posInterior) { //Verifica el el borde sea pared y el interior transitable.
+        return terreno(posBorde) == Terreno.PARED && terreno(posInterior).esTransitable();
     }
 
 }

@@ -125,8 +125,8 @@ public class Mazmorra {
             posicionA = posicionB = elegirCandidatoAlAzar(candidatos); //misma posicion para ambos
         } else if (tipo == Terreno.PASILLO) {
 
-            List<Posicion> candidatosA = planoA.obtenerCandidatoBordeDerecho(); //se buscan todas las posibilidades de pasillos, para elegir una al azar
-            List<Posicion> candidatosB = planoB.obtenerCandidatoBordeIzquierdo();
+            List<Posicion> candidatosA = planoA.obtenerCandidatosBordeDerecho(); //se buscan todas las posibilidades de pasillos, para elegir uno al azar
+            List<Posicion> candidatosB = planoB.obtenerCandidatosBordeIzquierdo();
 
             posicionA = elegirCandidatoAlAzar(candidatosA);
             posicionB = elegirCandidatoAlAzar(candidatosB);
