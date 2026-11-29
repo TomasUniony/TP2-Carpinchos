@@ -6,9 +6,9 @@ import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Partida;
-import ar.uba.fi.cb100.tps.tp2.modelos.Plano;
-import ar.uba.fi.cb100.tps.tp2.modelos.VistaConsola;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Partida;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.VistaConsola;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class EjecutarJuego {

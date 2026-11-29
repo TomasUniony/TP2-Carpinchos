@@ -62,4 +62,8 @@ public class Heroe {
     public EfectosActivos efectos() {
         return this.efectosActivos;
     }
+    
+    public void cambiarDePlano(Posicion posicion){
+        this.posicionActual = posicion;
+    }
 }

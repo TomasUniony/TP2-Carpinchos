@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +9,10 @@ import org.jgrapht.alg.connectivity.ConnectivityInspector;
 import org.jgrapht.graph.SimpleWeightedGraph;
 
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
+import ar.uba.fi.cb100.tps.tp2.modelos.Conexion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
@@ -161,6 +165,15 @@ public class Mazmorra {
 
     public Plano planoInicial() {
         return planos.getFirst();
+    }
+
+    public Conexion buscarConexion(Plano plano, Posicion posicion) {
+        for (Conexion c : this.conexiones) {
+            if (c.conectaEn(plano, posicion)) {
+                return c;
+            }
+        }
+        return null;
     }
 }
 

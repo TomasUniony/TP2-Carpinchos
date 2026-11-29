@@ -1,6 +1,11 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
+import ar.uba.fi.cb100.tps.tp2.modelos.Conexion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 
 public class Partida {
     private final Mazmorra mazmorra;
@@ -30,24 +35,40 @@ public class Partida {
             return;              //direccion devuelve null y no se realiza el movimiento
         }
 
+        Posicion posicionActual = this.heroe.posicion();
         Posicion posicionDestino = this.heroe.posicion().desplazar(direccion);  //se obtiene la posicion destino (no se mueve el heroe)
 
-        //si la posicion destino no esta dentro del plano actual, no se realiza el movimiento
-        if (!this.planoActual.contiene(posicionDestino)) {
+        Celda celdaActual = this.planoActual.celda(posicionActual); //se obtiene la celda actual
+        Celda celdaDestino = this.planoActual.celda(posicionDestino); //se obtiene la celda destino
+        Terreno terreno = celdaDestino.terreno();
+
+
+        boolean puedePisar = terreno.esTransitable() || (this.heroe.efectos().permitePisar(terreno)
+                && !this.planoActual.esBorde(posicionDestino));
+
+        if (puedePisar) { //si no es transitable volver
             return;
-        }
-        
-        Terreno terreno = this.planoActual.terreno(posicionDestino); //se obtiene el terreno
-        
-        boolean puedePisar = terreno.esTransitable() || (this.heroe.efectos().permitePisar(terreno) 
-                                && !this.planoActual.esBorde(posicionDestino));
-        if (!puedePisar) {
-            return;
+        } else if (!celdaDestino.estaVacia()) { //CAMBIAR, LO QUE PASARIA SI CONTIENE UNA ENTIDAD
+            celdaDestino.vaciarContenido();
         }
 
+        celdaActual.vaciarContenido(); //se saca al heroe de la celda
+
+        heroe.movimiento(direccion); //se mueve al heroe
+        celdaDestino.cargarContenido(Entidad.HEROE);
+
         int costo = this.heroe.efectos().costoDe(terreno);
-        this.heroe.movimiento(direccion);
-        this.heroe.quitarEnergia(costo);
+        this.heroe.quitarEnergia(costo); //se quita la energia
+
+
+
+        if (terreno == Terreno.ESCALERA || terreno == Terreno.PASILLO) {
+            Conexion conexion = this.mazmorra.buscarConexion(this.planoActual, posicionDestino);
+            if (conexion != null) {
+                this.planoActual = conexion.obtenerPlanoDestinoDesde(this.planoActual);
+                this.heroe.cambiarDePlano(conexion.obtenerPosicionDestinoDesde(this.planoActual));
+            }
+        }
 
         if (terreno == Terreno.SALIDA) {
             this.victoria = true;
