@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.entrada;
 
 public enum Direccion {
     ARRIBA(-1, 0),

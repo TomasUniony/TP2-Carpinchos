@@ -10,7 +10,8 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 public class VistaConsola {
 
     private static final char CHAR_ABRIR_INVENTARIO = 'u';
-
+    private static final char CHAR_SALIR = 'q';
+    
     public static void imprimirTablero(Plano plano, Posicion posHeroe, int energia) {
         System.out.println("\n=== ENERGÍA RESTANTE: " + energia + " ===");
 

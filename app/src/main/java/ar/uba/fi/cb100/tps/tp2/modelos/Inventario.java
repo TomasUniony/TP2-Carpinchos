@@ -74,7 +74,7 @@ public class Inventario {
     }
     
     //Devuelve una liste ordenada por el Id
-    public List<Item> itemsOrdenados() {
+    public List<Item> getItemsOrdenados() {
         List<Item> lista = new ArrayList<>(this.items.keySet());
         lista.sort(Comparator.comparing(Item::getId));
         return lista;

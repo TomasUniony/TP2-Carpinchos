@@ -1,7 +1,5 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
-import java.util.Scanner;
-
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
@@ -9,7 +7,6 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
@@ -55,31 +52,6 @@ public class Partida {
         }
         this.avanzarPaso();
         item.usar(this.heroe, this.agenda);
-    }
-
-    private static void menuInventario(Scanner scanner, Partida partida) {
-        Inventario inventario = partida.heroe().getInventario();
-        List<Item> items = inventario.itemsOrdenados();
-
-        VistaConsola.imprimirInventarioNumerado(items, inventario);
-        if (items.isEmpty()) {
-            return;
-        }
-
-        System.out.print("Numero de item a usar (0 para volver): ");
-        try {
-            int eleccion = Integer.parseInt(scanner.nextLine().trim());
-            if (eleccion == 0) {
-                return;
-            }
-            if (eleccion < 1 || eleccion > items.size()) {
-                System.out.println("Numero invalido.");
-                return;
-            }
-            partida.usarItem(items.get(eleccion - 1));
-        } catch (NumberFormatException e) {
-            System.out.println("Entrada invalida.");
-        }
     }
 
     public void ejecutarTurno(String entrada) {

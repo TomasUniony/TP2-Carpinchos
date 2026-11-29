@@ -1,0 +1,55 @@
+package ar.uba.fi.cb100.tps.tp2.entrada;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.Item;
+import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+
+public class EntradaTeclado implements EntradaDeJuego {
+    private static final Map<Character, Comando> TECLAS = Map.ofEntries(
+        Map.entry('w', Comando.mover(Direccion.ARRIBA)),
+        Map.entry('s', Comando.mover(Direccion.ABAJO)),
+        Map.entry('a', Comando.mover(Direccion.IZQUIERDA)),
+        Map.entry('d', Comando.mover(Direccion.DERECHA)),
+        Map.entry('u', Comando.accion(Accion.ABRIR_INVENTARIO)),
+        Map.entry('q', Comando.accion(Accion.SALIR)),
+        Map.entry('1', Comando.accion(Accion.ITEM1)),
+        Map.entry('2', Comando.accion(Accion.ITEM2)),
+        Map.entry('3', Comando.accion(Accion.ITEM3)),
+        Map.entry('4', Comando.accion(Accion.ITEM4)),
+        Map.entry('5', Comando.accion(Accion.ITEM5)),
+        Map.entry('6', Comando.accion(Accion.ITEM6)),
+        Map.entry('7', Comando.accion(Accion.ITEM7)),
+        Map.entry('8', Comando.accion(Accion.ITEM8)),
+        Map.entry('9', Comando.accion(Accion.ITEM9))
+    );
+
+    private final VistaDeJuego vista;
+    private final Scanner scanner;
+
+    public EntradaTeclado(VistaDeJuego vista, Scanner scanner) {
+        this.vista = vista;
+        this.scanner = scanner;
+    }
+
+    @Override
+    public Comando leerComando() {
+        String entrada = this.scanner.nextLine().trim().toLowerCase();
+        if (entrada.length() != 1) {
+            return Comando.accion(Accion.INVALIDA);
+        }
+        return TECLAS.getOrDefault(entrada.charAt(0), Comando.accion(Accion.INVALIDA));
+    }
+
+    @Override
+    public Item elegirItem(List<Item> items) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        
+        int indice = this.leerComando().accion().indiceDeItem();
+        return (indice >= 0 && indice < items.size()) ? items.get(indice) : null;
+    }
+}
