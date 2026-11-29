@@ -12,7 +12,8 @@ public class Partida {
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
-        this.heroe = new Heroe(this.planoActual.posicionHeroe(), 100);
+        this.heroe = new Heroe(this.planoActual.posicionEntrada(), 10000);
+        this.planoActual.celda(this.planoActual.posicionEntrada()).cargarContenido(Entidad.HEROE); //se carga la celda con el heroe
         this.victoria = false;
     }
 
@@ -34,15 +35,20 @@ public class Partida {
         Posicion posicionActual = this.heroe.posicion();
         Posicion posicionDestino = this.heroe.posicion().desplazar(direccion);  //se obtiene la posicion destino (no se mueve el heroe)
 
+        if (posicionDestino.fila() >= planoActual.cantidadFilas() || posicionDestino.columna() >= planoActual.cantidadColumna()) {
+            return;
+        }
+
         Celda celdaActual = this.planoActual.celda(posicionActual); //se obtiene la celda actual
         Celda celdaDestino = this.planoActual.celda(posicionDestino); //se obtiene la celda destino
         Terreno terreno = celdaDestino.terreno();
 
 
-        boolean puedePisar = terreno.esTransitable() || (this.heroe.efectos().permitePisar(terreno)
-                && !this.planoActual.esBorde(posicionDestino));
+//        boolean puedePisar = terreno.esTransitable() || (this.heroe.efectos().permitePisar(terreno)
+//                && !this.planoActual.esBorde(posicionDestino));
 
-        if (puedePisar) { //si no es transitable volver
+        if (/*puedePisar*/ terreno == Terreno.PARED || posicionDestino.fila() >= planoActual.cantidadFilas()
+                || posicionDestino.columna() >= planoActual.cantidadColumna()) { //si no es transitable volver
             return;
         } else if (!celdaDestino.estaVacia()) { //CAMBIAR, LO QUE PASARIA SI CONTIENE UNA ENTIDAD
             celdaDestino.vaciarContenido();
@@ -53,16 +59,27 @@ public class Partida {
         heroe.movimiento(direccion); //se mueve al heroe
         celdaDestino.cargarContenido(Entidad.HEROE);
 
-        int costo = this.heroe.efectos().costoDe(terreno);
-        this.heroe.quitarEnergia(costo); //se quita la energia
-
-
+//        int costo = this.heroe.efectos().costoDe(terreno);
+        this.heroe.quitarEnergia(terreno.costoEnergia()/*costo*/); //se quita la energia
 
         if (terreno == Terreno.ESCALERA || terreno == Terreno.PASILLO) {
-            Conexion conexion = this.mazmorra.buscarConexion(this.planoActual, posicionDestino);
-            if (conexion != null) {
-                this.planoActual = conexion.obtenerPlanoDestinoDesde(this.planoActual);
-                this.heroe.cambiarDePlano(conexion.obtenerPosicionDestinoDesde(this.planoActual));
+//            Conexion conexion = this.mazmorra.buscarConexion(this.planoActual, posicionDestino);
+            Plano planoDestino = mazmorra.obtenerPlanoDestino(this.planoActual, posicionDestino);
+            if (planoDestino != null) {
+                Posicion posicionPlanoDestino = mazmorra.obtenerPosicionDestino(this.planoActual, posicionDestino);
+
+                if (terreno == Terreno.PASILLO) {
+                    if (posicionDestino.columna() == planoActual.cantidadColumna() - 1) {
+                        posicionPlanoDestino = posicionPlanoDestino.desplazar(Direccion.DERECHA);
+                    } else {
+                        posicionPlanoDestino = posicionPlanoDestino.desplazar(Direccion.IZQUIERDA);
+                    }
+                }
+
+                this.planoActual.celda(posicionDestino).vaciarContenido(); //se saca al heroe de la celda de pasillo y escalera, porque se transporta al otro plano
+                this.planoActual = planoDestino;
+                this.heroe.cambiarDePlano(posicionPlanoDestino);
+                this.planoActual.celda(posicionPlanoDestino).cargarContenido(Entidad.HEROE); //Se carga el heroe en la celda, asi se puede visualizar en la consola.
             }
         }
 
