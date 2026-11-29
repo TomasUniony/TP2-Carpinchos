@@ -13,6 +13,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Conexion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CatalogoDeCofres;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
@@ -21,6 +22,7 @@ public class Mazmorra {
     private final List<Conexion> conexiones; //facilita buscar que conexion corresponde a una determinada posicion
     private final Plano planoSalida;
     private final Posicion posSalida;
+    private final CatalogoDeCofres catalogoDeCofres = new CatalogoDeCofres();
     private Random azar;
 
 
@@ -87,7 +89,7 @@ public class Mazmorra {
             GestorJson.guardarJson(stringPlanoSalida, i + 1); //guarda el plano
 
             String[] arregloPlano = GestorJson.extraerPlano(stringPlanoSalida); //parsea la respuesta
-            planos.add(new Plano(arregloPlano)); //la añade al plano
+            planos.add(new Plano(arregloPlano, () -> this.catalogoDeCofres.crearAlAzar(this.azar)));
         }
 
         return planos;

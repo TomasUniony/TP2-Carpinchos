@@ -13,7 +13,7 @@ public class Plano {
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
 
-    public Plano(String[] plano, Supplier<Cofre>fabricaDeCofre) {
+    public Plano(String[] plano, Supplier<Cofre> fabricaDeCofres) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
             throw new IllegalArgumentException("El plano no puede estar vacío.");
         }
@@ -31,21 +31,31 @@ public class Plano {
                 char c = plano[i].charAt(j);
 
                 Terreno terreno = Terreno.desdeSimbolo(c);
-                Entidad entidad = Entidad.desdeCaracter(c);
 
                 Celda celda = new Celda(terreno == null ? Terreno.PISO : terreno);
 
-                if (entidad != null) {
-                    celda.cargarContenido(entidad);
-                }
+                switch(c){
+                    case Cofre.SIMBOLO-> celda.cargarContenido(fabricaDeCofres.get());
+                    
+                    // case Monstruo.SIMBOLO -> celda.cargarContenido(fabricaDeMonstruos.get())
+                    //IMPORTANTE: cuando pongan Montruos, quita 'M' del anteultimo case
+                    case 'E' -> {
+                        this.posicionEntrada = new Posicion(i, j);
+                        celda = new Celda(Terreno.PISO);
+                    }
 
-                //si se encuentra, se agrega en el estado
-                if (c == 'E') {
-                    this.posicionEntrada = new Posicion(i, j);
-                    celda = new Celda(Terreno.PISO);
-                } else if (c == 'S') {
-                    this.posicionSalida = new Posicion(i, j);
-                    salida = true;
+                    case 'S' ->{
+                        this.posicionSalida = new Posicion(i, j);
+                        this.salida = true;
+                    }
+
+                    //IMPORTANTE: Cuando se pongan los montruos quitar 'M' de este case
+                    case '#', '.', '~', '^', 'M' -> { }  // terreno comun, no hay nada que hacer
+
+                    default->{                      //simbolo desconocido significa error
+                        throw new IllegalArgumentException(
+                            "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                    }
                 }
 
                 this.grilla[i][j] = celda;

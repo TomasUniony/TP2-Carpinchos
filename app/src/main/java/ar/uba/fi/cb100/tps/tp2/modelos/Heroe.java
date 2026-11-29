@@ -5,7 +5,6 @@ public class Heroe {
     private Posicion posicionActual;
     private final Inventario inventario = new Inventario();
     private int puntos = 0;
-    //Efectos activos y el paso en el que vence cada uno.
     private final EfectosActivos efectosActivos = new EfectosActivos();
 
     public Heroe(Posicion pos, int energiaInicial) {
@@ -58,7 +57,7 @@ public class Heroe {
     public void movimiento(Direccion dir) {
         this.posicionActual = this.posicionActual.desplazar(dir);
     }
-    
+
     public EfectosActivos efectos() {
         return this.efectosActivos;
     }
@@ -66,4 +65,5 @@ public class Heroe {
     public void cambiarDePlano(Posicion posicion){
         this.posicionActual = posicion;
     }
+
 }
