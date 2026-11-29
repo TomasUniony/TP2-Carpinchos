@@ -113,7 +113,9 @@ public class Mazmorra {
                 int tableroSiguiente = (t + 1) % tableros;
                 int planoDestino = (tableroSiguiente * pisos) + pisoMedio;
 
-                crearConexion(this.planos.get(i), this.planos.get(planoDestino), Terreno.PASILLO);
+                if (tableroSiguiente != 0) {  //para evitar que el primero y el ultimo se conecten.
+                    crearConexion(this.planos.get(i), this.planos.get(planoDestino), Terreno.PASILLO);
+                }
             }
         }
     }
@@ -123,7 +125,8 @@ public class Mazmorra {
         Posicion posicionB;
 
         if (tipo == Terreno.ESCALERA) {
-            posicionA = posicionB = planoA.buscarCeldaLibreCoincidente(planoB); //misma posicion para ambos
+            List<Posicion> candidatos = planoA.buscarCeldaLibreCoincidente(planoB);
+            posicionA = posicionB = elegirCandidatoAlAzar(candidatos); //misma posicion para ambos
         } else if (tipo == Terreno.PASILLO) {
 
             List<Posicion> candidatosA = planoA.obtenerCandidatoBordeDerecho(); //se buscan todas las posibilidades de pasillos, para elegir una al azar
@@ -175,5 +178,25 @@ public class Mazmorra {
         }
         return null;
     }
+
+    public Plano obtenerPlanoDestino(Plano planoActual, Posicion posicionActual) {
+        for (Conexion conexion : this.conexiones) {
+            if (conexion.conectaEn(planoActual, posicionActual)) {
+                return conexion.obtenerPlanoDestinoDesde(planoActual);
+            }
+        }
+        return null;
+    }
+
+    public Posicion obtenerPosicionDestino(Plano planoActual, Posicion posicionActual) {
+        for (Conexion conexion : this.conexiones) {
+            if (conexion.conectaEn(planoActual, posicionActual)) {
+                return conexion.obtenerPosicionDestinoDesde(planoActual);
+            }
+        }
+        return null;
+    }
+
+
 }
 

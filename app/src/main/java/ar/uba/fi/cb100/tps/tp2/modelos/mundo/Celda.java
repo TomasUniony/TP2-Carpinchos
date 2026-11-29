@@ -22,6 +22,8 @@ public class Celda {
             throw new IllegalArgumentException("No se puede cargar la celda, esta ocupada por + " + contenido.simbolo());
         } else if (entidad == null) {
             throw new IllegalArgumentException("No se puede cargar una entidad nula");
+        } else if (!estaVacia()) {
+            throw new IllegalArgumentException("Este terreno ya contiene una entidad");
         } else {
             this.contenido = entidad;
         }

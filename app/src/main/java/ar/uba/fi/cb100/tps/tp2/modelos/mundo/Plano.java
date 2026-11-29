@@ -9,7 +9,7 @@ public class Plano {
     private final Celda[][] grilla;
     private boolean salida;
     private Posicion posicionSalida;
-    private Posicion posicionHeroe;
+    private Posicion posicionEntrada;
 
     public Plano(String[] plano) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
@@ -29,32 +29,28 @@ public class Plano {
                 char c = plano[i].charAt(j);
 
                 Terreno terreno = Terreno.desdeSimbolo(c);
-                Entidad entidad = null;
+                Entidad entidad = Entidad.desdeCaracter(c);
 
-                if (terreno == null) {
-                    terreno = Terreno.PISO;
-                    entidad = Entidad.desdeCaracter(c);
-                }
-
-                Celda celda = new Celda(terreno);
+                Celda celda = new Celda(terreno == null ? Terreno.PISO : terreno);
 
                 if (entidad != null) {
                     celda.cargarContenido(entidad);
                 }
 
-                this.grilla[i][j] = celda;
-
-                //si se encuentran, se agrega en el estado
+                //si se encuentra, se agrega en el estado
                 if (c == 'E') {
-                    this.posicionHeroe = new Posicion(i, j);
+                    this.posicionEntrada = new Posicion(i, j);
+                    celda = new Celda(Terreno.PISO);
                 } else if (c == 'S') {
                     this.posicionSalida = new Posicion(i, j);
                     salida = true;
                 }
+
+                this.grilla[i][j] = celda;
             }
         }
 
-        if (this.posicionHeroe == null) {
+        if (this.posicionEntrada == null) {
             throw new IllegalArgumentException("El plano debe contener una celda de entrada ('E').");
         }
     }
@@ -75,7 +71,7 @@ public class Plano {
         return this.grilla[0].length; //todas las columnas tienen la misma longitud
     }
 
-    public Posicion posicionHeroe() { return posicionHeroe; }
+    public Posicion posicionEntrada() { return posicionEntrada; }
 
     public boolean tieneSalida() { return salida; }
 
@@ -90,12 +86,14 @@ public class Plano {
         return this.grilla[posicion.fila()][posicion.columna()].esTransitable();
     }
 
-    public Posicion buscarCeldaLibreCoincidente(Plano otroPlano) {
+    public List<Posicion> buscarCeldaLibreCoincidente(Plano otroPlano) {
         int filas = cantidadFilas();
         int columnas = cantidadColumna();
 
         Posicion posicionFallback = null;
         Plano planoAAbrir = null; // Guarda la referencia del plano donde habrá que romper la pared
+
+        List<Posicion> posiciones = new ArrayList<>();
 
         for (int f = 1; f < filas - 1; f++) {
             for (int c = 1; c < columnas - 1; c++) {
@@ -105,13 +103,13 @@ public class Plano {
                 Terreno terrenoDestino = otroPlano.terreno(posicion);
 
                 if (terrenoOrigen.esLibreParaConexion() && terrenoDestino.esLibreParaConexion()) {
-                    return posicion;  //si en ambos planos la posicion esta libre, lo devuelve
+                    posiciones.add(posicion);  //si en ambos planos la posicion esta libre, lo devuelve
                 }
 
                 if (posicionFallback == null) { //guarda el primer candidata a romper pared si no lo hay.
                     if (terrenoOrigen.esLibreParaConexion() && terrenoDestino == Terreno.PARED) {
                         posicionFallback = posicion;
-                        planoAAbrir = otroPlano;
+                        planoAAbrir = otroPlano; //otro plano
                     } else if (terrenoDestino.esLibreParaConexion() && terrenoOrigen == Terreno.PARED) {
                         posicionFallback = posicion;
                         planoAAbrir = this; //plano actual
@@ -120,9 +118,13 @@ public class Plano {
             }
         }
 
-        if (posicionFallback != null) { //si se encontro una celda libre, se rompe pared del plano a abrir y se devuelve la posicion
-            planoAAbrir.cambiarTerreno(posicionFallback, Terreno.PISO);
-            return posicionFallback;
+        if (!posiciones.isEmpty()) {
+            return posiciones;
+        } else if (posicionFallback != null) { //si se encontro una celda libre, se rompe pared del plano a abrir y se devuelve la posicion
+            planoAAbrir.cambiarTerreno(posicionFallback, Terreno.PISO); //la lista tiene una sola posicion.
+            posiciones.add(posicionFallback);
+
+            return posiciones;
         }
 
         throw new IllegalStateException("No fue posible encontrar ni abrir una celda coincidente entre los dos planos.");
@@ -152,6 +154,17 @@ public class Plano {
             cargarCandidataBorde(new Posicion(f, colDerecha), new Posicion(f, colDerecha - 1), candidatas);
         }
 
+        if (candidatas.isEmpty()) {
+            for (int f = 1; f < filas - 1; f++) {
+                Posicion posBorde = new Posicion(f, colDerecha);
+                Posicion posInterior = new Posicion(f, colDerecha - 1);
+                if (terreno(posBorde) != Terreno.PASILLO && terreno(posBorde) != Terreno.ESCALERA) {
+                    cambiarTerreno(posInterior, Terreno.PISO);
+                    candidatas.add(posBorde);
+                }
+            }
+        }
+
         return candidatas;
     }
 
@@ -159,8 +172,11 @@ public class Plano {
         Terreno terrenoInterior = terreno(posicionInterior);
         Terreno terrenoBorde = terreno(posicionBorde);
 
+        boolean bordeDisponible = (terrenoBorde != Terreno.PASILLO && terrenoBorde != Terreno.ESCALERA);
+        boolean interiorTransitable = terrenoInterior.esTransitable() && terrenoInterior != Terreno.PARED;
+
         //la celda de borde debe estar libre (no tener otra conexión previa) y la celda interior contigua debe ser transitable (no ser pared)
-        if (terrenoBorde.esLibreParaConexion() && terrenoInterior.esTransitable() && terrenoInterior != Terreno.PARED) {
+        if (bordeDisponible && interiorTransitable) {
             candidatas.add(posicionBorde);
         }
     }
