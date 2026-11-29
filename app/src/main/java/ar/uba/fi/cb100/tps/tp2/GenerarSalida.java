@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 //Genera un plano con GeneradorCarpincho a partir de configuracion.json y lo escribe en salida.json.

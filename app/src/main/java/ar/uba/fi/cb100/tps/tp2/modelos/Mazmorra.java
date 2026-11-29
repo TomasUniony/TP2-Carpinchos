@@ -1,14 +1,15 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
-import ar.uba.fi.cb100.tps.tp2.GeneradorDeLaberinto;
-import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import org.jgrapht.Graph;
 import org.jgrapht.alg.connectivity.ConnectivityInspector;
 import org.jgrapht.graph.SimpleWeightedGraph;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
+import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
     private final List<Plano> planos;

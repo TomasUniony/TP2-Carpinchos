@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2;
+package ar.uba.fi.cb100.tps.tp2.generador;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

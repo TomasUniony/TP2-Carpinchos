@@ -1,6 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
-import ar.uba.fi.cb100.tps.tp2.GeneradorDeLaberinto;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 
 public class Partida {
     private final Mazmorra mazmorra;

@@ -2,6 +2,8 @@ package ar.uba.fi.cb100.tps.tp2;
 
 import java.util.Scanner;
 
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Partida;
