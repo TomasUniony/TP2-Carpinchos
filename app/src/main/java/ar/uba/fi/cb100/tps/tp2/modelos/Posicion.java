@@ -9,6 +9,10 @@ public record Posicion(int fila, int columna) {
     }
 
     public Posicion desplazar(Direccion d) {
+        if (this.fila + d.deltaFila() < 0 || this.columna + d.deltaColumna() < 0) { //no devuelve una nueva posicion si esta es negativa
+            return this;
+        }
+
         return new Posicion(
                 this.fila + d.deltaFila(),
                 this.columna + d.deltaColumna()
