@@ -1,13 +1,14 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Conexion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 
 public class Partida {
+    private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
+
     private final Mazmorra mazmorra;
     private final Heroe heroe;
     private Plano planoActual;
@@ -16,7 +17,7 @@ public class Partida {
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
-        this.heroe = new Heroe(this.planoActual.posicionEntrada(), 10000);
+        this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
         this.planoActual.celda(this.planoActual.posicionEntrada()).cargarContenido(Entidad.HEROE); //se carga la celda con el heroe
         this.victoria = false;
     }

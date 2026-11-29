@@ -1,7 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Terreno;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
 /**
  * Efecto temporal que hace que el agua cueste como piso.

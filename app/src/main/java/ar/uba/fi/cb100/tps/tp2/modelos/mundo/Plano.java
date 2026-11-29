@@ -1,9 +1,11 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 
 public class Plano {
     private final Celda[][] grilla;
@@ -11,7 +13,7 @@ public class Plano {
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
 
-    public Plano(String[] plano) {
+    public Plano(String[] plano, Supplier<Cofre>fabricaDeCofre) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
             throw new IllegalArgumentException("El plano no puede estar vacío.");
         }
