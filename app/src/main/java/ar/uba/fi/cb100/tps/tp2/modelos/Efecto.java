@@ -1,5 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
+
 /**
  * Efecto temporal que puede estar activo sobre el heroe.
  * Cada tipo de efecto es una subclase que redefine solo lo que modifica:

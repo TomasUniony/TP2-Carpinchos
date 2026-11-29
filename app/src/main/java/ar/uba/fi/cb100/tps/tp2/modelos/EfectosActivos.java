@@ -4,6 +4,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
+
 /**
  * Mantiene los efectos activos de un heroe y el paso en que vence cada uno.
  * Permite consultar si un efecto esta activo, el costo de entrar a un terreno
