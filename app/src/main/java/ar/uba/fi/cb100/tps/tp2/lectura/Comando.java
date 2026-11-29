@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.entrada;
+package ar.uba.fi.cb100.tps.tp2.lectura;
 
 public record Comando(Accion accion, Direccion direccion) {
     public static Comando mover(Direccion d) { return new Comando(Accion.MOVER, d); }

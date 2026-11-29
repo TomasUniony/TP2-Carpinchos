@@ -1,8 +1,8 @@
-package ar.uba.fi.cb100.tps.tp2.entrada;
-
-import ar.uba.fi.cb100.tps.tp2.modelos.Item;
+package ar.uba.fi.cb100.tps.tp2.lectura;
 
 import java.util.List;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 
 //De donde vienen las ordenes del jugador. Implementaciones: teclado, joystick, etc.
 

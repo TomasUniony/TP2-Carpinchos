@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.entrada;
+package ar.uba.fi.cb100.tps.tp2.lectura;
 
 public enum Accion {
     MOVER(-1), ABRIR_INVENTARIO(-1), SALIR(-1), INVALIDA(-1),

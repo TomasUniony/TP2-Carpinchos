@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.entrada;
+package ar.uba.fi.cb100.tps.tp2.lectura.entrada;
 
 import java.util.List;
 import java.util.Map;
@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.lectura.*;
 
 public class EntradaTeclado implements EntradaDeJuego {
     private static final Map<Character, Comando> TECLAS = Map.ofEntries(
