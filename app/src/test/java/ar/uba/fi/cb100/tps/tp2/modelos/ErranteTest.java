@@ -1,29 +1,34 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
+
 import java.util.List;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 
-    class ErranteTest {
+class ErranteTest {
 
-    @Test 
+    @Test
     void rechazaGeneradorDeAzarNulo() {
-        assertThrows(IllegalArgumentException.class, () -> new Errante(new Posicion(1,1), null));
+        assertThrows(IllegalArgumentException.class, () -> new Errante(new Posicion(1, 1), null));
 
     }
-    
-    @Test 
+
+    @Test
     void seMueveSiTieneUnUnicoVecinoTransitable() {
-        Errante errante = erranteConPosicion(new Posicion(1,1));
-        errante.mover(planoDePrueba(), new Posicion(1,2));
-        assertEquals(new Posicion(1,2), errante.getPosicionActual());
+        Errante errante = erranteConPosicion(new Posicion(1, 1));
+        errante.mover(planoDePrueba(), new Posicion(1, 2));
+        assertEquals(new Posicion(1, 2), errante.getPosicionActual());
     }
 
-    @Test 
+    @Test
     void eligeUnaPosicionVecinaTransitable() {
         Plano plano = new Plano(new String[] {
                 "#####",
@@ -31,41 +36,40 @@ import org.junit.jupiter.api.Test;
                 "#..##",
                 "#...#",
                 "#####"
-        });
+        }, CofreDePuntos::new);
 
-        Errante errante = erranteConPosicion(new Posicion(2,2));
+        Errante errante = erranteConPosicion(new Posicion(2, 2));
 
         List<Posicion> posibles = List.of(
-            new Posicion(1,2),
-            new Posicion(3,2),
-            new Posicion(2,1)
-        );
+                new Posicion(1, 2),
+                new Posicion(3, 2),
+                new Posicion(2, 1));
 
-        errante.mover(plano, plano.posicionHeroe());
+        errante.mover(plano, plano.posicionEntrada());
 
         assertTrue(posibles.contains(errante.getPosicionActual()));
     }
 
-    @Test 
+    @Test
     void permaneceInmovilSiNoPuedeAvanzar() {
-        Plano plano = new Plano(new String[]{
+        Plano plano = new Plano(new String[] {
                 "#####",
                 "#E###",
                 "#####",
                 "#####",
-                "#####"        
+                "#####"
 
-        });
+        }, CofreDePuntos::new);
 
-        Posicion inicial = new Posicion(1,1);
+        Posicion inicial = new Posicion(1, 1);
         Errante errante = erranteConPosicion(inicial);
 
-        errante.mover(plano, plano.posicionHeroe());
+        errante.mover(plano, plano.posicionEntrada());
 
         assertEquals(inicial, errante.getPosicionActual());
     }
 
-    @Test 
+    @Test
     void respetaLosLimitesDelPlano() {
         Plano plano = new Plano(new String[] {
                 "E.###",
@@ -73,45 +77,45 @@ import org.junit.jupiter.api.Test;
                 "#####",
                 "#####",
                 "#####"
-        });
+        }, CofreDePuntos::new);
 
-        Errante errante = erranteConPosicion(new Posicion(0,0));
+        Errante errante = erranteConPosicion(new Posicion(0, 0));
 
-        errante.mover(plano, plano.posicionHeroe());
+        errante.mover(plano, plano.posicionEntrada());
 
         assertEquals(new Posicion(0, 1), errante.getPosicionActual());
 
     }
 
-    @Test 
+    @Test
     void atacaAlHeroeYRegresaASuPosicionInicial() {
-        Posicion inicial = new Posicion(1,2);
+        Posicion inicial = new Posicion(1, 2);
         Errante errante = erranteConPosicion(inicial);
-        Heroe heroe = new Heroe(new Posicion(1,1), 100);
+        Heroe heroe = new Heroe(new Posicion(1, 1), 100);
         Agenda agenda = new Agenda();
 
         errante.mover(planoDePrueba(), heroe.posicion());
         assertEquals(heroe.posicion(), errante.getPosicionActual());
-        errante.alAlcanzarAlHeroe(heroe, agenda);
+        assertFalse(errante.interaccion(heroe, agenda));
         assertEquals(70, heroe.energia());
         assertEquals(inicial, errante.getPosicionActual());
-}
+    }
 
-/** Crea un errante con un generador de azar reproducible. */
-private static Errante erranteConPosicion(Posicion posicion) {
-    return new Errante(posicion, new Random(1));
-}
+    /** Crea un errante con un generador de azar reproducible. */
+    private static Errante erranteConPosicion(Posicion posicion) {
+        return new Errante(posicion, new Random(1));
+    }
 
-/** Crea un plano para las pruebas */
-private static Plano planoDePrueba() {
-    return new Plano(new String[] {
+    /** Crea un plano para las pruebas */
+    private static Plano planoDePrueba() {
+        return new Plano(new String[] {
                 "#####",
                 "#E.##",
                 "#####",
                 "#####",
                 "#####"
-    });
+        }, CofreDePuntos::new);
 
-}
-    
+    }
+
 }
