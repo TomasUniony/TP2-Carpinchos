@@ -1,6 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.persistencia;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
 import com.google.gson.GsonBuilder;
@@ -16,7 +16,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 
 public class GestorRanking {
 

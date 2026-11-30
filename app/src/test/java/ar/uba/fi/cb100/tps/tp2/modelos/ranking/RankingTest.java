@@ -1,6 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.ranking;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
 import org.junit.jupiter.api.DisplayName;

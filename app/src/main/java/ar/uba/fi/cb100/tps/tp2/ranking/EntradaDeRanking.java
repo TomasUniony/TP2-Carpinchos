@@ -1,6 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.ranking;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
+
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 
 import java.time.LocalDate;
 
