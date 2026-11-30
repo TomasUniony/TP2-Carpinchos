@@ -1,5 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 
 import java.util.ArrayList;
@@ -98,17 +99,18 @@ public class Plano {
             for (int c = 1; c < columnas - 1; c++) {
                 Posicion posicion = new Posicion(f, c);
 
-                Terreno terrenoOrigen = terreno(posicion);
-                Terreno terrenoDestino = otroPlano.terreno(posicion);
+                Celda celdaOrigen = celda(posicion);
+                Celda celdaDestino = otroPlano.celda(posicion);
 
-                boolean origenLibre = terrenoOrigen.esLibreParaConexion();
-                boolean destinoLibre = terrenoDestino.esLibreParaConexion();
+                boolean origenLibre = celdaOrigen.terreno().esLibreParaConexion();
+                boolean destinoLibre = celdaDestino.terreno().esLibreParaConexion();
 
-                if (origenLibre && destinoLibre) {
+                if (origenLibre && destinoLibre && celdaDestino.estaVacia() && celdaOrigen.estaVacia()) {
                     posiciones.add(posicion);  //si en ambos planos la posicion esta libre, lo devuelve
                 }
 
-                if (posicionFallback == null && (origenLibre && terrenoDestino == Terreno.PARED || destinoLibre && terrenoOrigen == Terreno.PARED)) {
+                if (posicionFallback == null && (origenLibre && celdaDestino.terreno() == Terreno.PARED ||
+                        destinoLibre && celdaOrigen.terreno() == Terreno.PARED)) {
                     posicionFallback = posicion;
                 }
             }
@@ -130,6 +132,10 @@ public class Plano {
     }
 
     public void cambiarTerreno(Posicion posicion, Terreno terreno) {
+        if (terreno(posicion) == Terreno.PASILLO || terreno(posicion) == Terreno.ESCALERA ||
+        terreno(posicion) == Terreno.SALIDA) {
+            throw new IllegalArgumentException("No se puede cambiar el tipo de terreno solicitado: " + terreno(posicion).simbolo());
+        }
         this.grilla[posicion.fila()][posicion.columna()].cambiarTerreno(terreno);
     }
 
@@ -144,6 +150,7 @@ public class Plano {
     private List<Posicion> obtenerCandidatosBorde(int colBorde, int colInterior) { //busca los candidatos que son aptos para el borde en el que se encuentra
         List<Posicion> candidatas = new ArrayList<>();
         int filas = cantidadFilas();
+        Posicion fallback = null;
 
         for (int f = 1; f < filas - 1; f++) {
             Posicion posBorde = new Posicion(f, colBorde);
@@ -151,13 +158,22 @@ public class Plano {
 
             if (esAptaParaPasillo(posBorde, posInterior)) {
                 candidatas.add(posBorde);
+            } else if (fallback == null && terreno(posInterior) == Terreno.PARED) {
+                fallback = posBorde;
             }
+        }
+
+        if (candidatas.isEmpty() && fallback != null) {
+            Posicion posInterior = new Posicion(fallback.fila(), colInterior);
+            cambiarTerreno(posInterior, Terreno.PISO);
+
+            candidatas = List.of(fallback);
         }
 
         return candidatas;
     }
 
-    private boolean esAptaParaPasillo(Posicion posBorde, Posicion posInterior) { //Verifica el el borde sea pared y el interior transitable.
+    private boolean esAptaParaPasillo(Posicion posBorde, Posicion posInterior) { //Verifica que el borde sea pared y el interior transitable.
         return terreno(posBorde) == Terreno.PARED && terreno(posInterior).esTransitable();
     }
 
