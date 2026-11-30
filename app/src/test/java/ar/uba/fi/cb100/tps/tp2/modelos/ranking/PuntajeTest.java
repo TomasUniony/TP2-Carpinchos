@@ -12,7 +12,7 @@ class PuntajeTest {
     @Test
     @DisplayName("Calcula cofres x 100 + energia x 2 - pasos")
     void calculaElValor() {
-        assertEquals(3 * 100 + 40 * 2 - 25, new Puntaje(3, 40, 25).valor());
+            assertEquals(3 * 100 + 40 * 2 - 25, new Puntaje(300, 40, 25).valor());
     }
 
     @Test

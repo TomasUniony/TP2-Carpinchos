@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RankingTest {
 
     private static final LocalDate HOY = LocalDate.of(2026, 11, 30);
+    public static final int CANTIDAD_A_MOSTRAR = 10;
 
     private static EntradaDeRanking entrada(String nombre, int puntaje) {
         return new EntradaDeRanking(nombre, puntaje, Dificultad.MEDIO, HOY);

@@ -5,6 +5,7 @@ import ar.uba.fi.cb100.tps.tp2.estructuras.ArbolAVL;
 import java.util.List;
 
 public class Ranking {
+    public static final int CANTIDAD_A_MOSTRAR = 10;
     private final ArbolAVL<EntradaDeRanking> entradas = new ArbolAVL<>();
 
     public void agregar(EntradaDeRanking entrada) {

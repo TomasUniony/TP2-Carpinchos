@@ -66,4 +66,14 @@ public class EntradaTeclado implements EntradaDeJuego {
         }
         return null;
     }
+
+    @Override
+    public String leerNombre() {
+        String nombre = "";
+        while (nombre.isBlank()) {
+            this.vista.imprimirMensaje("Ingresá tu nombre para el ranking: ");
+            nombre = this.scanner.nextLine().trim();
+        }
+        return nombre;
+    }
 }

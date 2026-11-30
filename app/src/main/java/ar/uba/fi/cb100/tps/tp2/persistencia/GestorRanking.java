@@ -19,7 +19,7 @@ import java.time.LocalDate;
 
 public class GestorRanking {
 
-    private static final Path RUTA_RANKING = Path.of("ranking");
+    private static final Path RUTA_RANKING = Path.of("ranking.json");
 
     // Constructor privado para evitar que se instancie una clase utilitaria
     private GestorRanking() {
