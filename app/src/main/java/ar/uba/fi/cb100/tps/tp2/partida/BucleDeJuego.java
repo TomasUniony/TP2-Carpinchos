@@ -21,7 +21,7 @@ public class BucleDeJuego{
 
     public void jugar() {
         while (!this.partida.finalizada()) {
-            this.vista.imprimir(this.partida.planoActual(), this.partida.heroe());
+            this.vista.imprimirTablero(this.partida.planoActual(), this.partida.heroe());
             this.vista.imprimirControles(entrada);
 
             Comando comando = this.entrada.leerComando();

@@ -6,30 +6,40 @@ import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
 import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
 
-public class VistaPorConsola {
+public class VistaPorConsola implements VistaDeJuego{
 
-    EntradaDeJuego entrada;
-    public VistaPorConsola(EntradaDeJuego entrada){
-        this.entrada = entrada;
+    public VistaPorConsola(){
     }
 
-    public static void imprimirTablero(Plano plano, Posicion posHeroe, int energia) {
-        System.out.println("\n=== ENERGÍA RESTANTE: " + energia + " ===");
+    @Override
+    public void imprimirTablero(Plano plano, Heroe heroe) {
+        System.out.println("\n=== ENERGÍA RESTANTE: " + heroe.energia() + " | PUNTOS: " + heroe.getPuntos() + " ===");
 
         for (int f = 0; f < plano.cantidadFilas(); f++) {
             for (int c = 0; c < plano.cantidadColumna(); c++) {
-                Posicion posActual = new Posicion(f, c);
-                char caracter = plano.celda(posActual).simbolo();
-
-                System.out.print(caracter);
+                System.out.print(plano.celda(new Posicion(f, c)).simbolo());
             }
-            System.out.println();//salto de línea al finalizar cada fila
+            System.out.println(); // salto de línea al finalizar cada fila
         }
+    }
+
+    @Override
+    public void imprimirMensaje(String mensaje) {
+        System.out.println(mensaje);
+    }
+
+    @Override
+    public void imprimirResultado(boolean victoria) {
+        System.out.println(victoria
+                ? "\n¡Lograste escapar de la mazmorra!"
+                : "\n¡Has perdido! Te quedaste sin energía.");
     }
 
     /**
@@ -37,7 +47,7 @@ public class VistaPorConsola {
      * @param inventario El inventario del héroe.
      * @param items La lista de items que se encuentran en el inventario.
      */
-    public static void imprimirInventario(Inventario inventario) {
+    public void imprimirInventario(Inventario inventario) {
         List<Item> items = inventario.getItemsOrdenados();
 
         System.out.println("--- INVENTARIO ---");
