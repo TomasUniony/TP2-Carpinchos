@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.configuracion;
 
 //Reciclaje del dificultad de GeneradorCarpincho
 public enum Dificultad {

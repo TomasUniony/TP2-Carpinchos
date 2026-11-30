@@ -1,0 +1,128 @@
+package ar.uba.fi.cb100.tps.tp2.salida.vista;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
+import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.Efecto;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+
+
+public class VistaPorConsola implements VistaDeJuego{
+
+    public VistaPorConsola(){
+    }
+
+    /**
+     * Imprime el tablero del juego en la consola, mostrando la energía restante y los puntos del héroe.
+     * @param plano El plano del juego que contiene las celdas.
+     * @param heroe El héroe que se encuentra en el plano.
+     * @throws IllegalArgumentException si el plano o el héroe son nulos
+     */
+    @Override
+    public void imprimirTablero(Plano plano, Heroe heroe) {
+        System.out.println("\n=== ENERGÍA RESTANTE: " + heroe.energia() + " | PUNTOS: " + heroe.getPuntos() + " ===");
+
+        for (int f = 0; f < plano.cantidadFilas(); f++) {
+            for (int c = 0; c < plano.cantidadColumna(); c++) {
+                System.out.print(plano.celda(new Posicion(f, c)).simbolo());
+            }
+            System.out.println(); // salto de línea al finalizar cada fila
+        }
+    }
+
+    /**
+     * Imprime un mensaje en la consola.
+     * @param mensaje El mensaje a imprimir.
+     */
+    @Override
+    public void imprimirMensaje(String mensaje) {
+        System.out.println(mensaje);
+    }
+
+    /**
+     * Imprime el resultado del juego en la consola.
+     * @param victoria true si el jugador ganó, false si perdió.
+     */
+    @Override
+    public void imprimirResultado(boolean victoria) {
+        System.out.println(victoria
+                ? "\n¡Lograste escapar de la mazmorra!"
+                : "\n¡Has perdido! Te quedaste sin energía.");
+    }
+
+    /**
+     * Imprime el inventario del héroe en la consola.
+     * @param inventario El inventario del héroe.
+     * @param items La lista de items que se encuentran en el inventario.
+     */
+    @Override
+    public void imprimirInventario(Inventario inventario) {
+        List<Item> items = inventario.getItemsOrdenados();
+
+        System.out.println("--- INVENTARIO ---");
+        if (items.isEmpty()) {
+            System.out.println("(vacio)");
+            return;
+        }
+        for (int i = 0; i < items.size(); i++) {
+            Item item = items.get(i);
+            System.out.println((i + 1) + ") " + item.getId() + " x" + inventario.cantidad(item));
+        }
+    }
+
+    /**
+     * Imprime los efectos activos del heroe y cuantos pasos le quedan a cada uno.
+     * @param heroe heroe cuyos efectos se muestran
+     * @param agenda agenda que permite calcular cuantos pasos le quedan a cada efecto
+     * @throws IllegalArgumentException si el heroe o la agenda son nulos
+     */
+    @Override
+    public void imprimirEfectosActivos(EfectosActivos efectos, Agenda agenda) {
+        System.out.println("--- EFECTOS ACTIVOS ---");
+        if (efectos.estaVacio()) {
+            System.out.println("(ninguno)");
+            return;
+        }
+        efectos.comoMapa().entrySet().stream()
+                .sorted(Map.Entry.comparingByKey(Comparator.comparing(Efecto::id)))
+                .forEach(entrada -> {
+                    long restantes = entrada.getValue() - agenda.getPasoActual();
+                    System.out.println(entrada.getKey().id() + ": " + restantes
+                            + (restantes == 1 ? " paso" : " pasos"));
+                });
+    }
+
+    /**
+     * Imprime los controles del juego en la consola.
+     * @param entrada EntradaDeJuego que contiene los comandos y sus descripciones.
+     * @throws IllegalArgumentException si la entrada es nula
+     */
+    @Override
+    public void imprimirControles(EntradaDeJuego entrada) {
+        System.out.print("Controles:");
+        System.out.print("  ");
+        System.out.print("Arriba: " + entrada.descripcionDe(Comando.mover(Direccion.ARRIBA)));
+        System.out.print("  ");
+        System.out.print("Abajo: " + entrada.descripcionDe(Comando.mover(Direccion.ABAJO)));
+        System.out.print("  ");
+        System.out.print("Izquierda: " + entrada.descripcionDe(Comando.mover(Direccion.IZQUIERDA)));
+        System.out.print("  ");
+        System.out.print("Derecha: " + entrada.descripcionDe(Comando.mover(Direccion.DERECHA)));
+        System.out.print("  ");
+        System.out.print("Inventario: " + entrada.descripcionDe(Comando.accion(Accion.ABRIR_INVENTARIO)));
+        System.out.print("  ");
+        System.out.println("Salir:     " + entrada.descripcionDe(Comando.accion(Accion.SALIR)));
+    }
+}

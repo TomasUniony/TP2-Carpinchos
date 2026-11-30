@@ -1,8 +1,20 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
-public class Heroe {
+
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
+
+public class Heroe implements Entidad {
+
+    private static final int PRIORIDAD_DE_DIBUJADO = 0;
+
     private int energia;
     private Posicion posicionActual;
-    //private final Inventario(seria un arreglo de items, Item[]) inventario;
+    private final Inventario inventario = new Inventario();
+    private int puntos = 0;
+    private final EfectosActivos efectosActivos = new EfectosActivos();
+    public static char SIMBOLO = 'E';
 
     public Heroe(Posicion pos, int energiaInicial) {
         if (energiaInicial <= 0) {
@@ -18,6 +30,19 @@ public class Heroe {
 
     public Posicion posicion() {
         return this.posicionActual;
+    }
+
+    public Inventario getInventario() {
+        return this.inventario;
+    }
+
+    
+    public void sumarPuntos(int puntos){
+        this.puntos += puntos;
+    }
+
+    public int getPuntos(){
+        return this.puntos;
     }
 
     public void agregarEnergia(int energia){
@@ -42,7 +67,25 @@ public class Heroe {
         this.posicionActual = this.posicionActual.desplazar(dir);
     }
 
+    public EfectosActivos efectos() {
+        return this.efectosActivos;
+    }
+    
     public void cambiarDePlano(Posicion posicion){
         this.posicionActual = posicion;
+    }
+
+    //El símbolo por defecto 
+    @Override
+    public char simbolo() { return SIMBOLO; }
+
+    @Override
+    public boolean interaccion(Heroe heroe, Agenda agenda){
+        return false;
+    }
+
+    @Override
+    public int prioridadDeDibujado(){
+        return PRIORIDAD_DE_DIBUJADO;
     }
 }
