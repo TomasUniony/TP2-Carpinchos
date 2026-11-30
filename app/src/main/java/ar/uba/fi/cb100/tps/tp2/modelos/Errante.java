@@ -1,5 +1,9 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
