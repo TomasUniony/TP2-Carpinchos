@@ -38,7 +38,24 @@ public abstract class Item {
      */
     public abstract void usar(Heroe heroe, Agenda agenda);
 
-    
+    /**
+     * Indica si el item es pasivo (no se usa, solo se activa al recogerlo) o activo (se usa con un comando).
+     * @return true si el item es pasivo, false si es activo
+     */
+    public boolean esPasivo() {
+        return false;
+    }
+
+    /**
+     * Se llama cuando la energia del heroe llega a 0.
+     * @return true si el item funciono. 
+     * Se verifican todos items en resurrección por lo que si algún devuelve true revive
+     * (Aunque seguiria teniendo 0 energia a menos que le agregue energia).
+     */
+    public boolean resurreccion(Heroe heroe, Agenda agenda) {
+        return false;
+    }
+
     @Override
     public boolean equals(Object otro) {
         if (this == otro) {

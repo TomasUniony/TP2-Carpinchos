@@ -5,6 +5,7 @@ import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Celda;
@@ -48,11 +49,12 @@ public class Partida {
 
 
     /**
-     * Usa un item del inventario. Si el heroe no lo tiene, no pasa nada. Si lo tiene cuenta como paso
+     * Usa un item del inventario. Si el heroe no lo tiene, no pasa nada. Si lo tiene cuenta como paso.
+     * Si el item es pasivo (ejm: plumaDeFenix) no pasa nada.
      * @param item item a usar
      */
     public void usarItem(Item item) {
-        if (!this.heroe.getInventario().quitar(item)) {
+        if (item.esPasivo() || !this.heroe.getInventario().quitar(item)) {
             return;
         }
         this.avanzarPaso();
@@ -96,8 +98,8 @@ public class Partida {
         this.resolverInteracciones(celdaDestino);
         this.heroe.quitarEnergia(this.heroe.efectos().costoDe(terreno));
 
-        if(heroe.tieneEnergia() == false){
-            return true; //murio pero si se movio
+        if (!this.heroe.tieneEnergia() && !this.intentarRevivir()) {
+            return true; // murio pero si se movio
         }
 
         if (terreno == Terreno.ESCALERA || terreno == Terreno.PASILLO) {
@@ -140,6 +142,24 @@ public class Partida {
                 celda.quitar(entidad);
             }
         }
+    }
+
+    /**
+     * Si el heroe no tiene energia, busca en su inventario un item que tenga efecto al morir y lo usa.
+     * Si el item funciona, se quita del inventario y el heroe revive con energia.
+     * La energia se la agrega resurreccion
+     * Si no hay item que funcione, el heroe sigue muerto.
+     * @return true si el heroe revive, false si sigue muerto
+     */
+    private boolean intentarRevivir() {
+        Inventario inventario = this.heroe.getInventario();
+        for (Item item : inventario.getItemsOrdenados()) {
+            if (item.resurreccion(this.heroe, this.agenda)) {
+                inventario.quitar(item);
+                return true;
+            }
+        }
+        return false;
     }
 
     //Getters
