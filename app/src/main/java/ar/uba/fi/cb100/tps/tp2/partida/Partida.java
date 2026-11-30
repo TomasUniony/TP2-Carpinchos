@@ -1,13 +1,17 @@
 package ar.uba.fi.cb100.tps.tp2.partida;
 
-import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
-import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
-import ar.uba.fi.cb100.tps.tp2.modelos.mundo.*;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Celda;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Mazmorra;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
@@ -25,7 +29,7 @@ public class Partida {
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
         this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
-        this.planoActual.celda(this.planoActual.posicionEntrada()).cargarContenido(this.heroe); //se carga la celda con el heroe
+        this.planoActual.celda(this.planoActual.posicionEntrada()).agregar(this.heroe); //se carga la celda con el heroe
         this.victoria = false;
     }
 
@@ -55,71 +59,86 @@ public class Partida {
         item.usar(this.heroe, this.agenda);
     }
 
-    public void ejecutarTurno(String entrada) {
-        if(entrada.length() != 1) { //solo se acepta un caracter de entrada
-            return;
+    /**
+     * Mueve al heroe una celda. Si el movimiento no es valido (pared, borde)
+     * no cuenta como paso.
+     * @param direccion direccion del movimiento (null se ignora)
+     * @return true si el heroe se movio
+     */
+    public boolean mover(Direccion direccion) {
+        if (direccion == null) {
+            return false;
         }
 
-        Direccion direccion = Direccion.teclaIngresada(entrada.charAt(0));
-
-        if (direccion == null) { //si el caracter ingresado es distinto al solicitado,
-            return;              //direccion devuelve null y no se realiza el movimiento
+        Posicion destino = this.heroe.posicion().desplazar(direccion);
+        //verifica que la posición a la que me quiero mover está contenida en el plano
+        //y que no sea la misma en la que se encuentra el héroe, sino gastaría energia.
+        if (!this.planoActual.contiene(destino) || destino.equals(this.heroe.posicion())) {
+            return false;
         }
 
-        Posicion posicionActual = this.heroe.posicion();
-        Posicion posicionDestino = this.heroe.posicion().desplazar(direccion);  //se obtiene la posicion destino (no se mueve el heroe)
-
-        if (posicionDestino.fila() >= planoActual.cantidadFilas() || posicionDestino.columna() >= planoActual.cantidadColumna()) {
-            return;
-        }
-
-        Celda celdaActual = this.planoActual.celda(posicionActual); //se obtiene la celda actual
-        Celda celdaDestino = this.planoActual.celda(posicionDestino); //se obtiene la celda destino
+        Celda celdaDestino = this.planoActual.celda(destino);
         Terreno terreno = celdaDestino.terreno();
 
-
-//        boolean puedePisar = terreno.esTransitable() || (this.heroe.efectos().permitePisar(terreno)
-//                && !this.planoActual.esBorde(posicionDestino));
-
-        if (/*puedePisar*/ terreno == Terreno.PARED || posicionDestino.fila() >= planoActual.cantidadFilas()
-                || posicionDestino.columna() >= planoActual.cantidadColumna()) { //si no es transitable volver
-            return;
-        } else if (!celdaDestino.estaVacia()) { //CAMBIAR, LO QUE PASARIA SI CONTIENE UNA ENTIDAD
-            celdaDestino.vaciarContenido();
+        //La celda destino es transitable por defecto? hay algún efecto que modifique eso? Es el borde del mapa?
+        boolean puedePisar = terreno.esTransitable()
+                || (this.heroe.efectos().permitePisar(terreno) && !this.planoActual.esBorde(destino));
+        if (!puedePisar) {
+            return false;
         }
 
-        this.avanzarPaso(); //se verifica el movimiento -> avanza el paso
-        celdaActual.vaciarContenido(); //se saca al heroe de la celda
+        this.avanzarPaso();
 
-        heroe.movimiento(direccion); //se mueve al heroe
-        celdaDestino.cargarContenido(this.heroe);
+        this.planoActual.celda(this.heroe.posicion()).quitar(heroe);
+        this.heroe.movimiento(direccion);
+        celdaDestino.agregar(this.heroe);
 
-//        int costo = this.heroe.efectos().costoDe(terreno);
-        this.heroe.quitarEnergia(terreno.costoEnergia()/*costo*/); //se quita la energia
+        this.resolverInteracciones(celdaDestino);
+        this.heroe.quitarEnergia(this.heroe.efectos().costoDe(terreno));
+
+        if(heroe.tieneEnergia() == false){
+            return true; //murio pero si se movio
+        }
 
         if (terreno == Terreno.ESCALERA || terreno == Terreno.PASILLO) {
-//            Conexion conexion = this.mazmorra.buscarConexion(this.planoActual, posicionDestino);
-            Plano planoDestino = mazmorra.obtenerPlanoDestino(this.planoActual, posicionDestino);
-            if (planoDestino != null) {
-                Posicion posicionPlanoDestino = mazmorra.obtenerPosicionDestino(this.planoActual, posicionDestino);
-
-                if (terreno == Terreno.PASILLO) {
-                    if (posicionDestino.columna() == planoActual.cantidadColumna() - 1) {
-                        posicionPlanoDestino = posicionPlanoDestino.desplazar(Direccion.DERECHA);
-                    } else {
-                        posicionPlanoDestino = posicionPlanoDestino.desplazar(Direccion.IZQUIERDA);
-                    }
-                }
-
-                this.planoActual.celda(posicionDestino).vaciarContenido(); //se saca al heroe de la celda de pasillo y escalera, porque se transporta al otro plano
-                this.planoActual = planoDestino;
-                this.heroe.cambiarDePlano(posicionPlanoDestino);
-                this.planoActual.celda(posicionPlanoDestino).cargarContenido(this.heroe); //Se carga el heroe en la celda, asi se puede visualizar en la consola.
-            }
+            this.cruzarConexion(destino, terreno);
         }
-
         if (terreno == Terreno.SALIDA) {
             this.victoria = true;
+        }
+        return true;
+    }
+
+    /** Lleva al heroe al otro plano de la conexion que acaba de pisar. */
+    private void cruzarConexion(Posicion posicionConexion, Terreno tipo) {
+        Plano planoDestino = this.mazmorra.obtenerPlanoDestino(this.planoActual, posicionConexion);
+        if (planoDestino == null) {
+            return;
+        }
+        Posicion llegada = this.mazmorra.obtenerPosicionDestino(this.planoActual, posicionConexion);
+
+        if (tipo == Terreno.PASILLO) {
+            boolean salePorLaDerecha = posicionConexion.columna() == this.planoActual.cantidadColumna() - 1;
+            llegada = llegada.desplazar(salePorLaDerecha ? Direccion.DERECHA : Direccion.IZQUIERDA);
+        }
+
+        this.planoActual.celda(posicionConexion).quitar(this.heroe);
+        this.planoActual = planoDestino;
+        this.heroe.cambiarDePlano(llegada);
+        this.planoActual.celda(llegada).agregar(this.heroe);
+    }
+
+    
+    //Hace interactuar al heroe con las demas entidades de la celda en la que entro.
+    private void resolverInteracciones(Celda celda) {
+        // contenido() devuelve una copia, asi que se puede quitar mientras se recorre
+        for (Entidad entidad : celda.contenido()) {
+            if (entidad == this.heroe) {
+                continue;
+            }
+            if (entidad.interaccion(this.heroe, this.agenda)) {
+                celda.quitar(entidad);
+            }
         }
     }
 

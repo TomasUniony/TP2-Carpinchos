@@ -7,6 +7,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 public abstract class Cofre implements Entidad{
 
     public static final char SIMBOLO = 'C';
+    public static final int PRIORIDAD_DE_DIBUJADO = 2;
 
     //dejo un ppor defecto por sí en algún momento quiero agregar un cofre que de más o menos puntos
     public static final int PUNTOS_POR_DEFECTO = 100;
@@ -37,19 +38,14 @@ public abstract class Cofre implements Entidad{
      */
     public final void abrir(Heroe heroe, Agenda agenda) {
         heroe.sumarPuntos(this.puntos);
-        this.aplicarEfecto(heroe, agenda);
     }
-
-    // Aplica el efecto del cofre al heroe y a la agenda del juego.
-    protected abstract void aplicarEfecto(Heroe heroe, Agenda agenda);
-
-    // Implementación de la interfaz Entidad
 
     //El símbolo por defecto del cofre es 'C'
     @Override
     public char simbolo() { return SIMBOLO; }
 
-    //Los cofres permiten el paso
     @Override
-    public boolean permitePaso() { return true; }
+    public int prioridadDeDibujado(){
+        return PRIORIDAD_DE_DIBUJADO;
+    }
 }

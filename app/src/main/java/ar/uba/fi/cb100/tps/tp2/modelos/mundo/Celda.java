@@ -1,54 +1,60 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public class Celda {
     private Terreno terreno; // PISO, PARED, ESCALERA, PASILLO
-    private Entidad contenido;      // Cofre, Monstruo, Jugador (puede ser null o un Optional)
+    private final List<Entidad> entidades;     // Cofre, Monstruo, Jugador (puede ser null o un Optional)
 
     public Celda(Terreno terreno) {
         this.terreno = terreno;
-        this.contenido = null;
+        this.entidades = new ArrayList<>(); 
     }
 
     public boolean estaVacia() {
-        return contenido == null;
+        return entidades.isEmpty();
     }
 
     public boolean esTransitable() {
-        return terreno.esTransitable() && (estaVacia() || contenido.permitePaso());
+        return terreno.esTransitable();
     }
 
-    public void cargarContenido(Entidad entidad) {
-        if (!estaVacia()) {
-            throw new IllegalArgumentException("No se puede cargar la celda, esta ocupada por + " + contenido.simbolo());
-        } else if (entidad == null) {
+    public void agregar(Entidad entidad) {
+        if (entidad == null) {
             throw new IllegalArgumentException("No se puede cargar una entidad nula");
-        } else if (!estaVacia()) {
-            throw new IllegalArgumentException("Este terreno ya contiene una entidad");
-        } else {
-            this.contenido = entidad;
         }
+        this.entidades.add(entidad);
     }
 
-    public void vaciarContenido() {
-        this.contenido = null;
+
+    public boolean quitar(Entidad entidad) { 
+    
+        return this.entidades.remove(entidad); 
     }
 
     public Terreno terreno() {
         return this.terreno;
     }
 
-    public Entidad contenido() {
-        return this.contenido;
+    public List<Entidad> contenido() { 
+        return new ArrayList<>(this.entidades); 
     }
 
     public void cambiarTerreno(Terreno terreno) {
         this.terreno = terreno;
     }
 
+    //Entidades ordenadas de mayor a menor prioridad: la primera es la que queda arriba
+    public List<Entidad> entidadesParaDibujar() {
+        List<Entidad> ordenadas = new ArrayList<>(this.entidades);
+        ordenadas.sort(Comparator.comparingInt(Entidad::prioridadDeDibujado));
+        return ordenadas;
+    }
+
     public char simbolo() {
-        if (contenido != null) {
-            return contenido.simbolo();
-        }
-        return terreno.simbolo();
+        List<Entidad> capas = this.entidadesParaDibujar();
+        return capas.isEmpty() ? this.terreno.simbolo() : capas.get(0).simbolo();
     }
 }

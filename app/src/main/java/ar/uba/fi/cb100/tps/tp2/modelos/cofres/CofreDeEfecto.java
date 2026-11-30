@@ -33,7 +33,9 @@ public class CofreDeEfecto extends Cofre {
 
     // El efecto queda activo y la agenda programa su vencimiento.
     @Override
-    protected void aplicarEfecto(Heroe heroe, Agenda agenda) {
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.abrir(heroe, agenda);
         heroe.efectos().activar(this.efecto, this.duracion, agenda);
+        return true;
     }
 }

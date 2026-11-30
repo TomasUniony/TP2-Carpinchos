@@ -1,10 +1,14 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 
 public class Heroe implements Entidad {
+
+    private static final int PRIORIDAD_DE_DIBUJADO = 0;
+
     private int energia;
     private Posicion posicionActual;
     private final Inventario inventario = new Inventario();
@@ -76,5 +80,12 @@ public class Heroe implements Entidad {
     public char simbolo() { return SIMBOLO; }
 
     @Override
-    public boolean permitePaso() { return true; }
+    public boolean interaccion(Heroe heroe, Agenda agenda){
+        return false;
+    }
+
+    @Override
+    public int prioridadDeDibujado(){
+        return PRIORIDAD_DE_DIBUJADO;
+    }
 }

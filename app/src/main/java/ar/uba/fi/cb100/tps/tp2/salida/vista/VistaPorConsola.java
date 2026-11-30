@@ -2,11 +2,13 @@ package ar.uba.fi.cb100.tps.tp2.salida.vista;
 
 import java.util.List;
 
+import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
+import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
-import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
-import ar.uba.fi.cb100.tps.tp2.partida.Partida;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 
 public class VistaPorConsola {
@@ -49,28 +51,13 @@ public class VistaPorConsola {
         }
     }
 
-    /**
-     * Muestra un menú para que el jugador seleccione un item del inventario y lo use.
-     * @param scanner El scanner para leer la entrada del usuario.
-     * @param partida La partida actual.
-     */
-    private void menuInventario(Partida partida) {
-        Inventario inventario = partida.heroe().getInventario();
-        List<Item> items = inventario.getItemsOrdenados();
-
-        imprimirInventario(inventario);
-        if (items.isEmpty()) {
-            return;
-        }
-
-        System.out.print("Numero de item a usar: ");
-        
-        Item itemElegido = entrada.elegirItem(items);
-
-        if (itemElegido == null) {
-            System.out.println("Numero invalido.");
-        return;
-        }
-        partida.usarItem(itemElegido);
+    public void imprimirControles(EntradaDeJuego entrada) {
+        System.out.println("Controles:");
+        System.out.println("  Arriba:    " + entrada.descripcionDe(Comando.mover(Direccion.ARRIBA)));
+        System.out.println("  Abajo:     " + entrada.descripcionDe(Comando.mover(Direccion.ABAJO)));
+        System.out.println("  Izquierda: " + entrada.descripcionDe(Comando.mover(Direccion.IZQUIERDA)));
+        System.out.println("  Derecha:   " + entrada.descripcionDe(Comando.mover(Direccion.DERECHA)));
+        System.out.println("  Inventario: " + entrada.descripcionDe(Comando.accion(Accion.ABRIR_INVENTARIO)));
+        System.out.println("  Salir:     " + entrada.descripcionDe(Comando.accion(Accion.SALIR)));
     }
 }

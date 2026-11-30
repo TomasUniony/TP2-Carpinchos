@@ -9,4 +9,5 @@ import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 public interface EntradaDeJuego {
     Comando leerComando();
     Item elegirItem(List<Item> items);
+    public String descripcionDe(Comando comando);
 }

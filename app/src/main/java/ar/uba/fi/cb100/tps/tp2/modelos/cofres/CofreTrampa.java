@@ -25,7 +25,9 @@ public class CofreTrampa extends Cofre {
     }
 
     @Override
-    protected void aplicarEfecto(Heroe heroe, Agenda agenda) {
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.abrir(heroe, agenda);
         heroe.quitarEnergia(this.danio);
+        return true;
     }
 }

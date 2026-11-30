@@ -13,6 +13,8 @@ public class Plano {
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
 
+
+
     public Plano(String[] plano, Supplier<Cofre> fabricaDeCofres) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
             throw new IllegalArgumentException("El plano no puede estar vacío.");
@@ -35,7 +37,7 @@ public class Plano {
                 Celda celda = new Celda(terreno == null ? Terreno.PISO : terreno);
 
                 switch(c){
-                    case Cofre.SIMBOLO-> celda.cargarContenido(fabricaDeCofres.get());
+                    case Cofre.SIMBOLO-> celda.agregar(fabricaDeCofres.get());
                     
                     // case Monstruo.SIMBOLO -> celda.cargarContenido(fabricaDeMonstruos.get())
                     //IMPORTANTE: cuando pongan Montruos, quita 'M' del anteultimo case

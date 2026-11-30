@@ -27,7 +27,9 @@ public class CofreDeItem extends Cofre {
 
     // El efecto es sumar el item al inventario del héroe.
     @Override
-    protected void aplicarEfecto(Heroe heroe, Agenda agenda) {
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.abrir(heroe, agenda);
         heroe.getInventario().agregar(this.item);
+        return true;
     }
 }

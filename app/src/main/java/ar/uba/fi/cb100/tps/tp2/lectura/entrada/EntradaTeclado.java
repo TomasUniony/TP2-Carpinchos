@@ -54,6 +54,16 @@ public class EntradaTeclado implements EntradaDeJuego {
         }
         
         int indice = this.leerComando().accion().indiceDeItem();
-        return (indice >= 0 && indice < items.size()) ? items.get(indice) : null;
+            return (indice >= 0 && indice < items.size()) ? items.get(indice) : null;
+    }
+
+    @Override
+    public String descripcionDe(Comando comando) {
+        for (Map.Entry<Character, Comando> entrada : TECLAS.entrySet()) {
+            if (entrada.getValue().equals(comando)) {
+                return String.valueOf(entrada.getKey());
+            }
+        }
+        return null;
     }
 }
