@@ -1,5 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+
 public record Posicion(int fila, int columna) {
 
     public Posicion {

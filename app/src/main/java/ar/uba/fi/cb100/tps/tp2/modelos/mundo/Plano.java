@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.Cofre;
 
 public class Plano {
     private final Celda[][] grilla;

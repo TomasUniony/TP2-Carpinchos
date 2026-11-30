@@ -1,12 +1,13 @@
-package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
+package ar.uba.fi.cb100.tps.tp2.partida;
 
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
-import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Direccion;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.*;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;

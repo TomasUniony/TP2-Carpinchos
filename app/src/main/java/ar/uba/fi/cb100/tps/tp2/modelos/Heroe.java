@@ -1,5 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 
 public class Heroe implements Entidad {

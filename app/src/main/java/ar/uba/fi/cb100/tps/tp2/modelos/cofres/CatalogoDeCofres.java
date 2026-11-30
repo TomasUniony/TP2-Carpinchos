@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EnemigosOcultos;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.LavaComoPiso;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.CapaDeIntangibilidad;

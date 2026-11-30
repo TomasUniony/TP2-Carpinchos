@@ -1,4 +1,7 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.items;
+
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 
 /** 
  * Representa un item que puede ser usado por el heroe.

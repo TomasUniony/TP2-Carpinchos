@@ -1,8 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.items;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AguaComoPiso;
 
 /**

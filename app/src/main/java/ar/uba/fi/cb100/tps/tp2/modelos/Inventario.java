@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+
 /**
  * Inventario del heroe: para cada tipo de item guarda cuantas unidades tiene.
  * Usa una tabla hash (tipo -> cantidad).
