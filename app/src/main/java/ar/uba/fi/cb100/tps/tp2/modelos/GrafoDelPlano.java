@@ -1,5 +1,8 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.SimpleWeightedGraph;
