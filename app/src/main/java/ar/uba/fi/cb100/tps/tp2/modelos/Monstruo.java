@@ -1,15 +1,21 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+
 /**
  * Representa un monstruo de la mazmorra
  * 
  */
-public abstract class Monstruo {
+public abstract class Monstruo implements Entidad {
 
     private final Posicion posicionInicial;
     private Posicion posicionActual;
     private EstadoMonstruo estado;
     private static final int DANIO_ATAQUE = 30;
+    public static final char SIMBOLO = 'M';
+    public static final int PRIORIDAD_DE_DIBUJADO = 1;
 
     /**
      * Crea un monstruo activo en su posición inicial
@@ -58,7 +64,7 @@ public abstract class Monstruo {
         if (estado == EstadoMonstruo.ACTIVO) {
             Posicion destino = decidirMovimiento(plano, heroe);
             if (destino == null) {
-                throw new IllegalStateException("Destino");
+                throw new IllegalStateException("Destino nulo");
             }
             this.posicionActual = destino;
 
@@ -78,7 +84,7 @@ public abstract class Monstruo {
     /**
      * Ejecuta el efecto propio del monstruo en el héroe
      * 
-     * @param heroe  heroe héroe alcanzado por el monstruo
+     * @param heroe  héroe alcanzado por el monstruo
      * @param agenda agenda de eventos de la partida
      */
     protected abstract void alAlcanzarAlHeroe(Heroe heroe, Agenda agenda);
@@ -117,4 +123,31 @@ public abstract class Monstruo {
         this.posicionActual = this.posicionInicial;
     }
 
+    /**
+     * Devuelve el caracter que representa al monstruo
+     */
+    @Override
+    public char simbolo() {
+        return SIMBOLO;
+    }
+
+    /**
+     * Ataca al héroe si el monstruo está activo
+     */
+    @Override
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        if (estado == EstadoMonstruo.ACTIVO) {
+            alAlcanzarAlHeroe(heroe, agenda);
+        }
+
+        return false;
+    }
+
+    /**
+     * Devuelve la prioridad del monstruo al mostrar el plano
+     */
+    @Override
+    public int prioridadDeDibujado() {
+        return PRIORIDAD_DE_DIBUJADO;
+    }
 }
