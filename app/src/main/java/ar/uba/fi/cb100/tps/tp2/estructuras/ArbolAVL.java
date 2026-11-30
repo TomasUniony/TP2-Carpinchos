@@ -3,7 +3,7 @@ package ar.uba.fi.cb100.tps.tp2.estructuras;
 import java.util.ArrayList;
 import java.util.List;
 
-//COPY PASTE DEL ARBOL PROPORSIONADO POR LA CATEDRA.
+//COPY PASTE DEL ARBOL PROPORCIONADO POR LA CATEDRA.
 
 /**
  * <b>Árbol AVL</b> (Adelson-Velsky y Landis, 1962): un ABB que se

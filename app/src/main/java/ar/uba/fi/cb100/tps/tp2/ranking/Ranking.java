@@ -20,6 +20,6 @@ public class Ranking {
     }
 
     public List<EntradaDeRanking> todas() {
-        return List.copyOf(entradas.enOrden());   // para que persistencia lo guarde
+        return List.copyOf(entradas.enOrden());//devuelve las entradas de ranking en orden, de mayor a menor
     }
 }
