@@ -240,6 +240,24 @@ public class GeneradorCarpincho implements GeneradorDeLaberinto{
                     pila.push(new int[]{elegida[0], elegida[1]}); //Apilo destino
                 }
             }
+
+            //si una dimension es par, queda una linea interior sin visitar (columnas-2 o filas-2), se abre al azar pegada a un piso
+        if (grilla[0].length % 2 == 0) {
+            int sobrante = grilla[0].length - 2;
+            for (int f = 1; f < grilla.length - 1; f++) {
+                if (grilla[f][sobrante - 1] == PISO && azar.nextBoolean()) {
+                    grilla[f][sobrante] = PISO;
+                }
+            }
+        }
+        if (grilla.length % 2 == 0) {
+            int sobrante = grilla.length - 2;
+            for (int c = 1; c < grilla[0].length - 1; c++) {
+                if (grilla[sobrante - 1][c] == PISO && azar.nextBoolean()) {
+                    grilla[sobrante][c] = PISO;
+                }
+            }
+        }
         }
 
         /**
