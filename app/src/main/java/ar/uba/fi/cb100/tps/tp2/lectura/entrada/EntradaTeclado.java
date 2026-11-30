@@ -17,7 +17,7 @@ public class EntradaTeclado implements EntradaDeJuego {
         Map.entry('s', Comando.mover(Direccion.ABAJO)),
         Map.entry('a', Comando.mover(Direccion.IZQUIERDA)),
         Map.entry('d', Comando.mover(Direccion.DERECHA)),
-        Map.entry('u', Comando.accion(Accion.ABRIR_INVENTARIO)),
+        Map.entry('i', Comando.accion(Accion.ABRIR_INVENTARIO)),
         Map.entry('q', Comando.accion(Accion.SALIR)),
         Map.entry('1', Comando.accion(Accion.ITEM1)),
         Map.entry('2', Comando.accion(Accion.ITEM2)),

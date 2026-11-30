@@ -142,6 +142,7 @@ public class Partida {
         }
     }
 
+    //Getters
     public Plano planoActual() {
         return this.planoActual;
     }
@@ -152,6 +153,14 @@ public class Partida {
 
     public boolean victoria() {
         return this.victoria;
+    }
+
+    public Agenda agenda() {
+        return this.agenda;
+    }
+
+    public long pasos() {
+        return this.pasos;
     }
 
 }
