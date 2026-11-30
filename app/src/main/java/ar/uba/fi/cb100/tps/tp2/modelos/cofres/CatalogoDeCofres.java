@@ -8,12 +8,13 @@ import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EnemigosOcultos;
-import ar.uba.fi.cb100.tps.tp2.modelos.efectos.LavaComoPiso;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Alas;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.CapaDeIntangibilidad;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.PlumaDeFenix;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.PocionDeEnergia;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeAgua;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeLava;
 
 /**
  * Catalogo de tipos de cofre: tabla hash nombre -> tipoDeCofre.
@@ -28,9 +29,11 @@ public class CatalogoDeCofres {
         // (id, constructor)
         this.catalogo.put("COFRE_DE_PUNTOS", CofreDePuntos::new);
         this.catalogo.put("ZAPATOS_DE_AGUA", () -> new CofreDeItem(new ZapatosDeAgua()));
+        this.catalogo.put("ZAPATOS_DE_LAVA", () -> new CofreDeItem(new ZapatosDeLava()));
+        this.catalogo.put("ALAS", () -> new CofreDeItem(new Alas()));
+        this.catalogo.put("PLUMA_DE_FENIX", () -> new CofreDeItem(new PlumaDeFenix()));
         this.catalogo.put("POCION_DE_ENERGIA", () -> new CofreDeItem(new PocionDeEnergia()));
         this.catalogo.put("CAPA_DE_INTANGIBILIDAD", () -> new CofreDeItem(new CapaDeIntangibilidad()));
-        this.catalogo.put("LAVA_COMO_PISO", () -> new CofreDeEfecto(new LavaComoPiso(), 15));
         this.catalogo.put("ENEMIGOS_OCULTOS", () -> new CofreDeEfecto(new EnemigosOcultos(), 20));
         this.catalogo.put("TRAMPA", () -> new CofreTrampa(20));
     }

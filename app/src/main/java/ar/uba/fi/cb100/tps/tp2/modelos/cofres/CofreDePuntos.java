@@ -1,7 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.cofres;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 
 /**
@@ -16,6 +15,8 @@ public class CofreDePuntos extends Cofre {
 
     // No hace nada mas, se suman en abrir.
     @Override
-    protected void aplicarEfecto(Heroe heroe, Agenda agenda) {
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.abrir(heroe, agenda);
+        return true;
     }
 }

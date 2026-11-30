@@ -8,10 +8,9 @@ import org.jgrapht.Graph;
 import org.jgrapht.alg.connectivity.ConnectivityInspector;
 import org.jgrapht.graph.SimpleWeightedGraph;
 
+import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Conexion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CatalogoDeCofres;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;

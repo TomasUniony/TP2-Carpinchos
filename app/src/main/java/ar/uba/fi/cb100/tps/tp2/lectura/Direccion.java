@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.lectura;
 
 public enum Direccion {
     ARRIBA(-1, 0),
@@ -18,13 +18,4 @@ public enum Direccion {
 
     public int deltaColumna() { return this.deltaColumna; }
 
-    public static Direccion teclaIngresada(char tecla) {
-        return switch (Character.toLowerCase(tecla)) {
-            case 'w' -> ARRIBA;
-            case 's' -> ABAJO;
-            case 'a' -> IZQUIERDA;
-            case 'd' -> DERECHA;
-            default -> null; //Si es otra tecla, devuelve null
-        };
-    }
 }

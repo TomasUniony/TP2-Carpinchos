@@ -4,14 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.Cofre;
 
 public class Plano {
     private final Celda[][] grilla;
     private boolean salida;
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
+
+
 
     public Plano(String[] plano, Supplier<Cofre> fabricaDeCofres) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
@@ -35,7 +37,7 @@ public class Plano {
                 Celda celda = new Celda(terreno == null ? Terreno.PISO : terreno);
 
                 switch(c){
-                    case Cofre.SIMBOLO-> celda.cargarContenido(fabricaDeCofres.get());
+                    case Cofre.SIMBOLO-> celda.agregar(fabricaDeCofres.get());
                     
                     // case Monstruo.SIMBOLO -> celda.cargarContenido(fabricaDeMonstruos.get())
                     //IMPORTANTE: cuando pongan Montruos, quita 'M' del anteultimo case

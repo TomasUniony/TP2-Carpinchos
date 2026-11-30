@@ -1,6 +1,5 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
 
 /**
  * Efecto temporal que hace que los enemigos no se vean.

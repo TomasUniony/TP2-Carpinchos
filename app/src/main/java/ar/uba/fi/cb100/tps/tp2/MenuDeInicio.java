@@ -1,11 +1,10 @@
 package ar.uba.fi.cb100.tps.tp2;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Dificultad;
-import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
-
-import java.io.IOException;
 import java.util.Scanner;
+
+import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
+import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class MenuDeInicio {
 

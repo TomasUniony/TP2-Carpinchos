@@ -1,9 +1,8 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.cofres;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
-import ar.uba.fi.cb100.tps.tp2.modelos.Cofre;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 
 /**
  * Cofre de item: al abrirlo, el heroe recibe un item.
@@ -28,7 +27,9 @@ public class CofreDeItem extends Cofre {
 
     // El efecto es sumar el item al inventario del héroe.
     @Override
-    protected void aplicarEfecto(Heroe heroe, Agenda agenda) {
+    public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.abrir(heroe, agenda);
         heroe.getInventario().agregar(this.item);
+        return true;
     }
 }

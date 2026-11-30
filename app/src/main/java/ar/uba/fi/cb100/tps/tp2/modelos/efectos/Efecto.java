@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
