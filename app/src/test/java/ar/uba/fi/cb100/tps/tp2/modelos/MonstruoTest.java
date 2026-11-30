@@ -1,5 +1,9 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
@@ -14,6 +18,14 @@ class MonstruoTest {
         assertEquals(EstadoMonstruo.ACTIVO, monstruo.getEstado());
         assertEquals(inicial, monstruo.getPosicionInicial());
         assertEquals(inicial, monstruo.getPosicionActual());
+    }
+
+    @Test
+    void representaAlMonstruoComoEntidad() {
+        Monstruo monstruo = monstruoConPosicion(new Posicion(1, 1));
+
+        assertEquals('M', monstruo.simbolo());
+        assertEquals(1, monstruo.prioridadDeDibujado());
     }
 
     @Test
@@ -48,6 +60,17 @@ class MonstruoTest {
         monstruo.mover(planoDePrueba(), new Posicion(1, 3));
 
         assertEquals(inicial, monstruo.getPosicionActual());
+    }
+
+    @Test
+    void monstruoDormidoNoAtaca() {
+        Monstruo monstruo = monstruoConPosicion(new Posicion(1, 1));
+        Heroe heroe = new Heroe(new Posicion(1, 1), 100);
+
+        monstruo.dormir();
+
+        assertFalse(monstruo.interaccion(heroe, new Agenda()));
+        assertEquals(100, heroe.energia());
     }
 
     @Test
@@ -86,7 +109,7 @@ class MonstruoTest {
         monstruo.mover(planoDePrueba(), heroe.posicion());
         assertEquals(heroe.posicion(), monstruo.getPosicionActual());
 
-        monstruo.atacarYVolver(heroe);
+        assertFalse(monstruo.interaccion(heroe, new Agenda()));
 
         assertEquals(70, heroe.energia());
         assertEquals(inicial, monstruo.getPosicionActual());
@@ -105,13 +128,14 @@ class MonstruoTest {
 
     /** Crea un plano para las pruebas. */
     private static Plano planoDePrueba() {
-        return new Plano(new String[]{
+        return new Plano(new String[] {
                 "#####",
                 "#E..#",
                 "#####",
                 "#####",
                 "#####"
-        });
+
+        }, CofreDePuntos::new);
     }
 
     /** Crea un monstruo con un destino fijo. */
@@ -130,7 +154,7 @@ class MonstruoTest {
 
             @Override
             protected void alAlcanzarAlHeroe(Heroe heroe, Agenda agenda) {
-                // No se utiliza en estas pruebas.
+                atacarYVolver(heroe);
             }
         };
     }
