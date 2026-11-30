@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.persistencia;
+package ar.uba.fi.cb100.tps.tp2.persistencia.records;
 
 import java.util.List;
 
