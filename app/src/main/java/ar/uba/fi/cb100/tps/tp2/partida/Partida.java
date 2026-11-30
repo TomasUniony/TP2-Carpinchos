@@ -1,6 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.partida;
 
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
@@ -13,6 +14,10 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Mazmorra;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
+import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
+import ar.uba.fi.cb100.tps.tp2.ranking.Puntaje;
+
+import java.time.LocalDate;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
@@ -23,6 +28,7 @@ public class Partida {
     private boolean victoria;
     private final Agenda agenda;
     private long pasos;
+    private final Dificultad dificultad;
 
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
         this.agenda = new Agenda();
@@ -32,6 +38,7 @@ public class Partida {
         this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
         this.planoActual.celda(this.planoActual.posicionEntrada()).agregar(this.heroe); //se carga la celda con el heroe
         this.victoria = false;
+        this.dificultad = configuracion.dificultad();
     }
 
     public boolean finalizada() {
@@ -160,6 +167,26 @@ public class Partida {
             }
         }
         return false;
+    }
+
+    /**
+     * Arma la entrada de ranking de esta partida.
+     * @param nombre nombre del jugador
+     * @param fecha fecha en que termino la partida
+     * @throws IllegalStateException si la partida todavia no termino
+     */
+    public EntradaDeRanking entradaDeRanking(String nombre, LocalDate fecha) {
+        if (!finalizada()) {
+            throw new IllegalStateException("La partida todavia no termino.");
+        }
+        return new EntradaDeRanking(nombre, puntaje().valor(), this.dificultad, fecha);
+    }
+
+    /**
+     * @return el puntaje actual: puntos de cofres + energia restante * 2 - pasos
+     */
+    public Puntaje puntaje() {
+        return new Puntaje(this.heroe.getPuntos(), this.heroe.energia(), Math.toIntExact(this.pasos));
     }
 
     //Getters

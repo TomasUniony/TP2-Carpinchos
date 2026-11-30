@@ -10,4 +10,5 @@ public interface EntradaDeJuego {
     Comando leerComando();
     Item elegirItem(List<Item> items);
     public String descripcionDe(Comando comando);
+    String leerNombre();
 }

@@ -4,11 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeAgua;
 import org.junit.jupiter.api.Test;
 
 class InventarioTest {
 
-    private static final Item ZAPATOS = Item.ZAPATOS_DE_AGUA;
+    private static final Item ZAPATOS = new ZapatosDeAgua();
 
     @Test
     void inventarioNuevoEstaVacio() {

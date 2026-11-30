@@ -74,15 +74,19 @@ public class Mazmorra {
             this.azar = new Random();
         }
 
-        int cofresPorPlano = configuracion.dificultad().cantCofres() / cantidadPlanos; //Repartir cofres y monstruos totales
-        int monstruosPorPlano = configuracion.dificultad().cantMonstruos() / cantidadPlanos; // entre la cantidad de planos
+        int totalCofres = configuracion.dificultad().cantCofres(); //Repartir cofres y monstruos totales
+        int totalMonstruos = configuracion.dificultad().cantMonstruos(); // entre la cantidad de planos
+        int indicePlanoSalida = elegirPlanoSalida(configuracion.dificultad(), cantidadPlanos);
 
         for (int i = 0; i < cantidadPlanos; i++) {
             long semillaEstePlano = azar.nextLong(); //esto es lo que hace posible reproducir las partidas
-            boolean conSalida = (i == cantidadPlanos - 1); //devuelve true si es el ultimo plano, donde deberia estar la salida.
+            boolean conSalida = (i == indicePlanoSalida);
 
-            //arma el json de entrada especifico para este plano
-            String entradaPlano = GestorJson.armarJsonEntradaPlano(configuracion.dificultad(), semillaEstePlano, conSalida, cofresPorPlano, monstruosPorPlano);
+            int cofresEstePlano = repartir(totalCofres, cantidadPlanos, i);
+            int monstruosEstePlano = repartir(totalMonstruos, cantidadPlanos, i);
+
+                    //arma el json de entrada especifico para este plano
+            String entradaPlano = GestorJson.armarJsonEntradaPlano(configuracion.dificultad(), semillaEstePlano, conSalida, cofresEstePlano, monstruosEstePlano);
 
             String stringPlanoSalida = generador.generar(entradaPlano); //genera el plano
             GestorJson.guardarJson(stringPlanoSalida, i + 1); //guarda el plano
@@ -93,6 +97,22 @@ public class Mazmorra {
 
         return planos;
     }
+
+    private int elegirPlanoSalida(Dificultad dificultad, int cantidadPlanos) { //en caso de que haya mas de 1 tablero
+        if (dificultad.cantTableros() > 1) {                                   //pone la salida enun plano random
+            return this.azar.nextInt(cantidadPlanos);
+        }
+        return cantidadPlanos - 1;
+    }
+
+    private static int repartir(int total, int cantidadPlanos, int indicePlano) {
+        int cantidad = total / cantidadPlanos;
+        if (indicePlano < total % cantidadPlanos) {
+            cantidad++;
+        }
+        return cantidad;
+    }
+
 
     //se encarga de crear las conexiones entre planos
     private void construirConexiones(Dificultad dificultad) {
@@ -130,8 +150,8 @@ public class Mazmorra {
             posicionA = posicionB = elegirCandidatoAlAzar(candidatos); //misma posicion para ambos
         } else if (tipo == Terreno.PASILLO) {
 
-            List<Posicion> candidatosA = planoA.obtenerCandidatoBordeDerecho(); //se buscan todas las posibilidades de pasillos, para elegir una al azar
-            List<Posicion> candidatosB = planoB.obtenerCandidatoBordeIzquierdo();
+            List<Posicion> candidatosA = planoA.obtenerCandidatosBordeDerecho(); //se buscan todas las posibilidades de pasillos, para elegir uno al azar
+            List<Posicion> candidatosB = planoB.obtenerCandidatosBordeIzquierdo();
 
             posicionA = elegirCandidatoAlAzar(candidatosA);
             posicionB = elegirCandidatoAlAzar(candidatosB);

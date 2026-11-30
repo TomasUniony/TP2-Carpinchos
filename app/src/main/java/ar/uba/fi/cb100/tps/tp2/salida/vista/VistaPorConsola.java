@@ -16,6 +16,8 @@ import ar.uba.fi.cb100.tps.tp2.modelos.efectos.Efecto;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
+import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
 import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
 
 
@@ -124,5 +126,29 @@ public class VistaPorConsola implements VistaDeJuego{
         System.out.print("Inventario: " + entrada.descripcionDe(Comando.accion(Accion.ABRIR_INVENTARIO)));
         System.out.print("  ");
         System.out.println("Salir:     " + entrada.descripcionDe(Comando.accion(Accion.SALIR)));
+    }
+
+    /**
+     * Imprime el ranking en consola como una tabla.
+     * @param entradas entradas del ranking, ya ordenadas de mayor a menor puntaje
+     */
+    @Override
+    public void imprimirRanking(List<EntradaDeRanking> entradas) { //"=".repeat(54) -> actua como separador
+        System.out.println("\n" + "=".repeat(54));           //"%-5s %-15s %8s   %-10s %s%n" -> formato
+        System.out.println("                  RANKING - TOP " + Ranking.CANTIDAD_A_MOSTRAR);
+        System.out.println("=".repeat(54));
+
+        if (entradas.isEmpty()) {
+            System.out.println("Todavía no hay partidas registradas.");
+        } else {
+            System.out.printf("%-5s %-15s %8s   %-10s %s%n", "Pos.", "Jugador", "Puntaje", "Dificultad", "Fecha");
+            System.out.println("-".repeat(54));
+            for (int i = 0; i < entradas.size(); i++) {
+                EntradaDeRanking e = entradas.get(i);
+                System.out.printf("%-5s %-15s %8s   %-10s %s%n", (i + 1) + ".", e.nombre(), e.puntaje(),
+                        e.dificultad().nombreDificultad(), e.fecha());
+            }
+        }
+        System.out.println("=".repeat(54));
     }
 }
