@@ -107,5 +107,10 @@ public class Veloz extends Monstruo {
         return "Veloz";
     }
 
+    @Override
+    protected String descripcionDelAtaque() {
+        return getNombre() + " te alcanzó: -" + DANIO_ATAQUE + " de energía. Se quedó dormido.";
+    }
+
 }
 

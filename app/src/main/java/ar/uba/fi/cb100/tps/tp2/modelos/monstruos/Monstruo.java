@@ -20,6 +20,7 @@ public abstract class Monstruo implements Entidad {
     public static final int PRIORIDAD_DE_DIBUJADO = 1;
     private static final String NOMBRE_POR_DEFECTO = "Monstruo";
     private final String nombre;
+    private String mensaje;
 
     /**
      * Crea un monstruo activo en su posición inicial
@@ -148,12 +149,33 @@ public abstract class Monstruo implements Entidad {
      */
     @Override
     public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.mensaje = null; //evita que un monstruo dormido repita el mensaje de su ataque anterior
         if (estado == EstadoMonstruo.ACTIVO) {
             alAlcanzarAlHeroe(heroe, agenda);
+            this.mensaje = descripcionDelAtaque();
         }
 
         return false;
     }
+
+    /**
+     * Describe lo que pasó al alcanzar al héroe. Por defecto, el ataque básico.
+     * Los tipos con otro efecto la redefinen.
+     *
+     * @return descripción para mostrarle al jugador
+     */
+    protected String descripcionDelAtaque() {
+        return getNombre() + " te alcanzó: -" + DANIO_ATAQUE + " de energía. Volvió a su posición inicial.";
+    }
+
+    /**
+     * @return qué pasó en la última interacción, o null si el monstruo estaba dormido
+     */
+    @Override
+    public String mensajeDeInteraccion() {
+        return this.mensaje;
+    }
+
 
     /**
      * Devuelve la prioridad del monstruo al mostrar el plano

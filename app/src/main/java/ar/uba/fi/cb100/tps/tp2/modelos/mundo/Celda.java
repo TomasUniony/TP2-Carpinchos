@@ -67,4 +67,8 @@ public class Celda {
         }
         return this.terreno.simbolo();
     }
+
+    public boolean contiene(Entidad entidad) {
+        return this.entidades.contains(entidad);
+    }
 }
