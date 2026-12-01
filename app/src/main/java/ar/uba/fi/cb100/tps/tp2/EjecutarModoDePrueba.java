@@ -10,6 +10,7 @@ import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Alas;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.CapaDeIntangibilidad;
+import ar.uba.fi.cb100.tps.tp2.modelos.items.PlumaDeFenix;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.PocionDeEnergia;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeAgua;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeLava;
@@ -28,13 +29,14 @@ public class EjecutarModoDePrueba {
         Scanner scanner = new Scanner(System.in);
 
         // No pasa por el menu, asi no reescribe configuracion.json
-        Configuracion configuracion = new Configuracion(Dificultad.FACIL, SEMILLA_FIJA);
+        Configuracion configuracion = new Configuracion(Dificultad.DIFICIL, SEMILLA_FIJA);
         Partida partida = new Partida(new GeneradorCarpincho(), configuracion);
 
         Heroe heroe = partida.heroe();
         heroe.getInventario().agregar(new ZapatosDeAgua(), UNIDADES_POR_ITEM);
         heroe.getInventario().agregar(new ZapatosDeLava(), UNIDADES_POR_ITEM);
         heroe.getInventario().agregar(new Alas(), UNIDADES_POR_ITEM);
+        heroe.getInventario().agregar(new PlumaDeFenix(), UNIDADES_POR_ITEM);
         heroe.getInventario().agregar(new CapaDeIntangibilidad(), UNIDADES_POR_ITEM);
         heroe.getInventario().agregar(new PocionDeEnergia(), UNIDADES_POR_ITEM);
 
