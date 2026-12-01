@@ -1,12 +1,22 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
-public class Heroe {
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
+
+public class Heroe implements Entidad {
+
+    private static final int PRIORIDAD_DE_DIBUJADO = 0;
+    private static final String NOMBRE_POR_DEFECTO = "Heroe";
+
     private int energia;
+    private final String nombre;
     private Posicion posicionActual;
     private final Inventario inventario = new Inventario();
     private int puntos = 0;
-    //Efectos activos y el paso en el que vence cada uno.
     private final EfectosActivos efectosActivos = new EfectosActivos();
+    public static char SIMBOLO = 'E';
 
     public Heroe(Posicion pos, int energiaInicial) {
         if (energiaInicial <= 0) {
@@ -14,6 +24,16 @@ public class Heroe {
         }
         this.posicionActual = pos;
         this.energia = energiaInicial;
+        this.nombre = NOMBRE_POR_DEFECTO;
+    }
+
+    public Heroe(Posicion pos, int energiaInicial, String nombre) {
+        if (energiaInicial <= 0) {
+            throw new IllegalArgumentException("Energia inicial invalida: " + energiaInicial);
+        }
+        this.posicionActual = pos;
+        this.energia = energiaInicial;
+        this.nombre = nombre;
     }
 
     public int energia() {
@@ -58,8 +78,33 @@ public class Heroe {
     public void movimiento(Direccion dir) {
         this.posicionActual = this.posicionActual.desplazar(dir);
     }
-    
+
     public EfectosActivos efectos() {
         return this.efectosActivos;
+    }
+    
+    public void cambiarDePlano(Posicion posicion){
+        this.posicionActual = posicion;
+    }
+
+    //El símbolo por defecto 
+    @Override
+    public char simbolo() { 
+        return SIMBOLO; 
+    }
+
+    @Override
+    public String getNombre(){
+        return this.nombre;
+    }
+
+    @Override
+    public boolean interaccion(Heroe heroe, Agenda agenda){
+        return false;
+    }
+
+    @Override
+    public int prioridadDeDibujado(){
+        return PRIORIDAD_DE_DIBUJADO;
     }
 }

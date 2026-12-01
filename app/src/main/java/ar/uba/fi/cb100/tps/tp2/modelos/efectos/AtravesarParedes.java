@@ -1,7 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Terreno;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
 /**
  * Efecto temporal que permite atravesar paredes.
@@ -26,5 +25,15 @@ public class AtravesarParedes extends Efecto {
     @Override
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.PARED ? Terreno.PISO.costoEnergia() : costoActual;
+    }
+
+    @Override
+    public String getNombre() {
+        return "Atravesar paredes";
+    }
+
+    @Override 
+    public String descripcion(){
+        return "Puedes atravezar las paredes";
     }
 }

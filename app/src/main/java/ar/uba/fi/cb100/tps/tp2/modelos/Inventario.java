@@ -1,8 +1,13 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+
+import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 
 /**
  * Inventario del heroe: para cada tipo de item guarda cuantas unidades tiene.
@@ -68,6 +73,13 @@ public class Inventario {
 
     public boolean estaVacio() {
         return this.items.isEmpty();
+    }
+    
+    //Devuelve una liste ordenada por el Id
+    public List<Item> getItemsOrdenados() {
+        List<Item> lista = new ArrayList<>(this.items.keySet());
+        lista.sort(Comparator.comparing(Item::getId));
+        return lista;
     }
 
     //Vista de solo lectura del contenido, util para mostrarlo o guardarlo en JSON.

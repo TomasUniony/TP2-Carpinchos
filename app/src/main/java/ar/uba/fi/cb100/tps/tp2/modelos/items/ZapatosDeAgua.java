@@ -1,8 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.items;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AguaComoPiso;
 
 /**
@@ -13,11 +12,12 @@ import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AguaComoPiso;
 public class ZapatosDeAgua extends Item {
 
     private static final String ID = "ZAPATOS_DE_AGUA";
+    private static final String NOMBRE = "Zapatos de Agua";
     public static final int DURACION_EN_PASOS = 20;
 
     /// Constructor
     public ZapatosDeAgua() {
-        super(ID);
+        super(ID, NOMBRE);
     }
 
     //El agua cuesta como piso durante DURACION_EN_PASOS pasos.

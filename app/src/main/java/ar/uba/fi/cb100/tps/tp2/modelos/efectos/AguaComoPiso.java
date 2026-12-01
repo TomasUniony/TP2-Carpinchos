@@ -1,7 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Terreno;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
 /**
  * Efecto temporal que hace que el agua cueste como piso.
@@ -20,5 +19,15 @@ public class AguaComoPiso extends Efecto {
     @Override
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.AGUA ? Terreno.PISO.costoEnergia() : costoActual;
+    }
+
+    @Override
+    public String getNombre() {
+        return "Caminar sobre agua"; 
+    }
+
+    @Override 
+    public String descripcion(){
+        return "Puedes caminar sobre el agua";
     }
 }

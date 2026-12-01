@@ -1,7 +1,6 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
-import ar.uba.fi.cb100.tps.tp2.modelos.Terreno;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 
 /**
  * Efecto temporal que hace que la lava cueste como piso.
@@ -16,9 +15,19 @@ public class LavaComoPiso extends Efecto {
         super(ID);
     }
 
+    @Override
+    public String getNombre() {
+        return "Caminar sobre lava";
+    }
+
     //Entrar a la lava cuesta como entrar al piso.
     @Override
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.LAVA ? Terreno.PISO.costoEnergia() : costoActual;
+    }
+    
+    @Override 
+    public String descripcion(){
+        return "Puedes caminar sobre la lava";
     }
 }

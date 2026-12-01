@@ -1,6 +1,5 @@
 package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Efecto;
 
 /**
  * Efecto temporal que hace que los enemigos no se vean.
@@ -19,5 +18,15 @@ public class EnemigosOcultos extends Efecto {
     @Override
     public boolean ocultaEnemigos() {
         return true;
+    }
+
+    @Override
+    public String getNombre() {
+        return "Enemigos invisibles";
+    }
+    
+    @Override 
+    public String descripcion(){
+        return "Debe ser el viento";
     }
 }

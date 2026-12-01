@@ -13,6 +13,24 @@ public class ValidadorDePlano {
     //Constructor privado para que no se pueda instanciar la clase
     private ValidadorDePlano() { }
 
+    /**
+     * Valida un plano en formato B.3 contra las once reglas de B.4.
+     * @param planoJson String de salida de un generador
+     * @throws IllegalArgumentException si alguna regla falla
+     */
+    public static void validar(String planoJson) {
+        LectorDePlano.validar(planoJson);
+    }
+
+    /**
+     * Valida un plano en formato B.3 contra las once reglas de B.4.
+     * @param planoJson JsonObject de salida de un generador
+     * @throws IllegalArgumentException si alguna regla falla
+     */
+    public static void validar(JsonObject plano) {
+        LectorDePlano.validar(plano);
+    }
+
     //Clase para guardar los parametros leidos del JSON de entrada
     private record Parametros(JsonObject original, String dificultad, int filas,
                             int columnas, long semilla, int cofres,
@@ -111,7 +129,8 @@ public class ValidadorDePlano {
     }
 
     // Lectura de plano
-    private record Plano(Parametros parametros, char[][] grilla, JsonObject entradaDeclarada, JsonObject salidaDeclarada) { }
+    private record Plano(Parametros parametros, char[][] grilla,
+                     JsonObject entradaDeclarada, JsonElement salidaDeclarada) { }
 
     /**
      * Lee un plano en formato B.3 y lo valida contra las reglas de B.4.
@@ -208,9 +227,8 @@ public class ValidadorDePlano {
             try {
                 Parametros pedido = LectorDeParametros.leer(raiz.getAsJsonObject(CLAVE_PARAMETROS));
                 char[][] grilla = leerGrilla(raiz.getAsJsonArray(CLAVE_PLANO));
-                return new Plano(pedido, grilla, raiz.getAsJsonObject(CLAVE_ENTRADA), raiz.getAsJsonObject(CLAVE_SALIDA));
+                return new Plano(pedido, grilla, raiz.getAsJsonObject(CLAVE_ENTRADA), raiz.get(CLAVE_SALIDA));
             } catch (ClassCastException | IllegalStateException e) {
-                //un campo con el tipo equivocado (por ejemplo "plano" que no es un arreglo)
                 throw new IllegalArgumentException(ERROR_MSG_JSON_INVALIDO, e);
             }
         }
@@ -227,11 +245,20 @@ public class ValidadorDePlano {
 
         /**
          * Valida un plano en formato B.3 contra las once reglas de B.4.
-         * @param planoJson JSON de salida del generador
-         * @throws IllegalArgumentException si alguna regla falla; el mensaje empieza con el numero de regla
+         * @param planoJson String de salida de un generador
+         * @throws IllegalArgumentException si alguna regla falla
          */
         public static void validar(String planoJson) {
-            Plano plano = LectorDePlano.leer(parsear(planoJson));   //R2 y la forma de R1 se verifican al leer
+            validar(parsear(planoJson));
+        }
+
+        /**
+         * Valida un plano en formato B.3 contra las once reglas de B.4.
+         * @param planoJson JSON de salida de un generador
+         * @throws IllegalArgumentException si alguna regla falla
+         */
+        public static void validar(JsonObject planoJson) {
+            Plano plano = LectorDePlano.leer(planoJson);   //R2 y la forma de R1 se verifican al leer
             char[][] grilla = plano.grilla();
             Parametros parametros = plano.parametros();
 
@@ -309,7 +336,9 @@ public class ValidadorDePlano {
                 throw new IllegalArgumentException(ERROR_MSG_R4 + " (el campo entrada no coincide con la E)");
             }
             if (conSalida) {
-                if (!coincide(plano.salidaDeclarada(), buscarCaracter(grilla, SimbolosValidos.SALIDA.caracter))) {
+                if (plano.salidaDeclarada().isJsonNull()
+                        || !coincide(plano.salidaDeclarada().getAsJsonObject(),
+                                    buscarCaracter(grilla, SimbolosValidos.SALIDA.caracter))) {
                     throw new IllegalArgumentException(ERROR_MSG_R4 + " (el campo salida no coincide con la S)");
                 }
             } else if (!plano.salidaDeclarada().isJsonNull()) {
@@ -474,20 +503,19 @@ public class ValidadorDePlano {
         }
 
         private static boolean coincide(JsonObject declarada, int[] posicion){
-            return declarada.get("fila").getAsInt() == posicion[0] && declarada.get("columna").getAsInt() == posicion[1];
+            return declarada.get("fila").getAsInt() == posicion[0] + 1
+                    && declarada.get("columna").getAsInt() == posicion[1] + 1;
         }
 
-        private static int contarTransitables(char[][] grilla){
+        private static int contarTransitables(char[][] grilla) {
             int total = 0;
-
-            for (int fila = 1; fila < grilla.length - 1; fila++) {
-                for (int col = 1; col < grilla[0].length - 1; col++) {
-                    if (grilla[fila][col] == SimbolosValidos.PISO.caracter) {
+            for (char[] fila : grilla) {
+                for (char celda : fila) {
+                    if (celda != SimbolosValidos.PARED.caracter) {
                         total++;
                     }
                 }
             }
-
             return total;
         }
 
@@ -496,7 +524,7 @@ public class ValidadorDePlano {
             try {
                 return JsonParser.parseString(json).getAsJsonObject();
             } catch (RuntimeException e) {
-                throw new IllegalArgumentException(LectorDeParametros.ERROR_MSG_JSON_INVALIDO, e);
+                throw new IllegalArgumentException(LectorDeParametros.ERROR_MSG_JSON_INVALIDO + ": " + e.getMessage(), e);
             }
         }
 

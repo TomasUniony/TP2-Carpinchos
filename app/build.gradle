@@ -26,6 +26,8 @@ repositories {
 
 // --- Librerías que usamos ---------------------------------------------
 dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+    
     // Librería externa de ejemplo: utilidades de texto (StringUtils, etc.).
     implementation 'org.apache.commons:commons-lang3:3.17.0'
 

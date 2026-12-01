@@ -1,54 +1,48 @@
 package ar.uba.fi.cb100.tps.tp2;
 
+import java.time.LocalDate;
 import java.util.Scanner;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.Configuracion;
-import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
-import ar.uba.fi.cb100.tps.tp2.modelos.Partida;
-import ar.uba.fi.cb100.tps.tp2.modelos.Plano;
-import ar.uba.fi.cb100.tps.tp2.modelos.VistaConsola;
+import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
+import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
+import ar.uba.fi.cb100.tps.tp2.partida.BucleDeJuego;
+import ar.uba.fi.cb100.tps.tp2.partida.Partida;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
+import ar.uba.fi.cb100.tps.tp2.persistencia.GestorRanking;
+import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
+import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaPorConsola;
 
 public class EjecutarJuego {
-
-    static void main(String[] args) {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Ranking ranking = GestorRanking.cargar(); //carga los ranking
+        VistaDeJuego vista = new VistaPorConsola();
+        EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
 
-        Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial(); //lee la configuracion inicial del juego
-        Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(scanner, configuracionInicial); //carga el menu de inicio, donde se pueden cambiar los parametros
+        Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
+        Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(configuracionInicial, ranking, entrada, vista);
 
-        if (configuracionPartida == null) { //se elige no jugar la partida, configuracionPartida es null
-            System.out.println("Partida cancelada.");
+        if (configuracionPartida == null) { // se eligio salir desde el menu
+            vista.imprimirMensaje("Partida cancelada.");
             return;
         }
 
-        GeneradorDeLaberinto generador = new GeneradorCarpincho(); //se instancia el generador y la partida
-        Partida partida = new Partida(generador, configuracionPartida);
+        Partida partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
 
+        new BucleDeJuego(partida, entrada, vista).jugar();
 
-
-        bucleDeJuego(scanner, partida);
-    }
-
-    private static void bucleDeJuego(Scanner scanner, Partida partida) {
-        while (!partida.finalizada()) {
-            Plano planoActual = partida.planoActual();
-            Heroe heroe = partida.heroe();
-
-            VistaConsola.imprimirTablero(planoActual, heroe.posicion(), heroe.energia()); //se imprime la vista por consola
-
-            System.out.println("\nIngrese movimiento (w: arriba, s: abajo, a: izquierda, d: derecha): ");
-
-            String entrada = scanner.nextLine().trim().toLowerCase(); //el usuario escribe la entrada
-
-            partida.ejecutarTurno(entrada);
-        }
-
-        if (partida.victoria()) {
-            System.out.println("\n¡Lograste escapar de la mazmorra!");
-        } else {
-            System.out.println("\n¡Has perdido! Te quedaste sin energía.");
+        if (partida.finalizada()) {
+            registrarEnRanking(ranking, partida.entradaDeRanking(entrada.leerNombre(), LocalDate.now()), vista);
         }
     }
 
+    private static void registrarEnRanking(Ranking ranking, EntradaDeRanking entrada, VistaDeJuego vista) {
+        ranking.agregar(entrada);
+        GestorRanking.guardar(ranking);
+        vista.imprimirRanking(ranking.mejores(Ranking.CANTIDAD_A_MOSTRAR));
+    }
 }
