@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
+
 public class Celda {
     private Terreno terreno; // PISO, PARED, ESCALERA, PASILLO
     private final List<Entidad> entidades;     // Cofre, Monstruo, Jugador (puede ser null o un Optional)
@@ -53,8 +55,16 @@ public class Celda {
         return ordenadas;
     }
 
-    public char simbolo() {
-        List<Entidad> capas = this.entidadesParaDibujar();
-        return capas.isEmpty() ? this.terreno.simbolo() : capas.get(0).simbolo();
+    /**
+     * Simbolo de la celda, opcionalmente sin mostrar a los monstruos.
+     * @param ocultarMonstruos true para dibujar lo que haya debajo de los monstruos
+     */
+    public char simbolo(boolean ocultarMonstruos) {
+        for (Entidad entidad : this.entidadesParaDibujar()) {
+            if (!(ocultarMonstruos && entidad instanceof Monstruo)) {
+                return entidad.simbolo();
+            }
+        }
+        return this.terreno.simbolo();
     }
 }

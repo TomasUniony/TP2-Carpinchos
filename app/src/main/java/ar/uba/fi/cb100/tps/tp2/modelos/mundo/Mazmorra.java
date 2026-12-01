@@ -22,12 +22,15 @@ public class Mazmorra {
     private final List<Conexion> conexiones; //facilita buscar que conexion corresponde a una determinada posicion
     private final Plano planoSalida;
     private final Posicion posSalida;
-    private final CatalogoDeCofres catalogoDeCofres = new CatalogoDeCofres();
-    private final CatalogoDeMonstruos catalogoDeMonstruos = new CatalogoDeMonstruos();
+    private final CatalogoDeCofres catalogoDeCofres;
+    private final CatalogoDeMonstruos catalogoDeMonstruos;
     private Random azar;
 
 
     public Mazmorra(GeneradorDeLaberinto generador, Configuracion configuracion) {
+        this.catalogoDeCofres = new CatalogoDeCofres();
+        this.catalogoDeMonstruos = new CatalogoDeMonstruos();
+
         this.planos = generarPlanos(generador, configuracion); //genera los planos
 
         this.grafoMazmorra = new SimpleWeightedGraph<>(Conexion.class);  //grafo con peso y sin direcciones.

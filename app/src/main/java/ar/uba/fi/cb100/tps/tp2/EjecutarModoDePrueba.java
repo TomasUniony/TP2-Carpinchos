@@ -27,7 +27,6 @@ public class EjecutarModoDePrueba {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
         // No pasa por el menu, asi no reescribe configuracion.json
         Configuracion configuracion = new Configuracion(Dificultad.DIFICIL, SEMILLA_FIJA);
         Partida partida = new Partida(new GeneradorCarpincho(), configuracion);

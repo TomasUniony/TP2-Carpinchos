@@ -14,13 +14,13 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.EstadoMonstruo;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Celda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Mazmorra;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
-import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.ranking.Puntaje;
 
 public class Partida {
@@ -35,6 +35,13 @@ public class Partida {
     private final Dificultad dificultad;
     private final List<String> mensajes = new ArrayList<>();
 
+    /**
+     * Crea una partida con los parámetros especificados.
+     * @param generadorDeLaberinto generador de laberinto
+     * @param configuracion configuración de la mazmorra
+     * @throws IllegalArgumentException si el generador de laberinto o la configuración son nulos
+     * @throws IllegalStateException si la mazmorra generada no tiene plano
+     */
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
         this.agenda = new Agenda();
         this.pasos = 0;

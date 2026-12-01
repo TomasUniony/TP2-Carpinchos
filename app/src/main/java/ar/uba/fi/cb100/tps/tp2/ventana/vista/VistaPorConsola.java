@@ -37,11 +37,13 @@ public class VistaPorConsola implements VistaDeJuego{
     public void imprimirTablero(Plano plano, Heroe heroe) {
         System.out.println("\n=== ENERGÍA RESTANTE: " + heroe.energia() + " | PUNTOS: " + heroe.getPuntos() + " ===");
 
-        for (int f = 0; f < plano.cantidadFilas(); f++) {
-            for (int c = 0; c < plano.cantidadColumna(); c++) {
-                System.out.print(plano.celda(new Posicion(f, c)).simbolo());
+        boolean ocultar = heroe.efectos().ocultaEnemigos();
+
+        for (int i = 0; i < plano.cantidadFilas(); i++) {
+            for (int j = 0; j < plano.cantidadColumna(); j++) {
+                System.out.print(plano.celda(new Posicion(i, j)).simbolo(ocultar));
             }
-            System.out.println(); // salto de línea al finalizar cada fila
+            System.out.println();
         }
     }
 
