@@ -80,7 +80,7 @@ public class VistaPorConsola implements VistaDeJuego{
         }
         for (int i = 0; i < items.size(); i++) {
             Item item = items.get(i);
-            System.out.println((i + 1) + ") " + item.getId() + " x" + inventario.cantidad(item));
+            System.out.println((i + 1) + ") " + item.getNombre() + " x" + inventario.cantidad(item));
         }
     }
 
@@ -101,7 +101,7 @@ public class VistaPorConsola implements VistaDeJuego{
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Efecto::id)))
                 .forEach(entrada -> {
                     long restantes = entrada.getValue() - agenda.getPasoActual();
-                    System.out.println(entrada.getKey().id() + ": " + restantes
+                    System.out.println(entrada.getKey().getNombre() + ": " + restantes
                             + (restantes == 1 ? " paso" : " pasos"));
                 });
     }

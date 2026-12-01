@@ -19,4 +19,14 @@ public class EnemigosOcultos extends Efecto {
     public boolean ocultaEnemigos() {
         return true;
     }
+
+    @Override
+    public String getNombre() {
+        return "Enemigos invisibles";
+    }
+    
+    @Override 
+    public String descripcion(){
+        return "Debe ser el viento";
+    }
 }

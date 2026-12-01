@@ -12,11 +12,12 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 public class PocionDeEnergia extends Item {
 
     private static final String ID = "POCION_DE_ENERGIA";
+    private static final String NOMBRE = "Poción de Energía";
     public static final int ENERGIA = 25;
 
     /** Crea una pocion de energia. */
     public PocionDeEnergia() {
-        super(ID);
+        super(ID, NOMBRE);
     }
 
     // Al usarla, el heroe gana ENERGIA de energia.

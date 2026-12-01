@@ -12,11 +12,12 @@ import ar.uba.fi.cb100.tps.tp2.modelos.efectos.LavaComoPiso;
 public class ZapatosDeLava extends Item {
 
     private static final String ID = "ZAPATOS_DE_LAVA";
+    private static final String NOMBRE = "Zapatos de Lava";
     public static final int DURACION_EN_PASOS = 20;
 
     /// Constructor
     public ZapatosDeLava() {
-        super(ID);
+        super(ID, NOMBRE);
     }
 
     //La lava cuesta como piso durante DURACION_EN_PASOS pasos.

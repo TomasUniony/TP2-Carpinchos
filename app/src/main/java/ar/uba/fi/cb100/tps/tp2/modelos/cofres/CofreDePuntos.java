@@ -19,4 +19,9 @@ public class CofreDePuntos extends Cofre {
         this.abrir(heroe, agenda);
         return true;
     }
+
+    @Override
+    protected String descripcionDelContenido() {
+        return "El cofre está vacío...";
+    }
 }

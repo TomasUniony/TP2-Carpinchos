@@ -3,6 +3,7 @@ package ar.uba.fi.cb100.tps.tp2.modelos.efectos;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
@@ -15,12 +16,14 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
  * Por defecto no hay ningun efecto activo y no se puede pisar la pared.
  * @param efecto efecto activo (por ejemplo, "AGUA_COMO_PISO")
  * @param paso paso en que vence el efecto
+ * @param agenda agenda donde se programa el vencimiento de los efectos
+ * @param aviso consumidor de mensajes de aviso cuando un efecto se activa o vence
  * @throws IllegalArgumentException si el efecto es nulo o el paso no es positivo
  */
 public class EfectosActivos {
 
     private final Map<Efecto, Long> venceEn = new HashMap<>();
-
+    private Consumer<String> aviso = mensaje -> { };   // por defecto no hace nada
     /**
      * Activa un efecto durante una cantidad de pasos y programa en la agenda
      * el momento en que vence. Si ya estaba activo, queda el vencimiento mas lejano.
@@ -42,8 +45,21 @@ public class EfectosActivos {
         }
         long vencimiento = agenda.getPasoActual() + duracion;
         this.venceEn.merge(efecto, vencimiento, Long::max);
+        this.aviso.accept("Efecto activado: " + efecto.descripcion() + " (" + duracion + " pasos).");
         //Programa un evento en la agenda para desactivar el efecto cuando venza. 
         agenda.programar(vencimiento, () -> this.desactivarSiVenceEn(efecto, vencimiento));
+    }
+
+    /**
+     * Desactiva un efecto si el paso actual es el de vencimiento. Se llama desde la agenda cuando vence un efecto.
+     * @param efecto efecto a desactivar
+     * @param paso paso en que vence el efecto
+     * @throws IllegalArgumentException si el efecto es nulo o el paso no es positivo
+     */
+    private void desactivarSiVenceEn(Efecto efecto, long paso) {
+        if (this.venceEn.remove(efecto, paso)) {
+            this.aviso.accept("Terminó el efecto: " + efecto.descripcion() + ".");
+        }
     }
 
     /**
@@ -109,14 +125,8 @@ public class EfectosActivos {
         return Collections.unmodifiableMap(this.venceEn);
     }
 
-    /**
-     * Saca el efecto solo si su vencimiento guardado es justo este paso.
-     * Si se reactivo con un vencimiento mas lejano, el evento viejo no hace nada.
-     * @param efecto efecto a desactivar
-     * @param paso paso en que se vencio el efecto
-     * @throws IllegalArgumentException si el efecto es nulo o el paso no es positivo
-     */
-    private void desactivarSiVenceEn(Efecto efecto, long paso) {
-        this.venceEn.remove(efecto, paso);
+    //Registra quien recibe los avisos (activacion y vencimiento de efectos).
+    public void avisar(Consumer<String> aviso) {
+        this.aviso = aviso;
     }
 }

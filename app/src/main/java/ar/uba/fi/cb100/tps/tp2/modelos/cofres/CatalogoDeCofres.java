@@ -45,11 +45,11 @@ public class CatalogoDeCofres {
      * @return un cofre nuevo
      * @throws IllegalArgumentException si el nombre no esta en el catalogo
      */
-    public Cofre crear(String nombre) {
+    public Cofre crear(String id) {
         //busco el tipo de cofre en el catalogo y devuelva la receta para crear uno nuevo. Si no existe, lanzo una excepcion.
-        Supplier<Cofre> tipoDeCofre = this.catalogo.get(nombre);
+        Supplier<Cofre> tipoDeCofre = this.catalogo.get(id);
         if (tipoDeCofre == null) {
-            throw new IllegalArgumentException("Tipo de cofre desconocido: " + nombre);
+            throw new IllegalArgumentException("Tipo de cofre desconocido: " + id);
         }
         //recién acá se crea el nuevo cofre, usando la receta obtenida del catalogo.
         return tipoDeCofre.get();

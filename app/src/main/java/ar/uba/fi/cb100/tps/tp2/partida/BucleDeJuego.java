@@ -22,6 +22,9 @@ public class BucleDeJuego{
     public void jugar() {
         while (!this.partida.finalizada()) {
             this.vista.imprimirTablero(this.partida.planoActual(), this.partida.heroe());
+            for(String mensaje : this.partida.getMensajes()){
+                this.vista.imprimirMensaje(">> " + mensaje);
+            }
             this.vista.imprimirEfectosActivos(this.partida.heroe().efectos(), this.partida.agenda());
             this.vista.imprimirControles(entrada);
 
