@@ -13,6 +13,7 @@ import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CatalogoDeCofres;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.CatalogoDeMonstruos;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
@@ -22,6 +23,7 @@ public class Mazmorra {
     private final Plano planoSalida;
     private final Posicion posSalida;
     private final CatalogoDeCofres catalogoDeCofres = new CatalogoDeCofres();
+    private final CatalogoDeMonstruos catalogoDeMonstruos = new CatalogoDeMonstruos();
     private Random azar;
 
 
@@ -92,7 +94,9 @@ public class Mazmorra {
             GestorJson.guardarJson(stringPlanoSalida, i + 1); //guarda el plano
 
             String[] arregloPlano = GestorJson.extraerPlano(stringPlanoSalida); //parsea la respuesta
-            planos.add(new Plano(arregloPlano, () -> this.catalogoDeCofres.crearAlAzar(this.azar)));
+            planos.add(new Plano(arregloPlano,
+                    () -> this.catalogoDeCofres.crearAlAzar(this.azar),
+                    pos -> this.catalogoDeMonstruos.crearAlAzar(this.azar, pos)));
         }
 
         return planos;
