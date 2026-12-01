@@ -9,6 +9,7 @@ import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.List;
 
 import javax.imageio.ImageIO;
@@ -96,7 +97,6 @@ public class VistaBmp implements VistaDeJuego {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         dibujarTerrenoYEntidades(g, plano, heroe);
-        dibujarHeroe(g, heroe);
         dibujarBarraDeEnergia(g, plano, heroe.energia());
         g.dispose();
 
@@ -116,7 +116,12 @@ public class VistaBmp implements VistaDeJuego {
                 g.setColor(colorDe(plano.terreno(posicion)));
                 g.fillRect(x, y, this.tamanioCelda, this.tamanioCelda);
 
-                for (Entidad entidad : plano.celda(posicion).contenido()) {
+                // contenido() devuelve una copia, asi que se puede ordenar sin tocar la celda.
+                // Menor numero = mas importante, por eso se pinta ultimo (queda encima).
+                List<Entidad> entidades = plano.celda(posicion).contenido();
+                entidades.sort(Comparator.comparingInt(Entidad::prioridadDeDibujado).reversed());
+
+                for (Entidad entidad : entidades) {
                     dibujarEntidad(g, entidad, x, y, ocultar);
                 }
             }
@@ -136,21 +141,13 @@ public class VistaBmp implements VistaDeJuego {
         } else if (simbolo == SIMBOLO_MONSTRUO && !ocultarEnemigos) {
             g.setColor(COLOR_MONSTRUO);
             g.fillOval(x + margen, y + margen, lado, lado);
+        } else if (simbolo == Heroe.SIMBOLO) {
+            g.setColor(COLOR_HEROE);
+            g.fillOval(x + margen, y + margen, lado, lado);
         }
-        // el heroe se dibuja aparte, siempre al final, para quedar encima de todo
     }
 
-    private void dibujarHeroe(Graphics2D g, Heroe heroe) {
-        int margen = Math.max(1, this.tamanioCelda / 6);
-        int lado = this.tamanioCelda - 2 * margen;
-        int x = heroe.posicion().columna() * this.tamanioCelda + margen;
-        int y = heroe.posicion().fila() * this.tamanioCelda + margen;
-
-        g.setColor(COLOR_HEROE);
-        g.fillOval(x, y, lado, lado);
-    }
-
-    /** Barra proporcional a la energia actual respecto de la maxima vista hasta ahora. */
+    //Barra proporcional a la energia actual respecto de la maxima vista hasta ahora.
     private void dibujarBarraDeEnergia(Graphics2D g, Plano plano, int energia) {
         int yHud = plano.cantidadFilas() * this.tamanioCelda;
         int anchoTotal = anchoEnPixeles(plano);
@@ -203,7 +200,6 @@ public class VistaBmp implements VistaDeJuego {
         }
     }
 
-    // ------------------------------------------- utilidades (sirven para los tests)
 
     public Path rutaDelPaso(int numeroDePaso) {
         return this.carpeta.resolve(String.format("paso-%04d.bmp", numeroDePaso));
@@ -213,7 +209,7 @@ public class VistaBmp implements VistaDeJuego {
         return plano.cantidadColumna() * this.tamanioCelda;
     }
 
-    /** Alto del plano mas la franja de la barra de energia. */
+    //Alto del plano mas la franja de la barra de energia.
     public int altoEnPixeles(Plano plano) {
         return plano.cantidadFilas() * this.tamanioCelda + altoDelHud();
     }
@@ -222,7 +218,7 @@ public class VistaBmp implements VistaDeJuego {
         return this.tamanioCelda * 2;
     }
 
-    // ------------------------------------- todo lo demas lo muestra la consola
+    //Muestra la consola
 
     @Override
     public void imprimirInventario(Inventario inventario) {

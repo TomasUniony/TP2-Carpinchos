@@ -17,7 +17,6 @@ import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaBmp;
 
 public class EjecutarJuego {
-//BORRAR
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Ranking ranking = GestorRanking.cargar(); //carga los ranking
