@@ -16,8 +16,8 @@ import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeAgua;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.ZapatosDeLava;
 import ar.uba.fi.cb100.tps.tp2.partida.BucleDeJuego;
 import ar.uba.fi.cb100.tps.tp2.partida.Partida;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
-import ar.uba.fi.cb100.tps.tp2.salida.vista.VistaPorConsola;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaPorConsola;
 
 //Arranca una partida de prueba: semilla fija e inventario cargado con todos los items. 
 public class EjecutarModoDePrueba {

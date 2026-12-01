@@ -6,7 +6,7 @@ import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 
 public class MenuDeInicio {

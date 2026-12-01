@@ -13,15 +13,15 @@ import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
-import ar.uba.fi.cb100.tps.tp2.salida.vista.VistaPorConsola;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaBmp;
 
 public class EjecutarJuego {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Ranking ranking = GestorRanking.cargar(); //carga los ranking
-        VistaDeJuego vista = new VistaPorConsola();
+        VistaDeJuego vista = new VistaBmp();
         EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
 
         Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
