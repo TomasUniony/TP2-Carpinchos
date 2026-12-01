@@ -5,12 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.Test;
 
-import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AguaComoPiso;
-import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AtravesarParedes;
-import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EnemigosOcultos;
-import ar.uba.fi.cb100.tps.tp2.modelos.efectos.LavaComoPiso;
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.*;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
+import org.junit.jupiter.api.Test;
 
 class EfectoTest {
 
