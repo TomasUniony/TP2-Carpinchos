@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import ar.uba.fi.cb100.tps.tp2.estructuras.Conexion;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.CatalogoDeMonstruos;
 import org.jgrapht.Graph;
 import org.jgrapht.alg.connectivity.ConnectivityInspector;
 import org.jgrapht.graph.SimpleWeightedGraph;
@@ -13,7 +15,6 @@ import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CatalogoDeCofres;
-import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.CatalogoDeMonstruos;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
