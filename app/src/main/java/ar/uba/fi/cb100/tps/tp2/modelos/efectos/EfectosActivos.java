@@ -120,6 +120,15 @@ public class EfectosActivos {
         return false;
     }
 
+    public boolean monstruosDuermen(){
+        for (Efecto efecto : this.venceEn.keySet()) {
+            if (efecto.monstruosDuermen()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     //Vista de solo lectura de los efectos activos (efecto -> paso de vencimiento).
     public Map<Efecto, Long> comoMapa() {
         return Collections.unmodifiableMap(this.venceEn);

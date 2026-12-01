@@ -13,12 +13,14 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.EstadoMonstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Celda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Mazmorra;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.ranking.Puntaje;
 
 public class Partida {
@@ -71,6 +73,7 @@ public class Partida {
         this.avanzarPaso();
         item.usar(this.heroe, this.agenda);
         this.mensajes.add("Usaste " + item.getNombre());
+        moverMonstruos();
     }
 
     /**
@@ -120,7 +123,25 @@ public class Partida {
         if (terreno == Terreno.SALIDA) {
             this.victoria = true;
         }
+
+        moverMonstruos();
+
         return true;
+    }
+
+    /**
+     * Mueve a todos los monstruos activos del plano actual. Si la partida ya finalizó o el heroe tiene un efecto que duerme a los monstruos, no hace nada.
+     * @param azar generador de numeros aleatorios (con semilla, para que sea reproducible)
+     */
+    private void moverMonstruos() {
+        if (this.finalizada() || this.heroe.efectos().monstruosDuermen()) {
+            return;
+        }
+        for (Monstruo monstruo : this.planoActual.monstruos()) {
+            if (monstruo.getEstado() == EstadoMonstruo.ACTIVO) {
+                monstruo.mover(this.planoActual, this.heroe.posicion());
+            }
+        }
     }
 
     /** Lleva al heroe al otro plano de la conexion que acaba de pisar. */

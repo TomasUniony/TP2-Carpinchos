@@ -66,6 +66,14 @@ public abstract class Efecto {
         return false;
     }
 
+    /**
+     * Indica si este efecto hace que los monstruos duerman (no se mueven).
+     * Por defecto no los hace dormir.
+     */
+    public boolean monstruosDuermen(){
+        return false;
+    }
+
     @Override
     public boolean equals(Object otro) {
         if (this == otro) {

@@ -14,6 +14,7 @@ public class Plano {
     private boolean salida;
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
+    private List<Monstruo> monstruos;
 
 
 
@@ -31,6 +32,8 @@ public class Plano {
                 throw new IllegalArgumentException("La fila " + i + " es nula o no coincide en columnas.");
             }
 
+            this.monstruos = new ArrayList<>();
+
             for (int j = 0; j < plano[0].length(); j++) {
                 char c = plano[i].charAt(j);
 
@@ -41,7 +44,11 @@ public class Plano {
                 switch(c){
                     case Cofre.SIMBOLO-> celda.agregar(fabricaDeCofres.get());
                     
-                    case Monstruo.SIMBOLO -> celda.agregar(fabricaDeMonstruos.apply(new Posicion(i, j)));
+                    case Monstruo.SIMBOLO -> {
+                        Monstruo monstruo = fabricaDeMonstruos.apply(new Posicion(i, j));
+                        celda.agregar(monstruo);
+                        this.monstruos.add(monstruo);
+                    }
                     
                     case 'E' -> {
                         this.posicionEntrada = new Posicion(i, j);
@@ -249,4 +256,7 @@ public class Plano {
         return terreno(posBorde) == Terreno.PARED && terreno(posInterior).esTransitable();
     }
 
-}
+    public List<Monstruo> monstruos() {
+        return List.copyOf(this.monstruos);
+    }
+}   

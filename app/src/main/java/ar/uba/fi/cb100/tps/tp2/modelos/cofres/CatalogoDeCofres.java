@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.efectos.DormirMonstruos;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EnemigosOcultos;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Alas;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.CapaDeIntangibilidad;
@@ -35,6 +36,7 @@ public class CatalogoDeCofres {
         this.catalogo.put("POCION_DE_ENERGIA", () -> new CofreDeItem(new PocionDeEnergia()));
         this.catalogo.put("CAPA_DE_INTANGIBILIDAD", () -> new CofreDeItem(new CapaDeIntangibilidad()));
         this.catalogo.put("ENEMIGOS_OCULTOS", () -> new CofreDeEfecto(new EnemigosOcultos(), 20));
+        this.catalogo.put("MONSTRUOS_DUERMEN", () -> new CofreDeEfecto(new DormirMonstruos(), 20));
         this.catalogo.put("TRAMPA", () -> new CofreTrampa(20));
     }
 
