@@ -1,7 +1,10 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.monstruos;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.GrafoDelPlano;
 
 /**
  * Monstruo que se desplaza hacia el héroe

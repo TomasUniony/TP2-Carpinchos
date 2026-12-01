@@ -32,7 +32,6 @@ public class VistaBmp implements VistaDeJuego {
 
     private static final int TAMANIO_CELDA_POR_DEFECTO = 16;
     private static final int ENERGIA_MAXIMA_INICIAL = 100;
-    private static final char SIMBOLO_MONSTRUO = 'M'; // reemplazar por Monstruo.SIMBOLO cuando exista
     private static final Path CARPETA_POR_DEFECTO = Path.of("/home/jose/Escritorio/Algoritmos_II_2026/tps/tp2/TP2-Carpinchos/app/src/main/java/ar/uba/fi/cb100/tps/tp2/salida");
 
     private static final Color COLOR_PARED     = new Color(45, 45, 55);
@@ -138,7 +137,7 @@ public class VistaBmp implements VistaDeJuego {
             g.fillRect(x + margen, y + margen, lado, lado);
             g.setColor(COLOR_BORDE);
             g.drawRect(x + margen, y + margen, lado, lado);
-        } else if (simbolo == SIMBOLO_MONSTRUO && !ocultarEnemigos) {
+        } else if (simbolo == Monstruo.SIMBOLO && !ocultarEnemigos) {
             g.setColor(COLOR_MONSTRUO);
             g.fillOval(x + margen, y + margen, lado, lado);
         } else if (simbolo == Heroe.SIMBOLO) {

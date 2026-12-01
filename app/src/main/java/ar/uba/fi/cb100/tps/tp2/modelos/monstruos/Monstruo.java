@@ -1,8 +1,10 @@
-package ar.uba.fi.cb100.tps.tp2.modelos;
+package ar.uba.fi.cb100.tps.tp2.modelos.monstruos;
 
+import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
+import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
-import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 
 /**
  * Representa un monstruo de la mazmorra
@@ -16,6 +18,8 @@ public abstract class Monstruo implements Entidad {
     private static final int DANIO_ATAQUE = 30;
     public static final char SIMBOLO = 'M';
     public static final int PRIORIDAD_DE_DIBUJADO = 1;
+    private static final String NOMBRE_POR_DEFECTO = "Monstruo";
+    private final String nombre;
 
     /**
      * Crea un monstruo activo en su posición inicial
@@ -30,6 +34,7 @@ public abstract class Monstruo implements Entidad {
         this.posicionInicial = posicionInicial;
         this.posicionActual = posicionInicial;
         this.estado = EstadoMonstruo.ACTIVO;
+        this.nombre = NOMBRE_POR_DEFECTO;
     }
 
     /**
@@ -149,5 +154,10 @@ public abstract class Monstruo implements Entidad {
     @Override
     public int prioridadDeDibujado() {
         return PRIORIDAD_DE_DIBUJADO;
+    }
+
+    @Override
+    public String getNombre(){
+        return this.nombre;
     }
 }

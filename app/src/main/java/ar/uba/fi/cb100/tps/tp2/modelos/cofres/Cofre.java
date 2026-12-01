@@ -64,6 +64,7 @@ public abstract class Cofre implements Entidad{
      * Devuelve la descripción del contenido del cofre.
      * @return la descripción del contenido del cofre
      */
+    @Override
     public final String mensajeDeInteraccion() {
         return "¡Abriste un cofre! +" + this.puntos + " puntos. " + this.descripcionDelContenido();
     }
