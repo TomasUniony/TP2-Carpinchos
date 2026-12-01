@@ -29,6 +29,12 @@ public abstract class Efecto {
         return this.id;
     }
 
+    // Devuelve el nombre del efecto, que puede ser distinto del id.
+    // Por ejemplo, el efecto "AGUA_COMO_PISO" puede tener nombre "Botas de agua".
+    public abstract String getNombre();
+
+    public abstract String descripcion();
+
     /**
      * Costo de energia de entrar a un terreno con este efecto activo.
      * Por defecto no lo modifica. Hay efectos que mosifican los costos de algunos terrenos (por ejemplo, el agua cuesta como piso).
@@ -57,6 +63,14 @@ public abstract class Efecto {
      * Por defecto no los oculta.
      */
     public boolean ocultaEnemigos() {
+        return false;
+    }
+
+    /**
+     * Indica si este efecto hace que los monstruos duerman (no se mueven).
+     * Por defecto no los hace dormir.
+     */
+    public boolean monstruosDuermen(){
         return false;
     }
 

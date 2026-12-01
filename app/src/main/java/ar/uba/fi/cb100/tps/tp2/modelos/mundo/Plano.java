@@ -2,20 +2,23 @@ package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.Cofre;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 
 public class Plano {
     private final Celda[][] grilla;
     private boolean salida;
     private Posicion posicionSalida;
     private Posicion posicionEntrada;
+    private List<Monstruo> monstruos;
 
 
 
-    public Plano(String[] plano, Supplier<Cofre> fabricaDeCofres) {
+    public Plano(String[] plano, Supplier<Cofre> fabricaDeCofres, Function<Posicion, Monstruo> fabricaDeMonstruos) {
         if (plano == null || plano.length == 0 || plano[0] == null || plano[0].isBlank()) {
             throw new IllegalArgumentException("El plano no puede estar vacío.");
         }
@@ -29,6 +32,8 @@ public class Plano {
                 throw new IllegalArgumentException("La fila " + i + " es nula o no coincide en columnas.");
             }
 
+            this.monstruos = new ArrayList<>();
+
             for (int j = 0; j < plano[0].length(); j++) {
                 char c = plano[i].charAt(j);
 
@@ -39,8 +44,12 @@ public class Plano {
                 switch(c){
                     case Cofre.SIMBOLO-> celda.agregar(fabricaDeCofres.get());
                     
-                    // case Monstruo.SIMBOLO -> celda.cargarContenido(fabricaDeMonstruos.get())
-                    //IMPORTANTE: cuando pongan Montruos, quita 'M' del anteultimo case
+                    case Monstruo.SIMBOLO -> {
+                        Monstruo monstruo = fabricaDeMonstruos.apply(new Posicion(i, j));
+                        celda.agregar(monstruo);
+                        this.monstruos.add(monstruo);
+                    }
+                    
                     case 'E' -> {
                         this.posicionEntrada = new Posicion(i, j);
                         celda = new Celda(Terreno.PISO);
@@ -51,8 +60,7 @@ public class Plano {
                         this.salida = true;
                     }
 
-                    //IMPORTANTE: Cuando se pongan los montruos quitar 'M' de este case
-                    case '#', '.', '~', '^', 'M' -> { }  // terreno comun, no hay nada que hacer
+                    case '#', '.', '~', '^'-> { }  // terreno comun, no hay nada que hacer
 
                     default->{                      //simbolo desconocido significa error
                         throw new IllegalArgumentException(
@@ -248,4 +256,7 @@ public class Plano {
         return terreno(posBorde) == Terreno.PARED && terreno(posInterior).esTransitable();
     }
 
-}
+    public List<Monstruo> monstruos() {
+        return List.copyOf(this.monstruos);
+    }
+}   

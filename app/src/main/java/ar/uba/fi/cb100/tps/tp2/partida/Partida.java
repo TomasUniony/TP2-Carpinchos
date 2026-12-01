@@ -1,5 +1,9 @@
 package ar.uba.fi.cb100.tps.tp2.partida;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
@@ -9,6 +13,8 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.EstadoMonstruo;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Celda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Mazmorra;
@@ -16,8 +22,6 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Puntaje;
-
-import java.time.LocalDate;
 
 public class Partida {
     private static final int ENERGIA_INICIAL_POR_DEFECTO = 100;
@@ -29,13 +33,22 @@ public class Partida {
     private final Agenda agenda;
     private long pasos;
     private final Dificultad dificultad;
+    private final List<String> mensajes = new ArrayList<>();
 
+    /**
+     * Crea una partida con los parámetros especificados.
+     * @param generadorDeLaberinto generador de laberinto
+     * @param configuracion configuración de la mazmorra
+     * @throws IllegalArgumentException si el generador de laberinto o la configuración son nulos
+     * @throws IllegalStateException si la mazmorra generada no tiene plano
+     */
     public Partida (GeneradorDeLaberinto generadorDeLaberinto, Configuracion configuracion) {
         this.agenda = new Agenda();
         this.pasos = 0;
         this.mazmorra = new Mazmorra(generadorDeLaberinto, configuracion); //genera la mazmorra
         this.planoActual = this.mazmorra.planoInicial(); //se trae el plano inicial
         this.heroe = new Heroe(this.planoActual.posicionEntrada(), ENERGIA_INICIAL_POR_DEFECTO);
+        this.heroe.efectos().avisar(this.mensajes::add); //se le pasa la lista de mensajes para que los efectos puedan agregar mensajes
         this.planoActual.celda(this.planoActual.posicionEntrada()).agregar(this.heroe); //se carga la celda con el heroe
         this.victoria = false;
         this.dificultad = configuracion.dificultad();
@@ -66,6 +79,8 @@ public class Partida {
         }
         this.avanzarPaso();
         item.usar(this.heroe, this.agenda);
+        this.mensajes.add("Usaste " + item.getNombre());
+        moverMonstruos();
     }
 
     /**
@@ -115,7 +130,25 @@ public class Partida {
         if (terreno == Terreno.SALIDA) {
             this.victoria = true;
         }
+
+        moverMonstruos();
+
         return true;
+    }
+
+    /**
+     * Mueve a todos los monstruos activos del plano actual. Si la partida ya finalizó o el heroe tiene un efecto que duerme a los monstruos, no hace nada.
+     * @param azar generador de numeros aleatorios (con semilla, para que sea reproducible)
+     */
+    private void moverMonstruos() {
+        if (this.finalizada() || this.heroe.efectos().monstruosDuermen()) {
+            return;
+        }
+        for (Monstruo monstruo : this.planoActual.monstruos()) {
+            if (monstruo.getEstado() == EstadoMonstruo.ACTIVO) {
+                monstruo.mover(this.planoActual, this.heroe.posicion());
+            }
+        }
     }
 
     /** Lleva al heroe al otro plano de la conexion que acaba de pisar. */
@@ -146,6 +179,11 @@ public class Partida {
                 continue;
             }
             if (entidad.interaccion(this.heroe, this.agenda)) {
+                //partida no sabe como se imprime
+                String mensaje = entidad.mensajeDeInteraccion();
+                if (mensaje != null) {
+                    this.mensajes.add(mensaje);
+                }
                 celda.quitar(entidad);
             }
         }
@@ -182,6 +220,8 @@ public class Partida {
         return new EntradaDeRanking(nombre, puntaje().valor(), this.dificultad, fecha);
     }
 
+    //Getters
+
     /**
      * @return el puntaje actual: puntos de cofres + energia restante * 2 - pasos
      */
@@ -189,7 +229,17 @@ public class Partida {
         return new Puntaje(this.heroe.getPuntos(), this.heroe.energia(), Math.toIntExact(this.pasos));
     }
 
-    //Getters
+    /**
+     * Devuelve los mensajes pendientes de mostrar al jugador. Una vez que se llama a este método, los mensajes pendientes se borran.
+     * @return lista de mensajes pendientes
+     */
+    public List<String> getMensajes(){
+        List<String> pendientes = new ArrayList<>(this.mensajes);
+        //Si no hago esto quedan mensajes viejos.. :c
+        this.mensajes.clear();
+        return pendientes;
+    }
+
     public Plano planoActual() {
         return this.planoActual;
     }

@@ -11,21 +11,30 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 public abstract class Item {
 
     private final String id;
+    private final String nombre;
 
     /**
      * @param id identificador del tipo de item (por ejemplo "ZAPATOS_DE_AGUA")
      * @throws IllegalArgumentException si el id es nulo o esta vacio
      */
-    protected Item(String id) {
+    protected Item(String id, String nombre) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("El id del item no puede ser nulo ni vacio");
         }
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del item no puede ser nulo ni vacio");
+        }
         this.id = id;
+        this.nombre = nombre;
     }
 
     /// Getters
     public final String getId() {
         return this.id;
+    }
+
+    public final String getNombre(){
+        return this.nombre;
     }
 
     /**

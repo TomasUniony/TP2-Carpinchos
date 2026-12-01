@@ -13,11 +13,12 @@ import ar.uba.fi.cb100.tps.tp2.modelos.efectos.Vuelo;
 public class Alas extends Item {
 
     private static final String ID = "ALAS";
+    private static final String NOMBRE = "Alas";
     public static final int DURACION_EN_PASOS = 10;
 
     /// Constructor
     public Alas() {
-        super(ID);
+        super(ID, NOMBRE);
     }
 
     //El agua y lava cuesta como piso durante DURACION_EN_PASOS pasos.

@@ -1,9 +1,10 @@
-package ar.uba.fi.cb100.tps.tp2.salida.vista;
+package ar.uba.fi.cb100.tps.tp2.ventana.vista;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
 import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
@@ -18,7 +19,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 
 public class VistaPorConsola implements VistaDeJuego{
@@ -36,11 +37,13 @@ public class VistaPorConsola implements VistaDeJuego{
     public void imprimirTablero(Plano plano, Heroe heroe) {
         System.out.println("\n=== ENERGÍA RESTANTE: " + heroe.energia() + " | PUNTOS: " + heroe.getPuntos() + " ===");
 
-        for (int f = 0; f < plano.cantidadFilas(); f++) {
-            for (int c = 0; c < plano.cantidadColumna(); c++) {
-                System.out.print(plano.celda(new Posicion(f, c)).simbolo());
+        boolean ocultar = heroe.efectos().ocultaEnemigos();
+
+        for (int i = 0; i < plano.cantidadFilas(); i++) {
+            for (int j = 0; j < plano.cantidadColumna(); j++) {
+                System.out.print(plano.celda(new Posicion(i, j)).simbolo(ocultar));
             }
-            System.out.println(); // salto de línea al finalizar cada fila
+            System.out.println();
         }
     }
 
@@ -80,7 +83,7 @@ public class VistaPorConsola implements VistaDeJuego{
         }
         for (int i = 0; i < items.size(); i++) {
             Item item = items.get(i);
-            System.out.println((i + 1) + ") " + item.getId() + " x" + inventario.cantidad(item));
+            System.out.println((i + 1) + ") " + item.getNombre() + " x" + inventario.cantidad(item));
         }
     }
 
@@ -101,7 +104,7 @@ public class VistaPorConsola implements VistaDeJuego{
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Efecto::id)))
                 .forEach(entrada -> {
                     long restantes = entrada.getValue() - agenda.getPasoActual();
-                    System.out.println(entrada.getKey().id() + ": " + restantes
+                    System.out.println(entrada.getKey().getNombre() + ": " + restantes
                             + (restantes == 1 ? " paso" : " pasos"));
                 });
     }
@@ -150,5 +153,44 @@ public class VistaPorConsola implements VistaDeJuego{
             }
         }
         System.out.println("=".repeat(54));
+    }
+
+    @Override
+    public void imprimirMenuPrincipal(EntradaDeJuego entrada) {
+        System.out.println("\n=============================");
+        System.out.println("       MENÚ PRINCIPAL        ");
+        System.out.println("=============================");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Jugar");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Dificultades");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM4)) + ") Ranking");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Salir");
+        System.out.print("Seleccioná una opción: ");
+    }
+
+    @Override
+    public void imprimirMenuDificultades(Dificultad actual, EntradaDeJuego entrada) {
+        System.out.println("\n--- SELECCIÓN DE DIFICULTAD ---");
+        System.out.println("Dificultad actual: " + actual);
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Fácil");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Medio");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Difícil");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Volver al Menú Principal");
+        System.out.print("Seleccioná una dificultad: ");
+    }
+
+    @Override
+    public void imprimirMenuSemilla(Long actual, EntradaDeJuego entrada) {
+        System.out.println("\n--- SELECCIÓN DE SEMILLA ---");
+        System.out.println("Semilla actual: " + actual);
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Cambiar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Conservar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Quitar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Volver al Menu Principal");
+    }
+
+    @Override
+    public void imprimirPedidoDeSemilla() {
+        System.out.println("\nInserte la semilla: ");
     }
 }

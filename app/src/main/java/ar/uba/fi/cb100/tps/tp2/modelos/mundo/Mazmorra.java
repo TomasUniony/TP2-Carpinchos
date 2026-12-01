@@ -13,6 +13,7 @@ import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorDeLaberinto;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CatalogoDeCofres;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.CatalogoDeMonstruos;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
 
 public class Mazmorra {
@@ -21,11 +22,15 @@ public class Mazmorra {
     private final List<Conexion> conexiones; //facilita buscar que conexion corresponde a una determinada posicion
     private final Plano planoSalida;
     private final Posicion posSalida;
-    private final CatalogoDeCofres catalogoDeCofres = new CatalogoDeCofres();
+    private final CatalogoDeCofres catalogoDeCofres;
+    private final CatalogoDeMonstruos catalogoDeMonstruos;
     private Random azar;
 
 
     public Mazmorra(GeneradorDeLaberinto generador, Configuracion configuracion) {
+        this.catalogoDeCofres = new CatalogoDeCofres();
+        this.catalogoDeMonstruos = new CatalogoDeMonstruos();
+
         this.planos = generarPlanos(generador, configuracion); //genera los planos
 
         this.grafoMazmorra = new SimpleWeightedGraph<>(Conexion.class);  //grafo con peso y sin direcciones.
@@ -92,7 +97,9 @@ public class Mazmorra {
             GestorJson.guardarJson(stringPlanoSalida, i + 1); //guarda el plano
 
             String[] arregloPlano = GestorJson.extraerPlano(stringPlanoSalida); //parsea la respuesta
-            planos.add(new Plano(arregloPlano, () -> this.catalogoDeCofres.crearAlAzar(this.azar)));
+            planos.add(new Plano(arregloPlano,
+                    () -> this.catalogoDeCofres.crearAlAzar(this.azar),
+                    pos -> this.catalogoDeMonstruos.crearAlAzar(this.azar, pos)));
         }
 
         return planos;

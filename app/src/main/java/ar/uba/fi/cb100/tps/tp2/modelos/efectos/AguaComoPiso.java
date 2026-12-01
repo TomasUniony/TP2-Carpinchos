@@ -20,4 +20,14 @@ public class AguaComoPiso extends Efecto {
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.AGUA ? Terreno.PISO.costoEnergia() : costoActual;
     }
+
+    @Override
+    public String getNombre() {
+        return "Caminar sobre agua"; 
+    }
+
+    @Override 
+    public String descripcion(){
+        return "Puedes caminar sobre el agua";
+    }
 }

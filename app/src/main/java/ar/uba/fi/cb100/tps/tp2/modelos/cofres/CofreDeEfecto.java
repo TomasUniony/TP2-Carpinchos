@@ -38,4 +38,9 @@ public class CofreDeEfecto extends Cofre {
         heroe.efectos().activar(this.efecto, this.duracion, agenda);
         return true;
     }
+
+    @Override
+    protected String descripcionDelContenido() {
+        return "Se activa el efecto " + this.efecto.getNombre() + " por " + this.duracion + " pasos.";
+    }
 }

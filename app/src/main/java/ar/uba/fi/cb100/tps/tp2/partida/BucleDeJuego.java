@@ -6,7 +6,7 @@ import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 public class BucleDeJuego{
     private final Partida partida;
@@ -20,10 +20,19 @@ public class BucleDeJuego{
     }
 
     public void jugar() {
+        long pasoMostrado = -1;
+
         while (!this.partida.finalizada()) {
-            this.vista.imprimirTablero(this.partida.planoActual(), this.partida.heroe());
-            this.vista.imprimirEfectosActivos(this.partida.heroe().efectos(), this.partida.agenda());
-            this.vista.imprimirControles(entrada);
+            if (this.partida.pasos() != pasoMostrado) {
+                this.vista.imprimirTablero(this.partida.planoActual(), this.partida.heroe());
+                for(String mensaje : this.partida.getMensajes()){
+                    this.vista.imprimirMensaje(">> " + mensaje);
+                }
+                this.vista.imprimirEfectosActivos(this.partida.heroe().efectos(), this.partida.agenda());
+                this.vista.imprimirControles(entrada);
+                pasoMostrado = this.partida.pasos();
+            }
+
 
             Comando comando = this.entrada.leerComando();
             switch (comando.accion()) {
@@ -36,6 +45,11 @@ public class BucleDeJuego{
                 default -> this.vista.imprimirMensaje("Comando invalido.");
             }
         }
+
+        if (this.partida.pasos() != pasoMostrado) {
+            this.vista.imprimirTablero(this.partida.planoActual(), this.partida.heroe());
+        }
+        
         this.vista.imprimirResultado(this.partida.victoria());
     }
 

@@ -26,4 +26,14 @@ public class AtravesarParedes extends Efecto {
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.PARED ? Terreno.PISO.costoEnergia() : costoActual;
     }
+
+    @Override
+    public String getNombre() {
+        return "Atravesar paredes";
+    }
+
+    @Override 
+    public String descripcion(){
+        return "Puedes atravezar las paredes";
+    }
 }

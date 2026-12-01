@@ -8,8 +8,10 @@ import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 public class Heroe implements Entidad {
 
     private static final int PRIORIDAD_DE_DIBUJADO = 0;
+    private static final String NOMBRE_POR_DEFECTO = "Heroe";
 
     private int energia;
+    private final String nombre;
     private Posicion posicionActual;
     private final Inventario inventario = new Inventario();
     private int puntos = 0;
@@ -22,6 +24,16 @@ public class Heroe implements Entidad {
         }
         this.posicionActual = pos;
         this.energia = energiaInicial;
+        this.nombre = NOMBRE_POR_DEFECTO;
+    }
+
+    public Heroe(Posicion pos, int energiaInicial, String nombre) {
+        if (energiaInicial <= 0) {
+            throw new IllegalArgumentException("Energia inicial invalida: " + energiaInicial);
+        }
+        this.posicionActual = pos;
+        this.energia = energiaInicial;
+        this.nombre = nombre;
     }
 
     public int energia() {
@@ -77,7 +89,14 @@ public class Heroe implements Entidad {
 
     //El símbolo por defecto 
     @Override
-    public char simbolo() { return SIMBOLO; }
+    public char simbolo() { 
+        return SIMBOLO; 
+    }
+
+    @Override
+    public String getNombre(){
+        return this.nombre;
+    }
 
     @Override
     public boolean interaccion(Heroe heroe, Agenda agenda){

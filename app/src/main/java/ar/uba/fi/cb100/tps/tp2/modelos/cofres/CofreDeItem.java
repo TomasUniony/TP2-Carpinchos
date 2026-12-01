@@ -32,4 +32,9 @@ public class CofreDeItem extends Cofre {
         heroe.getInventario().agregar(this.item);
         return true;
     }
+
+    @Override
+    protected String descripcionDelContenido() {
+        return "Se obtuvo 1x " + this.item.getNombre();
+    }
 }

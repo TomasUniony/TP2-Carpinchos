@@ -9,7 +9,7 @@ import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.Direccion;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 public class EntradaTeclado implements EntradaDeJuego {
     private static final Map<Character, Comando> TECLAS = Map.ofEntries(
@@ -75,5 +75,10 @@ public class EntradaTeclado implements EntradaDeJuego {
             nombre = this.scanner.nextLine().trim();
         }
         return nombre;
+    }
+
+    @Override
+    public long leerSemilla() {
+        return Long.parseLong(this.scanner.nextLine().trim());
     }
 }

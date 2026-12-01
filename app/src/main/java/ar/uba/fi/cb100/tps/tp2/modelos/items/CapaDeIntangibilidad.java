@@ -12,11 +12,12 @@ import ar.uba.fi.cb100.tps.tp2.modelos.efectos.AtravesarParedes;
 public class CapaDeIntangibilidad extends Item {
 
     private static final String ID = "CAPA_DE_INTANGIBILIDAD";
+    private static final String NOMBRE = "Capa de intangibilidad";
     public static final int DURACION_EN_PASOS = 10;
 
     //Constructor
     public CapaDeIntangibilidad() {
-        super(ID);
+        super(ID, NOMBRE);
     }
 
     //El heroe atraviesa paredes durante DURACION_EN_PASOS pasos.

@@ -15,9 +15,17 @@ public class Vuelo extends Efecto {
         super(ID);
     }
 
+    public String getNombre(){
+        return "Volar";
+    }
+
     // Entrar al agua y lava cuesta como entrar al piso.
     @Override
     public int costoDe(Terreno terreno, int costoActual) {
         return terreno == Terreno.AGUA  || terreno == Terreno.LAVA? Terreno.PISO.costoEnergia() : costoActual;
+    }
+    @Override 
+    public String descripcion(){
+        return "Puedes volar sobre el agua o la lava";
     }
 }
