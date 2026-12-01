@@ -118,13 +118,20 @@ public abstract class Monstruo implements Entidad {
     }
 
     /**
-     * Quita 30 puntos de energía al héroe y regresa al
-     * monstruo a su posición inicial
-     * 
+     * Quita 30 puntos de energía al héroe y regresa
+     * al monstruo a su posición inicial.
+     *
      * @param heroe héroe que recibe el ataque
      */
     protected void atacarYVolver(Heroe heroe) {
         heroe.quitarEnergia(DANIO_ATAQUE);
+        volverAPosicionInicial();
+    }
+
+    /**
+     * Regresa al monstruo a su posición inicial.
+     */
+    protected void volverAPosicionInicial() {
         this.posicionActual = this.posicionInicial;
     }
 
@@ -155,9 +162,10 @@ public abstract class Monstruo implements Entidad {
     public int prioridadDeDibujado() {
         return PRIORIDAD_DE_DIBUJADO;
     }
-
+    
+    /**Devuelve el nombre del monstruo*/
     @Override
-    public String getNombre(){
+    public String getNombre() {
         return this.nombre;
     }
 }
