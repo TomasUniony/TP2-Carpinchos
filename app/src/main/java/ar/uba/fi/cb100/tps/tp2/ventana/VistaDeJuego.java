@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.salida;
+package ar.uba.fi.cb100.tps.tp2.ventana;
 
 import java.util.List;
 

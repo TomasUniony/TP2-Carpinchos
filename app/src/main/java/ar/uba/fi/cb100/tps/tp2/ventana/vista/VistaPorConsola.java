@@ -1,4 +1,4 @@
-package ar.uba.fi.cb100.tps.tp2.salida.vista;
+package ar.uba.fi.cb100.tps.tp2.ventana.vista;
 
 import java.util.Comparator;
 import java.util.List;
@@ -19,7 +19,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
-import ar.uba.fi.cb100.tps.tp2.salida.VistaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 
 public class VistaPorConsola implements VistaDeJuego{
