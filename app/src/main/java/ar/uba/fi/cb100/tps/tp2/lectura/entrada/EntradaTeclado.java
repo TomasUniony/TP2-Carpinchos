@@ -76,4 +76,9 @@ public class EntradaTeclado implements EntradaDeJuego {
         }
         return nombre;
     }
+
+    @Override
+    public long leerSemilla() {
+        return Long.parseLong(this.scanner.nextLine().trim());
+    }
 }

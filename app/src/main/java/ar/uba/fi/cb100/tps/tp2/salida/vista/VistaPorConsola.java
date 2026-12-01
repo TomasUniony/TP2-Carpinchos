@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
 import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
@@ -150,5 +151,44 @@ public class VistaPorConsola implements VistaDeJuego{
             }
         }
         System.out.println("=".repeat(54));
+    }
+
+    @Override
+    public void imprimirMenuPrincipal(EntradaDeJuego entrada) {
+        System.out.println("\n=============================");
+        System.out.println("       MENÚ PRINCIPAL        ");
+        System.out.println("=============================");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Jugar");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Dificultades");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM4)) + ") Ranking");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Salir");
+        System.out.print("Seleccioná una opción: ");
+    }
+
+    @Override
+    public void imprimirMenuDificultades(Dificultad actual, EntradaDeJuego entrada) {
+        System.out.println("\n--- SELECCIÓN DE DIFICULTAD ---");
+        System.out.println("Dificultad actual: " + actual);
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Fácil");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Medio");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Difícil");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Volver al Menú Principal");
+        System.out.print("Seleccioná una dificultad: ");
+    }
+
+    @Override
+    public void imprimirMenuSemilla(Long actual, EntradaDeJuego entrada) {
+        System.out.println("\n--- SELECCIÓN DE SEMILLA ---");
+        System.out.println("Semilla actual: " + actual);
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Cambiar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Conservar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM3)) + ") Quitar semilla");
+        System.out.println(entrada.descripcionDe(Comando.accion(Accion.SALIR)) + ") Volver al Menu Principal");
+    }
+
+    @Override
+    public void imprimirPedidoDeSemilla() {
+        System.out.println("\nInserte la semilla: ");
     }
 }

@@ -22,17 +22,17 @@ public class EjecutarJuego {
         Scanner scanner = new Scanner(System.in);
         Ranking ranking = GestorRanking.cargar(); //carga los ranking
         VistaDeJuego vista = new VistaPorConsola();
+        EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
 
         Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
-        Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(scanner, configuracionInicial, ranking, vista);
+        Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(configuracionInicial, ranking, entrada, vista);
 
         if (configuracionPartida == null) { // se eligio salir desde el menu
-            System.out.println("Partida cancelada.");
+            vista.imprimirMensaje("Partida cancelada.");
             return;
         }
 
         Partida partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
-        EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
 
         new BucleDeJuego(partida, entrada, vista).jugar();
 
