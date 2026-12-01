@@ -1,5 +1,6 @@
-package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
+package ar.uba.fi.cb100.tps.tp2.estructuras;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import org.jgrapht.Graph;
 import org.jgrapht.GraphPath;
 import org.jgrapht.alg.shortestpath.DijkstraShortestPath;

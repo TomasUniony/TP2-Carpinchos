@@ -21,9 +21,9 @@ public class Errante extends Monstruo {
      * Crea un monstruo errante en su posición inicial
      * 
      * @param posicionInicial posición inicial del monstruo
-     * @param azar generador de números aleatorios
-     * @throws IllegalArgumentException si la posicion inicial 
-     *  o el generador son nulos 
+     * @param azar            generador de números aleatorios
+     * @throws IllegalArgumentException si la posicion inicial
+     *                                  o el generador son nulos
      */
     public Errante(Posicion posicionInicial, Random azar) {
         super(posicionInicial);
@@ -74,6 +74,16 @@ public class Errante extends Monstruo {
             return actual;
         }
         return posibles.get(azar.nextInt(posibles.size()));
+    }
+
+    /**
+     * Devuelve el nombre del Monstruo
+     * 
+     * @return nombre del monstruo
+     */
+    @Override
+    public String getNombre() {
+        return "Errante";
     }
 
 }

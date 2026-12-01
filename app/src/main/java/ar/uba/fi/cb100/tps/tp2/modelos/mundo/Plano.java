@@ -24,6 +24,7 @@ public class Plano {
         }
 
         this.grilla = new Celda[plano.length][plano[0].length()];
+        this.monstruos = new ArrayList<>();
 
         //se recorre caractero a caracter para llenar todos los datos en un recorrido solo
         for (int i = 0; i < plano.length; i++) {
@@ -32,7 +33,6 @@ public class Plano {
                 throw new IllegalArgumentException("La fila " + i + " es nula o no coincide en columnas.");
             }
 
-            this.monstruos = new ArrayList<>();
 
             for (int j = 0; j < plano[0].length(); j++) {
                 char c = plano[i].charAt(j);
@@ -258,5 +258,33 @@ public class Plano {
 
     public List<Monstruo> monstruos() {
         return List.copyOf(this.monstruos);
+    }
+
+    /**
+     * Pasa una entidad de una celda a otra.
+     * @param entidad entidad a mover
+     * @param desde   celda donde está ahora
+     * @param hasta   celda a la que va
+     */
+    public void reubicar(Entidad entidad, Posicion desde, Posicion hasta) {
+        if (desde.equals(hasta)) {
+            return;
+        }
+        celda(desde).quitar(entidad);
+        celda(hasta).agregar(entidad);
+    }
+
+    /**
+     * Si algún monstruo guardado en esa celda cambió de posición
+     * (por ejemplo, volvió a la inicial después de atacar), lo pasa a su celda nueva.
+     * @param posicion celda a revisar
+     */
+    public void actualizarCelda(Posicion posicion) {
+        Celda celda = celda(posicion);
+        for (Monstruo monstruo : this.monstruos) {
+            if (celda.contiene(monstruo) && !monstruo.getPosicionActual().equals(posicion)) {
+                reubicar(monstruo, posicion, monstruo.getPosicionActual());
+            }
+        }
     }
 }   

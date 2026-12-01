@@ -118,6 +118,7 @@ public class Partida {
         celdaDestino.agregar(this.heroe);
 
         this.resolverInteracciones(celdaDestino);
+        this.planoActual.actualizarCelda(destino);
         this.heroe.quitarEnergia(this.heroe.efectos().costoDe(terreno));
 
         if (!this.heroe.tieneEnergia() && !this.intentarRevivir()) {
@@ -146,7 +147,14 @@ public class Partida {
         }
         for (Monstruo monstruo : this.planoActual.monstruos()) {
             if (monstruo.getEstado() == EstadoMonstruo.ACTIVO) {
+                Posicion antes = monstruo.getPosicionActual();
                 monstruo.mover(this.planoActual, this.heroe.posicion());
+                this.planoActual.reubicar(monstruo, antes, monstruo.getPosicionActual());
+
+                if (monstruo.getPosicionActual().equals(this.heroe.posicion())) {
+                    this.resolverInteracciones(this.planoActual.celda(this.heroe.posicion()));
+                    this.planoActual.actualizarCelda(this.heroe.posicion());
+                }
             }
         }
     }
@@ -178,14 +186,15 @@ public class Partida {
             if (entidad == this.heroe) {
                 continue;
             }
+            //partida no sabe como se imprime
+            String mensaje = entidad.mensajeDeInteraccion();
+            if (mensaje != null) {
+                this.mensajes.add(mensaje);
+            }
             if (entidad.interaccion(this.heroe, this.agenda)) {
-                //partida no sabe como se imprime
-                String mensaje = entidad.mensajeDeInteraccion();
-                if (mensaje != null) {
-                    this.mensajes.add(mensaje);
-                }
                 celda.quitar(entidad);
             }
+
         }
     }
 
