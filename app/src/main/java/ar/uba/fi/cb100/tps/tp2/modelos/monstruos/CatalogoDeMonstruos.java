@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 
@@ -17,13 +17,16 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
  */
 public class CatalogoDeMonstruos {
 
-    private final Map<String, Function<Posicion, Monstruo>> catalogo = new HashMap<>();
+    private final Map<String, BiFunction<Posicion, Random, Monstruo>> catalogo = new HashMap<>();
 
     //Catalogo con todos los tipos de monstruos del juego.
     public CatalogoDeMonstruos() {
         // (id, constructor)
-        this.catalogo.put("ERRANTE", pos -> new Errante(pos, new Random()));
-        this.catalogo.put("CAZADOR", pos -> new Cazador(pos));
+        this.catalogo.put("ERRANTE", (pos, azar) -> new Errante(pos, azar));
+        this.catalogo.put("CAZADOR", (pos, azar) -> new Cazador(pos));
+        this.catalogo.put("LADRON", (pos, azar) -> new Ladron(pos, azar));
+        this.catalogo.put("DUENDE_DE_BOTIN", (pos, azar) -> new DuendeDeBotin(pos, azar));
+        this.catalogo.put("VELOZ", (pos,azar) -> new Veloz (pos, azar));
     }
 
     /**
@@ -33,25 +36,27 @@ public class CatalogoDeMonstruos {
      * @return un monstruo del tipo indicado en la posición indicada
      * @throws IllegalArgumentException si el id no corresponde a un tipo de monstruo conocido
      */
-    public Monstruo crear(String id, Posicion posicion) {
-        Function<Posicion, Monstruo> tipoDeMonstruo = this.catalogo.get(id);
+    public Monstruo crear(String id, Posicion posicion, Random azar) {
+        BiFunction<Posicion, Random, Monstruo> tipoDeMonstruo = this.catalogo.get(id);
         if (tipoDeMonstruo == null) {
             throw new IllegalArgumentException("Tipo de monstruo desconocido: " + id);
         }
-        return tipoDeMonstruo.apply(posicion);
+
+        if (azar == null) {
+            throw new IllegalArgumentException("Azar nulo");
+        }
+        
+        return tipoDeMonstruo.apply(posicion, azar);
+   
     }
 
-    /**
-     * Sortea un tipo al azar y crea un monstruo nuevo de ese tipo.
-     *
-     * @param azar generador de numeros aleatorios (con semilla, para que sea reproducible)
-     * @return un monstruo nuevo de tipo sorteado
-     */
     public Monstruo crearAlAzar(Random azar, Posicion posicion) {
-        //tomo las claves del catalogo, las ordeno y elijo una al azar. 
-        //Esto asegura que con la misma semilla se obtenga siempre el mismo resultado.
+        if (azar == null) {
+            throw new IllegalArgumentException("Azar nulo");
+
+        }
         List<String> ids = new ArrayList<>(this.catalogo.keySet());
-        Collections.sort(ids); // orden fijo: un HashMap no garantiza orden y la semilla dejaria de reproducir
-        return this.crear(ids.get(azar.nextInt(ids.size())), posicion);
+        Collections.sort(ids);
+        return this.crear(ids.get(azar.nextInt(ids.size())), posicion, azar);
     }
 }
