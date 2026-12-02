@@ -3,7 +3,7 @@
   "dificultad": "DIFICIL",
   "filas": 15,
   "columnas": 20,
-  "semilla": 1,
+  "semilla": null,
   "cofres": 2,
   "monstruos": 2,
   "conSalida": false

@@ -44,7 +44,9 @@ public class GeneradorCarpincho implements GeneradorDeLaberinto{
                               int monstruos, boolean conSalida) { }
     
     //Clase para guardar las ubicaciones de la entrada y salida
-    private record Ubicaciones(int[] entrada, int[] salida) { }
+    private record Ubicaciones(int[] entrada, int[] salida) { 
+        
+    }
 
     /**
      * Genera un plano de la mazmorra a partir de los parametros que recibe.
@@ -394,6 +396,7 @@ public class GeneradorCarpincho implements GeneradorDeLaberinto{
         static Ubicaciones decorar(char[][] grilla, Parametros parametros, Random azar){
             Dificultad dificultad = Dificultad.desdeNombre(parametros.dificultad());
 
+            //Se buscan todas las celdas de piso para ubicar la entrada, salida, cofres y monstruos
             List<int[]> celdasPiso = new ArrayList<>();
             for (int fila = 1; fila < grilla.length - 1; fila++) {
                 for (int col = 1; col < grilla[0].length - 1; col++) {
@@ -471,6 +474,7 @@ public class GeneradorCarpincho implements GeneradorDeLaberinto{
         private static int ubicar(char[][] grilla, List<int[]> libres, char simbolo, int cantidad,
                     int[] entrada, int distanciaMinima) {
             int colocadas = 0;
+            //Se recorren las celdas libres y se ubican los elementos si cumplen con la distancia mínima desde la entrada
             for (int[] celda : libres) {
                 if (colocadas == cantidad) {
                     break;

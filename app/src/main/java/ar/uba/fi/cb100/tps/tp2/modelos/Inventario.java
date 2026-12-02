@@ -26,6 +26,7 @@ public class Inventario {
      * @throws IllegalArgumentException si el tipo es nulo
      */
     public void agregar(Item tipo) {
+        //(tipo, cantidad de items agregados)
         this.agregar(tipo, 1);
     }
 
