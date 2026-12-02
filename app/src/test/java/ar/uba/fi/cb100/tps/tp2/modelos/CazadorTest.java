@@ -3,6 +3,7 @@ package ar.uba.fi.cb100.tps.tp2.modelos;
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Cazador;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -20,6 +21,7 @@ class CazadorTest {
     void avanzarUnaSolaCeldaHaciaElHeroe() {
         Plano plano = planoDePrueba();
         Cazador cazador = new Cazador(new Posicion(1, 3));
+        plano.celda(cazador.getPosicionActual()).agregar(cazador);
 
         cazador.mover(plano, plano.posicionEntrada());
 
@@ -35,9 +37,10 @@ class CazadorTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, Cazador::new);
 
         Cazador cazador = new Cazador(new Posicion(1, 3));
+        plano.celda(cazador.getPosicionActual()).agregar(cazador);
 
         cazador.mover(plano, plano.posicionEntrada());
 
@@ -53,10 +56,11 @@ class CazadorTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, Cazador::new);
 
         Posicion inicial = new Posicion(1, 3);
         Cazador cazador = new Cazador(inicial);
+        plano.celda(cazador.getPosicionActual()).agregar(cazador);
 
         cazador.mover(plano, plano.posicionEntrada());
 
@@ -68,6 +72,8 @@ class CazadorTest {
         Plano plano = planoDePrueba();
         Posicion inicial = new Posicion(1, 3);
         Cazador cazador = new Cazador(inicial);
+        plano.celda(cazador.getPosicionActual()).agregar(cazador);
+
         Posicion heroe = new Posicion(2, 3);
 
         cazador.mover(plano, heroe);
@@ -80,6 +86,8 @@ class CazadorTest {
         Plano plano = planoDePrueba();
         Posicion inicial = new Posicion(1, 3);
         Cazador cazador = new Cazador(inicial);
+        plano.celda(cazador.getPosicionActual()).agregar(cazador);
+
         Heroe heroe = new Heroe(plano.posicionEntrada(), 100);
         Agenda agenda = new Agenda();
 
@@ -95,14 +103,14 @@ class CazadorTest {
     /**
      * Crea un plano con un camino de piso
      */
-    private static Plano  planoDePrueba() {
+    private static Plano planoDePrueba() {
         return new Plano(new String[] {
                 "#####",
                 "#E..#",
                 "#####",
                 "#####",
-                "#####" 
-        }, CofreDePuntos::new);
+                "#####"
+        }, CofreDePuntos::new, Cazador::new);
     }
 
 }
