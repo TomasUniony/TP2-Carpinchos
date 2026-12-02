@@ -3,6 +3,12 @@ package ar.uba.fi.cb100.tps.tp2.modelos;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.GrafoDelPlano;
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Errante;
+
+import java.util.Random;
 
 class GrafoDelPlanoTest {
 
@@ -47,7 +53,7 @@ class GrafoDelPlanoTest {
                 "#####",
                 "#####"
 
-        });
+        }, CofreDePuntos::new, pos -> new Errante(pos, new Random(1)));
 
         GrafoDelPlano grafo = new GrafoDelPlano(plano);
         Posicion origen = new Posicion(1, 1);
@@ -64,7 +70,7 @@ class GrafoDelPlanoTest {
         Posicion intermedia = new Posicion(1, 2);
 
         assertEquals(intermedia, grafo.siguientePosicion(origen, destino));
-        assertEquals(intermedia, grafo.siguientePosicion(origen, destino));
+        assertEquals(intermedia, grafo.siguientePosicion(destino, origen));
 
     }
 
@@ -76,7 +82,7 @@ class GrafoDelPlanoTest {
                 "##.##",
                 "#####",
                 "#####"
-        });
+        }, CofreDePuntos::new, pos -> new Errante(pos, new Random(1)));
 
         GrafoDelPlano grafo = new GrafoDelPlano(plano);
         Posicion origen = new Posicion(1, 1);
@@ -113,7 +119,7 @@ class GrafoDelPlanoTest {
                 "#####",
                 "#####"
 
-        });
+        }, CofreDePuntos::new, pos -> new Errante(pos, new Random(1)));
 
         return new GrafoDelPlano(plano);
     }
@@ -128,7 +134,7 @@ class GrafoDelPlanoTest {
                 "#...#",
                 "#####",
                 "#####"
-        });
+        }, CofreDePuntos::new, pos -> new Errante(pos, new Random(1)));
 
         return new GrafoDelPlano(plano);
 
