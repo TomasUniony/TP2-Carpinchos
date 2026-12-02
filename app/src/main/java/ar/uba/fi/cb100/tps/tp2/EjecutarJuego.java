@@ -1,12 +1,15 @@
 package ar.uba.fi.cb100.tps.tp2;
 
 import java.time.LocalDate;
+import java.util.Scanner;
 
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
+import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
 import ar.uba.fi.cb100.tps.tp2.javalovers.GeneradorJAVALOVERS;
 import ar.uba.fi.cb100.tps.tp2.juego_visual.JuegoVisual;
 import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
+import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaConsola;
 import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
 import ar.uba.fi.cb100.tps.tp2.partida.BucleDeJuego;
 import ar.uba.fi.cb100.tps.tp2.partida.Partida;
@@ -17,6 +20,7 @@ import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
 import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaGrafica;
+import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaPorConsola;
 
 public class EjecutarJuego {
     public static void main(String[] args) {
@@ -29,9 +33,9 @@ public class EjecutarJuego {
             EntradaDeJuego entrada = new EntradaTeclado(juego);
             VistaDeJuego vista = new VistaGrafica(juego);
 
-            //Scanner scanner = new Scanner(System.in);
-            //VistaDeJuego vista = new VistaPorConsola();
-            //EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
+//            Scanner scanner = new Scanner(System.in);
+//            VistaDeJuego vista = new VistaPorConsola();
+//            EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
 
             
 
@@ -47,7 +51,7 @@ public class EjecutarJuego {
                 //GENERADORES
 
                 //partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
-                partida = new Partida(new GeneradorJAVALOVERS(), configuracionPartida);
+                partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
             }
            
 

@@ -17,6 +17,7 @@ public class EntradaConsola implements EntradaDeJuego {
         Map.entry('s', Comando.mover(Direccion.ABAJO)),
         Map.entry('a', Comando.mover(Direccion.IZQUIERDA)),
         Map.entry('d', Comando.mover(Direccion.DERECHA)),
+        Map.entry('e', Comando.accion(Accion.ESPERAR)),
         Map.entry('i', Comando.accion(Accion.ABRIR_INVENTARIO)),
         Map.entry('g', Comando.accion(Accion.GUARDAR)),
         Map.entry('q', Comando.accion(Accion.SALIR)),
