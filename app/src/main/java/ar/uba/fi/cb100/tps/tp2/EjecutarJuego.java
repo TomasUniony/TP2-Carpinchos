@@ -3,7 +3,7 @@ package ar.uba.fi.cb100.tps.tp2;
 import java.time.LocalDate;
 
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
-import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
+import ar.uba.fi.cb100.tps.tp2.javalovers.GeneradorJAVALOVERS;
 import ar.uba.fi.cb100.tps.tp2.juego_visual.JuegoVisual;
 import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
@@ -42,7 +42,10 @@ public class EjecutarJuego {
                     vista.imprimirMensaje("Partida cancelada.");
                     return;
                 }
-                partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
+                //GENERADORES
+
+                //partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
+                partida = new Partida(new GeneradorJAVALOVERS(), configuracionPartida);
             }
            
 

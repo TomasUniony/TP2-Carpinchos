@@ -221,7 +221,7 @@ public class Partida {
             if (mensaje != null) {
                 this.mensajes.add(mensaje);
             }
-            if (entidad.interaccion(this.heroe, this.agenda)) {
+            if (seConsume) {
                 celda.quitar(entidad);
             }
 

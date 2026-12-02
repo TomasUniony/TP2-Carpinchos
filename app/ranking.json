@@ -6,14 +6,44 @@
     "fecha": "2026-12-02"
   },
   {
+    "nombre": "F",
+    "puntaje": 703,
+    "dificultad": "FACIL",
+    "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "Elbarto",
+    "puntaje": 550,
+    "dificultad": "MEDIO",
+    "fecha": "2026-12-02"
+  },
+  {
     "nombre": "José",
     "puntaje": 365,
     "dificultad": "FACIL",
     "fecha": "2026-12-02"
   },
   {
+    "nombre": "facu",
+    "puntaje": 354,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "facu",
+    "puntaje": 340,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
+  },
+  {
     "nombre": "Jose",
     "puntaje": 165,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "21",
+    "puntaje": 144,
     "dificultad": "DIFICIL",
     "fecha": "2026-12-02"
   },
