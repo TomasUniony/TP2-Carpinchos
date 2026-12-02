@@ -6,7 +6,7 @@ import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.configuracion.Dificultad;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
-import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
+import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaConsola;
 import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Alas;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.CapaDeIntangibilidad;
@@ -40,7 +40,7 @@ public class EjecutarModoDePrueba {
         heroe.getInventario().agregar(new PocionDeEnergia(), UNIDADES_POR_ITEM);
 
         VistaDeJuego vista = new VistaPorConsola();
-        EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
+        EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
         new BucleDeJuego(partida, entrada, vista).jugar();
     }
 }

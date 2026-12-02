@@ -33,7 +33,7 @@ public class MenuDeInicio {
                         menuDificultades(configuracionFinal, vista, entrada), configuracionFinal.semilla());
                 case ITEM3 -> configuracionFinal = new Configuracion(
                         configuracionFinal.dificultad(), menuSemilla(configuracionFinal, vista, entrada));
-                case ITEM4 -> mostrarRanking(ranking, vista);
+                case ITEM4 -> mostrarRanking(ranking, vista, entrada);
                 case SALIR -> {
                     vista.imprimirMensaje("\nSaliendo...");
                     return null;
@@ -96,7 +96,8 @@ public class MenuDeInicio {
         return configuracion.dificultad();
     }
 
-    private static void mostrarRanking(Ranking ranking, VistaDeJuego vista) {
+    private static void mostrarRanking(Ranking ranking, VistaDeJuego vista, EntradaDeJuego entrada) {
         vista.imprimirRanking(ranking.mejores(Ranking.CANTIDAD_A_MOSTRAR));
+        entrada.leerComando();
     }
 }

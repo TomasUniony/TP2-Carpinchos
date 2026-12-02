@@ -5,8 +5,9 @@ import java.util.Scanner;
 
 import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
+import ar.uba.fi.cb100.tps.tp2.juego_visual.JuegoVisual;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
-import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
+import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaConsola;
 import ar.uba.fi.cb100.tps.tp2.partida.BucleDeJuego;
 import ar.uba.fi.cb100.tps.tp2.partida.Partida;
 import ar.uba.fi.cb100.tps.tp2.persistencia.GestorJson;
@@ -14,29 +15,41 @@ import ar.uba.fi.cb100.tps.tp2.persistencia.GestorRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.EntradaDeRanking;
 import ar.uba.fi.cb100.tps.tp2.ranking.Ranking;
 import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
-import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaGrafica;
+import ar.uba.fi.cb100.tps.tp2.ventana.vista.VistaPorConsola;
 
 public class EjecutarJuego {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+
         Ranking ranking = GestorRanking.cargar(); //carga los ranking
-        VistaDeJuego vista = new VistaGrafica();
-        EntradaDeJuego entrada = new EntradaTeclado(vista, scanner);
 
-        Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
-        Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(configuracionInicial, ranking, entrada, vista);
+        // Ventana provisional: VistaGrafica la ajusta cuando llega el primer plano.
+        JuegoVisual juego = new JuegoVisual("La fuga de la mazmorra", 10, 10, 48);
+        try {
+            //EntradaDeJuego entrada = new EntradaTeclado(juego);
+            //VistaDeJuego vista = new VistaGrafica(juego);
 
-        if (configuracionPartida == null) { // se eligio salir desde el menu
-            vista.imprimirMensaje("Partida cancelada.");
-            return;
-        }
+            Scanner scanner = new Scanner(System.in);
+            VistaDeJuego vista = new VistaPorConsola();
+            EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
 
-        Partida partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
+            Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
+            Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(configuracionInicial, ranking, entrada, vista);
 
-        new BucleDeJuego(partida, entrada, vista).jugar();
+            if (configuracionPartida == null) { // se eligio salir desde el menu
+                vista.imprimirMensaje("Partida cancelada.");
+                return;
+            }
 
-        if (partida.finalizada()) {
-            registrarEnRanking(ranking, partida.entradaDeRanking(entrada.leerNombre(), LocalDate.now()), vista);
+            Partida partida = new Partida(new GeneradorCarpincho(), configuracionPartida);
+
+
+            new BucleDeJuego(partida, entrada, vista).jugar();
+
+            if (partida.finalizada()) {
+                registrarEnRanking(ranking, partida.entradaDeRanking(entrada.leerNombre(), LocalDate.now()), vista);
+            }
+        } finally {
+            juego.cerrar();
         }
     }
 
