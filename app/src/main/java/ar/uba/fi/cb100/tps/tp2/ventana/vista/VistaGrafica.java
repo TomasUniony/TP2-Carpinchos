@@ -306,7 +306,7 @@ public class VistaGrafica implements VistaDeJuego {
     @Override
     public void imprimirMenuPrincipal(EntradaDeJuego entrada) {
         this.juego.mostrarTexto(
-            "MENÚ PRINCIPAL",
+            "La fuga de la mazmorra",
             "",
             tecla(entrada, Accion.ITEM1) + ") Jugar",
             tecla(entrada, Accion.ITEM2) + ") Dificultades",
