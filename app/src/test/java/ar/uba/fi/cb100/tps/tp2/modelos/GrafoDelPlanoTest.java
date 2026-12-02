@@ -2,6 +2,9 @@ package ar.uba.fi.cb100.tps.tp2.modelos;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import ar.uba.fi.cb100.tps.tp2.estructuras.GrafoDelPlano;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import org.junit.jupiter.api.Test;
 
 class GrafoDelPlanoTest {
@@ -47,7 +50,7 @@ class GrafoDelPlanoTest {
                 "#####",
                 "#####"
 
-        });
+        }, () -> null, posicion -> null);
 
         GrafoDelPlano grafo = new GrafoDelPlano(plano);
         Posicion origen = new Posicion(1, 1);
@@ -64,8 +67,7 @@ class GrafoDelPlanoTest {
         Posicion intermedia = new Posicion(1, 2);
 
         assertEquals(intermedia, grafo.siguientePosicion(origen, destino));
-        assertEquals(intermedia, grafo.siguientePosicion(origen, destino));
-
+        assertEquals(intermedia, grafo.siguientePosicion(destino, origen));
     }
 
     @Test
@@ -76,7 +78,7 @@ class GrafoDelPlanoTest {
                 "##.##",
                 "#####",
                 "#####"
-        });
+        }, () -> null, posicion -> null);
 
         GrafoDelPlano grafo = new GrafoDelPlano(plano);
         Posicion origen = new Posicion(1, 1);
@@ -113,7 +115,7 @@ class GrafoDelPlanoTest {
                 "#####",
                 "#####"
 
-        });
+        }, () -> null, posicion -> null);
 
         return new GrafoDelPlano(plano);
     }
@@ -128,7 +130,7 @@ class GrafoDelPlanoTest {
                 "#...#",
                 "#####",
                 "#####"
-        });
+        }, () -> null, posicion -> null);
 
         return new GrafoDelPlano(plano);
 

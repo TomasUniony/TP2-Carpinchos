@@ -119,6 +119,16 @@ class EfectoTest {
 
     /** Efecto de prueba para poder crear uno con cualquier id. */
     private static Efecto efectoConId(String id) {
-        return new Efecto(id) { };
+        return new Efecto(id) {
+            @Override
+            public String getNombre() {
+                return id;
+            }
+
+            @Override
+            public String descripcion() {
+                return id;
+            }
+        };
     }
 }

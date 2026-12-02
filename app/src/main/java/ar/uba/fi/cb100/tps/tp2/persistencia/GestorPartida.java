@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDeEfecto;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
@@ -68,7 +69,7 @@ public class GestorPartida {
         if (partida.finalizada()) {
             throw new IllegalArgumentException("Una partida terminada no se puede guardar.");
         }
-        escribirTexto(destino, GSON.toJson(aRegistro(partida)));
+        escribirTexto(destino, GSON.toJson(PartidaARegistro(partida)));
     }
 
     public static Partida cargar() {
@@ -84,11 +85,11 @@ public class GestorPartida {
 
     // ---------------------------- Partida -> records ----------------------------
 
-    private static PartidaGuardada aRegistro(Partida partida) {
+    private static PartidaGuardada PartidaARegistro(Partida partida) {
         List<Plano> planos = partida.mazmorra().planos();
         List<PlanoGuardado> planosGuardados = new ArrayList<>();
         for (Plano plano : planos) {
-            planosGuardados.add(aRegistro(plano));
+            planosGuardados.add(PlanoARegistro(plano));
         }
         List<ConexionGuardada> conexiones = new ArrayList<>();
         for (Conexion conexion : partida.mazmorra().conexiones()) {
@@ -111,7 +112,7 @@ public class GestorPartida {
         return new HeroeGuardado(heroe.energia(), heroe.getPuntos(), heroe.posicion(), inventario, efectos);
     }
 
-    private static PlanoGuardado aRegistro(Plano plano) {
+    private static PlanoGuardado PlanoARegistro(Plano plano) {
         String[] filas = new String[plano.cantidadFilas()];
         List<CofreGuardado> cofres = new ArrayList<>();
         for (int f = 0; f < filas.length; f++) {
@@ -119,23 +120,32 @@ public class GestorPartida {
             for (int c = 0; c < plano.cantidadColumna(); c++) {
                 Posicion posicion = new Posicion(f, c);
                 fila.append(posicion.equals(plano.posicionEntrada()) ? 'E' : plano.terreno(posicion).simbolo());
-                agregarCofres(plano, posicion, cofres);
+
+                if (!plano.celda(posicion).estaVacia()) {
+                    agregarCofres(plano, posicion, cofres);
+                }
             }
             filas[f] = fila.toString();
         }
         List<MonstruoGuardado> monstruos = new ArrayList<>();
-        for (Monstruo monstruo : plano.monstruos()) {
-            if (plano.celda(monstruo.getPosicionActual()).contiene(monstruo)) { //un duende atrapado ya no esta en el plano
-                monstruos.add(aRegistro(monstruo));
-            }
-        }
+
+        agregarMonstruos(plano, monstruos);
+
         return new PlanoGuardado(filas, cofres, monstruos);
     }
 
     private static void agregarCofres(Plano plano, Posicion posicion, List<CofreGuardado> cofres) {
         for (Entidad entidad : plano.celda(posicion).contenido()) {
-            if (entidad instanceof Cofre cofre) {
-                cofres.add(new CofreGuardado(posicion, cofre.getNombre()));
+            if (entidad.simbolo() == Cofre.SIMBOLO) {
+                cofres.add(new CofreGuardado(posicion, entidad.getNombre()));
+            }
+        }
+    }
+
+    private static void agregarMonstruos(Plano plano, List<MonstruoGuardado> monstruos) {
+        for (Monstruo monstruo : plano.monstruos()) {
+            if (plano.celda(monstruo.getPosicionActual()).contiene(monstruo)) { //un duende atrapado ya no esta en el plano
+                monstruos.add(aRegistro(monstruo));
             }
         }
     }

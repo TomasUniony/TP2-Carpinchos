@@ -1,6 +1,8 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Cazador;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Errante;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
 
@@ -8,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
+
+import java.util.Random;
 
 class CazadorTest {
 
@@ -35,7 +39,7 @@ class CazadorTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
         Cazador cazador = new Cazador(new Posicion(1, 3));
 
@@ -53,7 +57,7 @@ class CazadorTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
         Posicion inicial = new Posicion(1, 3);
         Cazador cazador = new Cazador(inicial);
@@ -102,7 +106,7 @@ class CazadorTest {
                 "#####",
                 "#####",
                 "#####" 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
     }
 
 }

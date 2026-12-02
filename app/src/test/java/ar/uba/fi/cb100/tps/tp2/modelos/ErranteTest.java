@@ -1,6 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Errante;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
 
@@ -36,7 +37,7 @@ class ErranteTest {
                 "#..##",
                 "#...#",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
         Errante errante = erranteConPosicion(new Posicion(2, 2));
 
@@ -59,7 +60,7 @@ class ErranteTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
         Posicion inicial = new Posicion(1, 1);
         Errante errante = erranteConPosicion(inicial);
@@ -77,7 +78,7 @@ class ErranteTest {
                 "#####",
                 "#####",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
         Errante errante = erranteConPosicion(new Posicion(0, 0));
 
@@ -114,7 +115,7 @@ class ErranteTest {
                 "#####",
                 "#####",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> new Errante(posicion, new Random(1)));
 
     }
 

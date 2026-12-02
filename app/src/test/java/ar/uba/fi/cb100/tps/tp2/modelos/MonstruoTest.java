@@ -1,6 +1,8 @@
 package ar.uba.fi.cb100.tps.tp2.modelos;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.EstadoMonstruo;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -135,7 +137,7 @@ class MonstruoTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, posicion -> monstruoConPosicion(posicion));
     }
 
     /** Crea un monstruo con un destino fijo. */
