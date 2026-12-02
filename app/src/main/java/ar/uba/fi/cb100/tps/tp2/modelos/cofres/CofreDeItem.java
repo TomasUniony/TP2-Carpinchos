@@ -37,4 +37,9 @@ public class CofreDeItem extends Cofre {
     protected String descripcionDelContenido() {
         return "Se obtuvo 1x " + this.item.getNombre();
     }
+
+    @Override
+    public String getNombre() {
+        return "Cofre de " + this.item.getNombre();
+    }
 }

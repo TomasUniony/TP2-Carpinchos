@@ -62,9 +62,11 @@ public class Plano {
 
                     case '#', '.', '~', '^'-> { }  // terreno comun, no hay nada que hacer
 
-                    default->{                      //simbolo desconocido significa error
-                        throw new IllegalArgumentException(
-                            "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                    default-> {
+                        if (terreno == null) {                      //simbolo desconocido significa error
+                            throw new IllegalArgumentException(
+                                    "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                        }
                     }
                 }
 
@@ -268,5 +270,17 @@ public class Plano {
                 reubicar(monstruo, posicion, monstruo.getPosicionActual());
             }
         }
+    }
+
+    /**
+     * Agrega un monstruo que ya existe en su posicion actual (al cargar una partida).
+     * @throws IllegalArgumentException si el monstruo es nulo
+     */
+    public void agregarMonstruo(Monstruo monstruo) {
+        if (monstruo == null) {
+            throw new IllegalArgumentException("El monstruo no puede ser nulo.");
+        }
+        this.monstruos.add(monstruo);
+        celda(monstruo.getPosicionActual()).agregar(monstruo);
     }
 }   

@@ -22,6 +22,7 @@ public enum Tecla {
     ESCAPE(0, 0, "esc"),
     RETROCESO(0, 0, "retroceso"),
     I(0, 0, "i"),
+    G(0, 0, "g"),
     Q(0, 0, "q"),
     NUMERO_1(0, 0, "1"), NUMERO_2(0, 0, "2"), NUMERO_3(0, 0, "3"),
     NUMERO_4(0, 0, "4"), NUMERO_5(0, 0, "5"), NUMERO_6(0, 0, "6"),
@@ -74,6 +75,7 @@ public enum Tecla {
             case KeyEvent.VK_ESCAPE -> ESCAPE;
             case KeyEvent.VK_BACK_SPACE, KeyEvent.VK_Z -> RETROCESO;
             case KeyEvent.VK_I -> I;
+            case KeyEvent.VK_G -> G;
             case KeyEvent.VK_Q -> Q;
             case KeyEvent.VK_1, KeyEvent.VK_NUMPAD1 -> NUMERO_1;
             case KeyEvent.VK_2, KeyEvent.VK_NUMPAD2 -> NUMERO_2;

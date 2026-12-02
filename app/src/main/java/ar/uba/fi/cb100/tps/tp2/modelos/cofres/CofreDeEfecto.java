@@ -43,4 +43,9 @@ public class CofreDeEfecto extends Cofre {
     protected String descripcionDelContenido() {
         return "Se activa el efecto " + this.efecto.getNombre() + " por " + this.duracion + " pasos.";
     }
+
+    @Override
+    public String getNombre() {
+        return "Cofre de " + this.efecto.getNombre();
+    }
 }

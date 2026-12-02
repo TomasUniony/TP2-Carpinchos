@@ -24,4 +24,9 @@ public class CofreDePuntos extends Cofre {
     protected String descripcionDelContenido() {
         return "El cofre está vacío...";
     }
+
+    @Override
+    public String getNombre() {
+        return "Cofre de puntos";
+    }
 }

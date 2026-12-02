@@ -62,6 +62,49 @@ public class Mazmorra {
         validarAlcanzabilidadGlobal();
     }
 
+    /**
+     * Arma la mazmorra con planos y conexiones que ya existen (por ejemplo, al cargar una partida).
+     * @throws IllegalArgumentException si no hay planos o las conexiones son nulas
+     * @throws IllegalStateException si ningun plano tiene salida o la salida no es alcanzable
+     */
+    public Mazmorra(List<Plano> planos, List<Conexion> conexiones) {
+        if (planos == null || planos.isEmpty() || conexiones == null) {
+            throw new IllegalArgumentException("La mazmorra necesita planos y conexiones.");
+        }
+        this.catalogoDeCofres = new CatalogoDeCofres();
+        this.catalogoDeMonstruos = new CatalogoDeMonstruos();
+        this.azar = new Random();
+        this.planos = new ArrayList<>(planos);
+        this.conexiones = new ArrayList<>(conexiones);
+        this.grafoMazmorra = new SimpleWeightedGraph<>(Conexion.class);
+        for (Plano plano : this.planos) {
+            this.grafoMazmorra.addVertex(plano);
+        }
+        for (Conexion conexion : this.conexiones) {
+            this.grafoMazmorra.addEdge(conexion.planoA(), conexion.planoB(), conexion);
+        }
+        this.planoSalida = buscarPlanoConSalida();
+        this.posSalida = this.planoSalida.posicionSalida();
+        validarAlcanzabilidadGlobal();
+    }
+
+    private Plano buscarPlanoConSalida() {
+        for (Plano plano : this.planos) {
+            if (plano.tieneSalida()) {
+                return plano;
+            }
+        }
+        throw new IllegalStateException("La mazmorra debe contener al menos un plano con casilla de salida.");
+    }
+
+    public List<Plano> planos() {
+        return List.copyOf(this.planos);
+    }
+
+    public List<Conexion> conexiones() {
+        return List.copyOf(this.conexiones);
+    }
+
     //genera los planos con el generador, en nuestro caso el GeneradorCarpincho
     private List<Plano> generarPlanos(GeneradorDeLaberinto generador, Configuracion configuracion) {
 

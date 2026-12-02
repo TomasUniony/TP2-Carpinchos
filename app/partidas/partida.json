@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "dificultad": "FACIL",
+  "pasos": 27,
+  "planoActual": 0,
+  "heroe": {
+    "energia": 29,
+    "puntos": 600,
+    "posicion": {
+      "fila": 6,
+      "columna": 38
+    },
+    "inventario": {
+      "POCION_DE_ENERGIA": 2
+    },
+    "efectos": {}
+  },
+  "planos": [
+    {
+      "filas": [
+        "########################################",
+        "#...................#~...~..#.......#.##",
+        "###.#.###.#.#.#####.#.#.#.....#~#.#.#..#",
+        "#..~#.......#.~.#...E.#...#...#.#.#....#",
+        "#.###....##.#.#.#.#...#.#.......#.###.##",
+        "#~..~.....#...#~..#.#.#.........#.~.#.##",
+        "#.#.###~..#####.###.#.#.#.#.###.###.#..#",
+        "#........~..#.......#...#.#.......#.#..#",
+        "#.#####.#.###.#####.###.#...#..##.....##",
+        "#.........#...#.....#...#...........#..#",
+        "#.#...#...#.#.#.###.#.#.###.#.#~#..##.##",
+        "#.........#.....~...#.........#.......##",
+        "#...##..#.#########.###.~.#.#.#~#.###.~#",
+        "#.....~~#.....#~..........#.#..........#",
+        "###.#.#.#...#.#.###.#...#...###.#.######",
+        "#.....#.............~.#.#.........#S.~##",
+        "#.#.#.#.#.#.#~###.#~......#.#.#.#.###.##",
+        "#.............#.....~.....#.........#..#",
+        "#.#.###.#.#.######..###~#.#.#.#.###.#.~#",
+        "#..~.......~#.........#.....#.........##",
+        "#.##.#..#.#.#.##.##.#.#######..##.###..#",
+        "#.......#.....#.....#.....#.....#.....##",
+        "#..####.#.###.#.#.#.#.#.#.#.#...#.######",
+        "#.................#.....#.......~.....##",
+        "########################################"
+      ],
+      "cofres": [
+        {
+          "posicion": {
+            "fila": 3,
+            "columna": 7
+          },
+          "nombre": "Cofre de Enemigos invisibles"
+        },
+        {
+          "posicion": {
+            "fila": 5,
+            "columna": 12
+          },
+          "nombre": "Cofre de Enemigos invisibles"
+        },
+        {
+          "posicion": {
+            "fila": 11,
+            "columna": 3
+          },
+          "nombre": "Cofre de Zapatos de Lava"
+        },
+        {
+          "posicion": {
+            "fila": 11,
+            "columna": 34
+          },
+          "nombre": "Cofre de Monstruos duermen"
+        },
+        {
+          "posicion": {
+            "fila": 12,
+            "columna": 27
+          },
+          "nombre": "Cofre trampa"
+        },
+        {
+          "posicion": {
+            "fila": 19,
+            "columna": 9
+          },
+          "nombre": "Cofre de puntos"
+        },
+        {
+          "posicion": {
+            "fila": 20,
+            "columna": 11
+          },
+          "nombre": "Cofre de Enemigos invisibles"
+        },
+        {
+          "posicion": {
+            "fila": 23,
+            "columna": 9
+          },
+          "nombre": "Cofre de puntos"
+        },
+        {
+          "posicion": {
+            "fila": 23,
+            "columna": 12
+          },
+          "nombre": "Cofre de puntos"
+        }
+      ],
+      "monstruos": [
+        {
+          "nombre": "Veloz",
+          "inicial": {
+            "fila": 3,
+            "columna": 17
+          },
+          "actual": {
+            "fila": 11,
+            "columna": 19
+          },
+          "estado": "ACTIVO"
+        },
+        {
+          "nombre": "Ladrón",
+          "inicial": {
+            "fila": 7,
+            "columna": 18
+          },
+          "actual": {
+            "fila": 7,
+            "columna": 15
+          },
+          "estado": "ACTIVO"
+        },
+        {
+          "nombre": "Ladrón",
+          "inicial": {
+            "fila": 9,
+            "columna": 32
+          },
+          "actual": {
+            "fila": 10,
+            "columna": 34
+          },
+          "estado": "ACTIVO"
+        },
+        {
+          "nombre": "Ladrón",
+          "inicial": {
+            "fila": 13,
+            "columna": 4
+          },
+          "actual": {
+            "fila": 17,
+            "columna": 3
+          },
+          "estado": "ACTIVO"
+        }
+      ]
+    }
+  ],
+  "conexiones": []
+}

@@ -24,6 +24,7 @@ public class EntradaTeclado implements EntradaDeJuego {
         Map.entry(Tecla.IZQUIERDA, Comando.mover(Direccion.IZQUIERDA)),
         Map.entry(Tecla.DERECHA, Comando.mover(Direccion.DERECHA)),
         Map.entry(Tecla.I, Comando.accion(Accion.ABRIR_INVENTARIO)),
+        Map.entry(Tecla.G, Comando.accion(Accion.GUARDAR)),
         Map.entry(Tecla.Q, Comando.accion(Accion.SALIR)),
         Map.entry(Tecla.NUMERO_1, Comando.accion(Accion.ITEM1)),
         Map.entry(Tecla.NUMERO_2, Comando.accion(Accion.ITEM2)),
@@ -34,7 +35,7 @@ public class EntradaTeclado implements EntradaDeJuego {
         Map.entry(Tecla.NUMERO_7, Comando.accion(Accion.ITEM7)),
         Map.entry(Tecla.NUMERO_8, Comando.accion(Accion.ITEM8)),
         Map.entry(Tecla.NUMERO_9, Comando.accion(Accion.ITEM9))
-    );
+        );
 
     private final JuegoVisual juego;
 
