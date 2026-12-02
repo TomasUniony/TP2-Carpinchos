@@ -1,8 +1,26 @@
 [
   {
+    "nombre": "YoNoFui",
+    "puntaje": 947,
+    "dificultad": "FACIL",
+    "fecha": "2026-12-02"
+  },
+  {
     "nombre": "José",
     "puntaje": 365,
     "dificultad": "FACIL",
+    "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "Jose",
+    "puntaje": 165,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "NoseNombres",
+    "puntaje": 128,
+    "dificultad": "DIFICIL",
     "fecha": "2026-12-02"
   }
 ]

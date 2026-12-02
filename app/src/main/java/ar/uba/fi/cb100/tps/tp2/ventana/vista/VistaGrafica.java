@@ -158,7 +158,7 @@ public class VistaGrafica implements VistaDeJuego {
         }
         printEntidades(plano, heroe);
         this.estado = "Energía: " + heroe.energia() + " | Puntos: " + heroe.getPuntos();
-        this.inventario = textoDeInventario(heroe.getInventario());
+        this.inventario = "";
         this.mensajes.clear();
         actualizarBarra();
     }
