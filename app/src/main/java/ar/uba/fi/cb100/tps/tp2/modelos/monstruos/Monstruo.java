@@ -39,6 +39,18 @@ public abstract class Monstruo implements Entidad {
     }
 
     /**
+     * Deja al monstruo en la posicion y el estado de una partida guardada.
+     * @throws IllegalArgumentException si la posicion o el estado son nulos
+     */
+    public void restaurar(Posicion actual, EstadoMonstruo estado) {
+        if (actual == null || estado == null) {
+            throw new IllegalArgumentException("Posicion o estado nulo");
+        }
+        this.posicionActual = actual;
+        this.estado = estado;
+    }
+
+    /**
      * Devuelve la posición actual del monstruo
      * 
      * @return posición actual del monstruo

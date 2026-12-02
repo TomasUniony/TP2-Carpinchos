@@ -35,4 +35,9 @@ public class CofreTrampa extends Cofre {
     protected String descripcionDelContenido() {
         return "BOOOM... Recibiste " + this.danio + " de daño";
     }
+
+    @Override
+    public String getNombre() {
+        return "Cofre trampa";
+    }
 }

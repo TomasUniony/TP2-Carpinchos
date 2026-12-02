@@ -59,4 +59,18 @@ public class CatalogoDeMonstruos {
         Collections.sort(ids);
         return this.crear(ids.get(azar.nextInt(ids.size())), posicion, azar);
     }
+
+    /**
+     * Crea el monstruo cuyo nombre es el indicado (por ejemplo, al cargar una partida).
+     * @throws IllegalArgumentException si ningun monstruo del catalogo tiene ese nombre
+     */
+    public Monstruo crearPorNombre(String nombre, Posicion posicion, Random azar) {
+        for (String id : this.catalogo.keySet()) {
+            Monstruo monstruo = this.crear(id, posicion, azar);
+            if (monstruo.getNombre().equals(nombre)) {
+                return monstruo;
+            }
+        }
+        throw new IllegalArgumentException("Monstruo desconocido: " + nombre);
+    }
 }
