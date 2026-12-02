@@ -38,6 +38,7 @@ public class BucleDeJuego{
             Comando comando = this.entrada.leerComando();
             switch (comando.accion()) {
                 case MOVER -> this.partida.mover(comando.direccion());
+                case ESPERAR -> this.partida.esperar();
                 case ABRIR_INVENTARIO -> usarItem();
                 case GUARDAR -> guardar();
                 case SALIR -> {

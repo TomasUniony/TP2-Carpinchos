@@ -112,6 +112,18 @@ public class Partida {
     }
 
     /**
+     * El heroe espera un turno: no se mueve ni gasta energia, pero pasa el tiempo
+     * (corre la agenda) y los monstruos se mueven. Cuenta como un paso.
+     */
+    public void esperar() {
+        if (this.finalizada()) {
+            return;
+        }
+        this.avanzarPaso();
+        moverMonstruos();
+    }
+
+    /**
      * Mueve al heroe una celda. Si el movimiento no es valido (pared, borde)
      * no cuenta como paso.
      * @param direccion direccion del movimiento (null se ignora)

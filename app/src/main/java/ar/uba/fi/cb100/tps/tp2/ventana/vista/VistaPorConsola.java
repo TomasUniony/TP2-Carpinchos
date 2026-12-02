@@ -126,6 +126,8 @@ public class VistaPorConsola implements VistaDeJuego{
         System.out.print("  ");
         System.out.print("Derecha: " + entrada.descripcionDe(Comando.mover(Direccion.DERECHA)));
         System.out.print("  ");
+        System.out.println("Esperar: " + entrada.descripcionDe(Comando.accion(Accion.ESPERAR)));
+        System.out.print("  ");
         System.out.print("Inventario: " + entrada.descripcionDe(Comando.accion(Accion.ABRIR_INVENTARIO)));
         System.out.print("  ");
         System.out.print("Guardar: " + entrada.descripcionDe(Comando.accion(Accion.GUARDAR)));
