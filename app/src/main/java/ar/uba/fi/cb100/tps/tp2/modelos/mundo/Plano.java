@@ -62,9 +62,11 @@ public class Plano {
 
                     case '#', '.', '~', '^'-> { }  // terreno comun, no hay nada que hacer
 
-                    default->{                      //simbolo desconocido significa error
-                        throw new IllegalArgumentException(
-                            "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                    default-> {
+                        if (terreno == null) {                      //simbolo desconocido significa error
+                            throw new IllegalArgumentException(
+                                    "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                        }
                     }
                 }
 
