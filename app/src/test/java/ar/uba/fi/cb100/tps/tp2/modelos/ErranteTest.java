@@ -7,6 +7,7 @@ import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
 import java.util.List;
 import java.util.Random;
 
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Errante;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,8 +24,14 @@ class ErranteTest {
 
     @Test
     void seMueveSiTieneUnUnicoVecinoTransitable() {
-        Errante errante = erranteConPosicion(new Posicion(1, 1));
-        errante.mover(planoDePrueba(), new Posicion(1, 2));
+        Posicion inicial = new Posicion(1, 1);
+        Errante errante = erranteConPosicion(inicial);
+
+        Plano plano = planoDePrueba();
+        plano.celda(inicial).agregar(errante);
+
+        errante.mover(plano, new Posicion(1, 2));
+
         assertEquals(new Posicion(1, 2), errante.getPosicionActual());
     }
 
@@ -36,9 +43,10 @@ class ErranteTest {
                 "#..##",
                 "#...#",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, ErranteTest::erranteConPosicion);
 
         Errante errante = erranteConPosicion(new Posicion(2, 2));
+        plano.celda(errante.getPosicionActual()).agregar(errante);
 
         List<Posicion> posibles = List.of(
                 new Posicion(1, 2),
@@ -59,10 +67,11 @@ class ErranteTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, ErranteTest::erranteConPosicion);
 
         Posicion inicial = new Posicion(1, 1);
         Errante errante = erranteConPosicion(inicial);
+        plano.celda(inicial).agregar(errante);
 
         errante.mover(plano, plano.posicionEntrada());
 
@@ -77,9 +86,10 @@ class ErranteTest {
                 "#####",
                 "#####",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, ErranteTest::erranteConPosicion);
 
         Errante errante = erranteConPosicion(new Posicion(0, 0));
+        plano.celda(errante.getPosicionActual()).agregar(errante);
 
         errante.mover(plano, plano.posicionEntrada());
 
@@ -94,7 +104,11 @@ class ErranteTest {
         Heroe heroe = new Heroe(new Posicion(1, 1), 100);
         Agenda agenda = new Agenda();
 
-        errante.mover(planoDePrueba(), heroe.posicion());
+        Plano plano = planoDePrueba();
+        plano.celda(inicial).agregar(errante);
+
+        errante.mover(plano, heroe.posicion());
+
         assertEquals(heroe.posicion(), errante.getPosicionActual());
         assertFalse(errante.interaccion(heroe, agenda));
         assertEquals(70, heroe.energia());
@@ -114,7 +128,7 @@ class ErranteTest {
                 "#####",
                 "#####",
                 "#####"
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, ErranteTest::erranteConPosicion);
 
     }
 
