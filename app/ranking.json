@@ -1,44 +1,8 @@
 [
   {
     "nombre": "José",
-    "puntaje": 440,
-    "dificultad": "FACIL",
-    "fecha": "2026-12-02"
-  },
-  {
-    "nombre": "TuMadre",
-    "puntaje": 414,
-    "dificultad": "FACIL",
-    "fecha": "2026-12-02"
-  },
-  {
-    "nombre": "It\u0027s me,Mairo",
     "puntaje": 365,
     "dificultad": "FACIL",
-    "fecha": "2026-12-02"
-  },
-  {
-    "nombre": "q",
-    "puntaje": 313,
-    "dificultad": "FACIL",
-    "fecha": "2026-12-01"
-  },
-  {
-    "nombre": "q",
-    "puntaje": 219,
-    "dificultad": "FACIL",
-    "fecha": "2026-12-01"
-  },
-  {
-    "nombre": "ElPepeIglesias",
-    "puntaje": 156,
-    "dificultad": "FACIL",
-    "fecha": "2026-12-01"
-  },
-  {
-    "nombre": "d",
-    "puntaje": 52,
-    "dificultad": "DIFICIL",
     "fecha": "2026-12-02"
   }
 ]

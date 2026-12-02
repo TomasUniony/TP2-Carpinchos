@@ -35,7 +35,7 @@ import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 public class VistaGrafica implements VistaDeJuego {
 
-    private static final Path CARPETA_POR_DEFECTO = Path.of("src/main/java/ar/uba/fi/cb100/librerias/imagen/imagenes");
+    private static final Path CARPETA_POR_DEFECTO = Path.of("src/recursos/imagenes");
     private static final int MARGEN_ANCHO = 40;   // bordes de la ventana
     private static final int MARGEN_ALTO = 160;   // barra de titulo, barra de abajo y barra de tareas
     private static final int TAMANIO_CELDA_MINIMO = 16;
@@ -354,11 +354,22 @@ public class VistaGrafica implements VistaDeJuego {
         if (entradas.isEmpty()) {
             lineas.add("Todavía no hay partidas registradas.");
         } else {
-            lineas.add(String.format("%-5s %-15s %8s   %-10s %s", "Pos.", "Jugador", "Puntaje", "Dificultad", "Fecha"));
+            lineas.add(String.format(
+                "%-5s %-20s %10s %-15s %-20s",
+                "Pos.", "Jugador", "Puntaje", "Dificultad", "Fecha"
+            ));
+
             for (int i = 0; i < entradas.size(); i++) {
                 EntradaDeRanking e = entradas.get(i);
-                lineas.add(String.format("%-5s %-15s %8s   %-10s %s", (i + 1) + ".", e.nombre(), e.puntaje(),
-                        e.dificultad().nombreDificultad(), e.fecha()));
+
+                lineas.add(String.format(
+                    "%-5s %-20s %10d %-15s %-20s",
+                    (i + 1) + ".",
+                    e.nombre(),
+                    e.puntaje(),
+                    e.dificultad().nombreDificultad(),
+                    e.fecha()
+                ));
             }
         }
         lineas.add("");
