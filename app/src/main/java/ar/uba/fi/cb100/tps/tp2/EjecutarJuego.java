@@ -33,6 +33,8 @@ public class EjecutarJuego {
             //VistaDeJuego vista = new VistaPorConsola();
             //EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
 
+            
+
             Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
             Partida partida = retomarPartidaGuardada(entrada, vista);
 
