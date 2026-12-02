@@ -289,4 +289,16 @@ public class Plano {
             }
         }
     }
+
+    /**
+     * Agrega un monstruo que ya existe en su posicion actual (al cargar una partida).
+     * @throws IllegalArgumentException si el monstruo es nulo
+     */
+    public void agregarMonstruo(Monstruo monstruo) {
+        if (monstruo == null) {
+            throw new IllegalArgumentException("El monstruo no puede ser nulo.");
+        }
+        this.monstruos.add(monstruo);
+        celda(monstruo.getPosicionActual()).agregar(monstruo);
+    }
 }   

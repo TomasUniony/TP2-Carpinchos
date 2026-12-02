@@ -20,6 +20,7 @@ public class Veloz extends Monstruo {
     private static final int DANIO_ATAQUE = 15;
     private static final int TURNOS_DORMIDO = 1;
     private final Random azar;
+    private Long despiertaEn;
 
     /**
      * Crea un monstruo veloz en su posición inicial
@@ -47,7 +48,24 @@ public class Veloz extends Monstruo {
     protected void alAlcanzarAlHeroe(Heroe heroe, Agenda agenda) {
         heroe.quitarEnergia(DANIO_ATAQUE);
         dormir();
-        agenda.programarDentroDe(TURNOS_DORMIDO + 1, this::despertar);
+        programarDespertar(agenda.getPasoActual() + TURNOS_DORMIDO + 1, agenda);
+    }
+
+
+    /** Programa en la agenda el paso en que se despierta (tambien al cargar una partida). */
+    public void programarDespertar(long paso, Agenda agenda) {
+        this.despiertaEn = paso;
+        agenda.programar(paso, this::despertar);
+    }
+
+    @Override
+    public void despertar() {
+        super.despertar();
+        this.despiertaEn = null;
+    }
+
+    public Long despiertaEn() {
+        return this.despiertaEn;
     }
 
     /**

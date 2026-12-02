@@ -169,6 +169,14 @@ public class DuendeDeBotin extends Monstruo {
                 && plano.terreno(destino) != Terreno.PASILLO;
     }
 
+    public Direccion direccionActual() {
+        return this.direccionActual;
+    }
+
+    public void restaurarDireccion(Direccion direccion) {
+        this.direccionActual = direccion;
+    }
+
     /**
     * Devuelve el nombre del monstruo.
     *
