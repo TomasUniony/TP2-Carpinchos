@@ -160,7 +160,7 @@ public class VistaPorConsola implements VistaDeJuego{
     @Override
     public void imprimirMenuPrincipal(EntradaDeJuego entrada) {
         System.out.println("\n=============================");
-        System.out.println("       MENÚ PRINCIPAL        ");
+        System.out.println("       La fuga de la mazmorra        ");
         System.out.println("=============================");
         System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Jugar");
         System.out.println(entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Dificultades");
