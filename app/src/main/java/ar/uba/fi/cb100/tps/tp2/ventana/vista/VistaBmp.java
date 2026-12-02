@@ -33,7 +33,7 @@ public class VistaBmp implements VistaDeJuego {
 
     private static final int TAMANIO_CELDA_POR_DEFECTO = 16;
     private static final int ENERGIA_MAXIMA_INICIAL = 100;
-    private static final Path CARPETA_POR_DEFECTO = Path.of("/home/jose/Escritorio/Algoritmos_II_2026/tps/tp2/TP2-Carpinchos/app/src/main/java/ar/uba/fi/cb100/tps/tp2/salida");
+    private static final Path CARPETA_POR_DEFECTO = Path.of("src/main/java/ar/uba/fi/cb100/tps/tp2/salida");
 
     private static final Color COLOR_PARED     = new Color(45, 45, 55);
     private static final Color COLOR_PISO      = new Color(215, 205, 180);
