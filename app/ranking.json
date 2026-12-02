@@ -16,5 +16,11 @@
     "puntaje": 156,
     "dificultad": "FACIL",
     "fecha": "2026-12-01"
+  },
+  {
+    "nombre": "d",
+    "puntaje": 52,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
   }
 ]

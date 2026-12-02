@@ -108,14 +108,6 @@ public class Plano {
         return this.grilla[posicion.fila()][posicion.columna()].esTransitable();
     }
 
-    //Tiene en cuenta la celda, no solo tiene en cuenta el terreno sino tambíen lo que hay encima
-    private boolean puedeAlojarConexion(Posicion posicion) {
-        Celda celda = this.celda(posicion);
-        return celda.terreno().esLibreParaConexion()
-                && celda.estaVacia()
-                && !posicion.equals(this.posicionEntrada);
-    }
-
     /**
      * Busca una celda libre coincidente entre este plano y otro plano dado. Una celda libre coincidente es aquella que es transitable y está vacía en ambos planos.
      * Si no se encuentra ninguna celda libre coincidente, se intentará abrir una pared en uno de los planos para crear una celda libre coincidente.
@@ -189,16 +181,6 @@ public class Plano {
         public List<Posicion> obtenerCandidatosBordeDerecho() {
             return obtenerCandidatosBorde(cantidadColumna() - 1, cantidadColumna() - 2);
         }
-
-    /**
-     * Indica si la celda en la posición dada es una pared vacía (sin contenido).
-     * @param posicion la posición a verificar
-     * @return true si la celda es una pared vacía, false en caso contrario
-     */
-    private boolean esParedVacia(Posicion posicion) {
-        Celda celda = this.celda(posicion);
-        return celda.terreno() == Terreno.PARED && celda.estaVacia();
-    }
 
     /**
      * Carga una posición candidata al borde del plano.
