@@ -376,4 +376,15 @@ public class VistaGrafica implements VistaDeJuego {
         lineas.add("Apretá cualquier tecla para continuar");
         this.juego.mostrarTexto(lineas.toArray(new String[0]));
     }
+
+    @Override 
+    public void imprimirRetomarPartida(EntradaDeJuego entrada){
+        this.juego.mostrarTexto(
+            "Hay una partida guardada",
+            "",
+            "¿Quieres retomarla? ",
+            "",
+            tecla(entrada, Accion.ITEM1) + ") Cargar Partida",
+            tecla(entrada, Accion.ITEM2) + ") Empezar nueva partida");
+    }
 }

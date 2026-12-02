@@ -21,8 +21,8 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Heroe;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.Cofre;
-import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.efectos.EfectosActivos;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Entidad;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
@@ -268,5 +268,9 @@ public class VistaBmp implements VistaDeJuego {
     @Override
     public void imprimirPedidoDeSemilla() {
         this.consola.imprimirPedidoDeSemilla();
+    }
+    @Override
+    public void imprimirRetomarPartida(EntradaDeJuego entrada){
+        this.consola.imprimirRetomarPartida(entrada);
     }
 }

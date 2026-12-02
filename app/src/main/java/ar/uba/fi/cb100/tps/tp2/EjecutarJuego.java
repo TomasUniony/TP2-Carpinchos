@@ -6,7 +6,6 @@ import ar.uba.fi.cb100.tps.tp2.configuracion.Configuracion;
 import ar.uba.fi.cb100.tps.tp2.generador.GeneradorCarpincho;
 import ar.uba.fi.cb100.tps.tp2.juego_visual.JuegoVisual;
 import ar.uba.fi.cb100.tps.tp2.lectura.Accion;
-import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.lectura.entrada.EntradaTeclado;
 import ar.uba.fi.cb100.tps.tp2.partida.BucleDeJuego;
@@ -65,9 +64,7 @@ public class EjecutarJuego {
         if (!GestorPartida.existe()) {
             return null;
         }
-        vista.imprimirMensaje("Hay una partida guardada. "
-                + entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Retomarla  "
-                + entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Empezar una nueva");
+        vista.imprimirRetomarPartida(entrada);
         if (entrada.leerComando().accion() != Accion.ITEM1) {
             return null;
         }

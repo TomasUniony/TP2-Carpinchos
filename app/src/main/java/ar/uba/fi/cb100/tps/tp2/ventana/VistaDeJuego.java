@@ -21,6 +21,7 @@ public interface VistaDeJuego {
     void imprimirResultado(boolean victoria);
     void imprimirRanking(List<EntradaDeRanking> entradas);
     void imprimirMenuPrincipal(EntradaDeJuego entrada);
+    void imprimirRetomarPartida(EntradaDeJuego entrada);
     void imprimirMenuDificultades(Dificultad actual, EntradaDeJuego entrada);
     void imprimirMenuSemilla(Long actual, EntradaDeJuego entrada);
     void imprimirPedidoDeSemilla();

@@ -195,4 +195,11 @@ public class VistaPorConsola implements VistaDeJuego{
     public void imprimirPedidoDeSemilla() {
         System.out.println("\nInserte la semilla: ");
     }
+
+    @Override 
+    public void imprimirRetomarPartida(EntradaDeJuego entrada){
+        imprimirMensaje("Hay una partida guardada. "
+                + entrada.descripcionDe(Comando.accion(Accion.ITEM1)) + ") Retomarla  "
+                + entrada.descripcionDe(Comando.accion(Accion.ITEM2)) + ") Empezar una nueva");
+    }
 }
