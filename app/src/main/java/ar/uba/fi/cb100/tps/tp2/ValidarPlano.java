@@ -11,7 +11,7 @@ public class ValidarPlano {
 
     private static final String CARPINCHO_SALIDA_FACIL = "carpincho/salida_facil_semilla-1-.json";
     private static final String CARPINCHO_SALIDA_MEDIO = "carpincho/salida_medio_semilla-1-.json";
-    private static final String CARPINCHO_SALIDA_DIFICIL = "carpincho/salida_dificil_semilla-1-.Sjson";
+    private static final String CARPINCHO_SALIDA_DIFICIL = "carpincho/salida_dificil_semilla-1-.json";
 
     private static final String JAVALOVER_SALIDA_FACIL = "javalovers/facil-semilla-1.json";
     private static final String JAVALOVER_SALIDA_MEDIO = "javalovers/medio-semilla-1.json";

@@ -170,7 +170,7 @@ public class GeneradorCarpincho implements GeneradorDeLaberinto{
     /** Traza el laberinto (backtracking con pila) y le abre bifurcaciones. */
     private static final class Trazador{
         private static final double MIN_PORCENTAJE_BIFURCACIONES = 0.15;
-        private static final double MAX_PORCENTAJE_BIFURCACIONES = 0.50;
+        private static final double MAX_PORCENTAJE_BIFURCACIONES = 0.30;
 
         /**
          * Traza el laberinto (backtracking con pila) y le abre bifurcaciones.
