@@ -2,6 +2,8 @@ package ar.uba.fi.cb100.tps.tp2.modelos;
 
 import ar.uba.fi.cb100.tps.tp2.eventos.Agenda;
 import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.Monstruo;
+import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.EstadoMonstruo;
 import ar.uba.fi.cb100.tps.tp2.modelos.cofres.CofreDePuntos;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -78,7 +80,10 @@ class MonstruoTest {
         Posicion inicial = new Posicion(1, 1);
         Monstruo monstruo = monstruoConPosicion(inicial);
 
-        monstruo.mover(planoDePrueba(), new Posicion(1, 3));
+        Plano plano = planoDePrueba();
+        plano.celda(inicial).agregar(monstruo);
+
+        monstruo.mover(plano, new Posicion(1, 3));
 
         assertEquals(new Posicion(1, 2), monstruo.getPosicionActual());
         assertEquals(inicial, monstruo.getPosicionInicial());
@@ -105,6 +110,10 @@ class MonstruoTest {
         Posicion inicial = new Posicion(1, 1);
         Monstruo monstruo = monstruoConPosicion(inicial);
         Heroe heroe = new Heroe(new Posicion(1, 2), 100);
+
+        Plano plano = planoDePrueba();
+        plano.celda(inicial).agregar(monstruo);
+
 
         monstruo.mover(planoDePrueba(), heroe.posicion());
         assertEquals(heroe.posicion(), monstruo.getPosicionActual());
@@ -135,7 +144,7 @@ class MonstruoTest {
                 "#####",
                 "#####"
 
-        }, CofreDePuntos::new);
+        }, CofreDePuntos::new, MonstruoTest::monstruoConPosicion);
     }
 
     /** Crea un monstruo con un destino fijo. */
