@@ -54,6 +54,34 @@ public class Partida {
         this.dificultad = configuracion.dificultad();
     }
 
+    /**
+     * Retoma una partida guardada con piezas que ya existen.
+     * @throws IllegalArgumentException si alguna pieza es nula o los pasos son negativos
+     * SOBRECARGA
+     */
+    public Partida(Mazmorra mazmorra, Plano planoActual, Heroe heroe, Agenda agenda, long pasos, Dificultad dificultad) {
+        if (mazmorra == null || planoActual == null || heroe == null || agenda == null || dificultad == null || pasos < 0) {
+            throw new IllegalArgumentException("Datos de partida invalidos.");
+        }
+        this.mazmorra = mazmorra;
+        this.planoActual = planoActual;
+        this.heroe = heroe;
+        this.agenda = agenda;
+        this.pasos = pasos;
+        this.victoria = false;
+        this.dificultad = dificultad;
+        this.heroe.efectos().avisar(this.mensajes::add);
+        this.planoActual.celda(this.heroe.posicion()).agregar(this.heroe);
+    }
+
+    public Mazmorra mazmorra() {
+        return this.mazmorra;
+    }
+
+    public Dificultad dificultad() {
+        return this.dificultad;
+    }
+
     public boolean finalizada() {
         return this.victoria || !this.heroe.tieneEnergia();
     };
@@ -186,8 +214,10 @@ public class Partida {
             if (entidad == this.heroe) {
                 continue;
             }
-            //partida no sabe como se imprime
-            String mensaje = entidad.mensajeDeInteraccion();
+
+            boolean seConsume = entidad.interaccion(this.heroe, this.agenda); //el mensaje se pide despues de interactuar, si no es el del turno anterior
+            String mensaje = entidad.mensajeDeInteraccion(); //partida no sabe como se imprime
+
             if (mensaje != null) {
                 this.mensajes.add(mensaje);
             }
