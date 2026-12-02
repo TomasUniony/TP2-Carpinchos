@@ -1,7 +1,7 @@
 package ar.uba.fi.cb100.tps.tp2.lectura;
 
 public enum Accion {
-    MOVER(-1), ABRIR_INVENTARIO(-1), SALIR(-1), INVALIDA(-1),
+    MOVER(-1), ABRIR_INVENTARIO(-1), GUARDAR(-1), SALIR(-1), INVALIDA(-1),
     ITEM1(0), ITEM2(1), ITEM3(2), ITEM4(3), ITEM5(4),
     ITEM6(5), ITEM7(6), ITEM8(7), ITEM9(8);
 
