@@ -24,6 +24,7 @@ public class Plano {
         }
 
         this.grilla = new Celda[plano.length][plano[0].length()];
+        this.monstruos = new ArrayList<>();
 
         //se recorre caractero a caracter para llenar todos los datos en un recorrido solo
         for (int i = 0; i < plano.length; i++) {
@@ -32,7 +33,6 @@ public class Plano {
                 throw new IllegalArgumentException("La fila " + i + " es nula o no coincide en columnas.");
             }
 
-            this.monstruos = new ArrayList<>();
 
             for (int j = 0; j < plano[0].length(); j++) {
                 char c = plano[i].charAt(j);
@@ -62,9 +62,11 @@ public class Plano {
 
                     case '#', '.', '~', '^'-> { }  // terreno comun, no hay nada que hacer
 
-                    default->{                      //simbolo desconocido significa error
-                        throw new IllegalArgumentException(
-                            "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                    default-> {
+                        if (terreno == null) {                      //simbolo desconocido significa error
+                            throw new IllegalArgumentException(
+                                    "Simbolo invalido '" + c + "' en fila " + i + ", columna " + j);
+                        }
                     }
                 }
 
@@ -258,5 +260,45 @@ public class Plano {
 
     public List<Monstruo> monstruos() {
         return List.copyOf(this.monstruos);
+    }
+
+    /**
+     * Pasa una entidad de una celda a otra.
+     * @param entidad entidad a mover
+     * @param desde   celda donde está ahora
+     * @param hasta   celda a la que va
+     */
+    public void reubicar(Entidad entidad, Posicion desde, Posicion hasta) {
+        if (desde.equals(hasta)) {
+            return;
+        }
+        celda(desde).quitar(entidad);
+        celda(hasta).agregar(entidad);
+    }
+
+    /**
+     * Si algún monstruo guardado en esa celda cambió de posición
+     * (por ejemplo, volvió a la inicial después de atacar), lo pasa a su celda nueva.
+     * @param posicion celda a revisar
+     */
+    public void actualizarCelda(Posicion posicion) {
+        Celda celda = celda(posicion);
+        for (Monstruo monstruo : this.monstruos) {
+            if (celda.contiene(monstruo) && !monstruo.getPosicionActual().equals(posicion)) {
+                reubicar(monstruo, posicion, monstruo.getPosicionActual());
+            }
+        }
+    }
+
+    /**
+     * Agrega un monstruo que ya existe en su posicion actual (al cargar una partida).
+     * @throws IllegalArgumentException si el monstruo es nulo
+     */
+    public void agregarMonstruo(Monstruo monstruo) {
+        if (monstruo == null) {
+            throw new IllegalArgumentException("El monstruo no puede ser nulo.");
+        }
+        this.monstruos.add(monstruo);
+        celda(monstruo.getPosicionActual()).agregar(monstruo);
     }
 }   

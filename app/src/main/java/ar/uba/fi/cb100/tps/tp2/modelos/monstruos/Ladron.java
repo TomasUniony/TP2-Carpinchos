@@ -6,7 +6,6 @@ import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
 
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -16,6 +15,7 @@ import java.util.Random;
  * Luego regresa a su posición inicial sin quitarle energía al héroe.
  */
 public class Ladron extends Errante {
+    private String robo;
 
     /**
      * Crea un monstruo Ladrón en su posición inicial.
@@ -40,12 +40,19 @@ public class Ladron extends Errante {
     protected void alAlcanzarAlHeroe(Heroe heroe, Agenda agenda) {
         Inventario inventario = heroe.getInventario();
 
+        this.robo = this.getNombre() + " no encontro ningun objeto a robar.";
         if (!inventario.estaVacio()) {
-            List<Item> items = inventario.getItemsOrdenados();
-            inventario.quitar(items.get(0));
+            Item robado = inventario.getItemsOrdenados().get(0);
+            inventario.quitar(robado);
+            this.robo = "Te robó 1x " + robado.getNombre() + ".";
         }
 
         volverAPosicionInicial();
+    }
+
+    @Override
+    protected String descripcionDelAtaque() {
+        return getNombre() + " te alcanzó. " + this.robo + " Volvió a su posición inicial.";
     }
 
     /**

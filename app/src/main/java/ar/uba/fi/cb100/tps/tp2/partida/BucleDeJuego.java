@@ -6,6 +6,7 @@ import ar.uba.fi.cb100.tps.tp2.lectura.Comando;
 import ar.uba.fi.cb100.tps.tp2.lectura.EntradaDeJuego;
 import ar.uba.fi.cb100.tps.tp2.modelos.Inventario;
 import ar.uba.fi.cb100.tps.tp2.modelos.items.Item;
+import ar.uba.fi.cb100.tps.tp2.persistencia.GestorPartida;
 import ar.uba.fi.cb100.tps.tp2.ventana.VistaDeJuego;
 
 public class BucleDeJuego{
@@ -38,6 +39,7 @@ public class BucleDeJuego{
             switch (comando.accion()) {
                 case MOVER -> this.partida.mover(comando.direccion());
                 case ABRIR_INVENTARIO -> usarItem();
+                case GUARDAR -> guardar();
                 case SALIR -> {
                     this.vista.imprimirMensaje("Saliste de la partida.");
                     return;
@@ -51,6 +53,12 @@ public class BucleDeJuego{
         }
         
         this.vista.imprimirResultado(this.partida.victoria());
+    }
+
+    //Guarda la partida y sigue jugando. Si falla el disco, avisa sin cortar el juego.
+    private void guardar() {
+        GestorPartida.guardar(this.partida);
+        this.vista.imprimirMensaje("Partida guardada.");
     }
 
     //Muestra el inventario y usa el item que elija el jugador.

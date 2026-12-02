@@ -20,6 +20,7 @@ public abstract class Monstruo implements Entidad {
     public static final int PRIORIDAD_DE_DIBUJADO = 1;
     private static final String NOMBRE_POR_DEFECTO = "Monstruo";
     private final String nombre;
+    private String mensaje;
 
     /**
      * Crea un monstruo activo en su posición inicial
@@ -35,6 +36,18 @@ public abstract class Monstruo implements Entidad {
         this.posicionActual = posicionInicial;
         this.estado = EstadoMonstruo.ACTIVO;
         this.nombre = NOMBRE_POR_DEFECTO;
+    }
+
+    /**
+     * Deja al monstruo en la posicion y el estado de una partida guardada.
+     * @throws IllegalArgumentException si la posicion o el estado son nulos
+     */
+    public void restaurar(Posicion actual, EstadoMonstruo estado) {
+        if (actual == null || estado == null) {
+            throw new IllegalArgumentException("Posicion o estado nulo");
+        }
+        this.posicionActual = actual;
+        this.estado = estado;
     }
 
     /**
@@ -148,12 +161,33 @@ public abstract class Monstruo implements Entidad {
      */
     @Override
     public boolean interaccion(Heroe heroe, Agenda agenda) {
+        this.mensaje = null; //evita que un monstruo dormido repita el mensaje de su ataque anterior
         if (estado == EstadoMonstruo.ACTIVO) {
             alAlcanzarAlHeroe(heroe, agenda);
+            this.mensaje = descripcionDelAtaque();
         }
 
         return false;
     }
+
+    /**
+     * Describe lo que pasó al alcanzar al héroe. Por defecto, el ataque básico.
+     * Los tipos con otro efecto la redefinen.
+     *
+     * @return descripción para mostrarle al jugador
+     */
+    protected String descripcionDelAtaque() {
+        return getNombre() + " te alcanzó: -" + DANIO_ATAQUE + " de energía. Volvió a su posición inicial.";
+    }
+
+    /**
+     * @return qué pasó en la última interacción, o null si el monstruo estaba dormido
+     */
+    @Override
+    public String mensajeDeInteraccion() {
+        return this.mensaje;
+    }
+
 
     /**
      * Devuelve la prioridad del monstruo al mostrar el plano

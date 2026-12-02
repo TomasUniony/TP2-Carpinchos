@@ -28,6 +28,7 @@ public class DuendeDeBotin extends Monstruo {
     private final Random azar;
     private final CatalogoDeCofres catalogo;
     private Direccion direccionActual;
+    private String recompensa;
 
     /**
      * Crea un duende de botín en su posición inicial
@@ -55,8 +56,14 @@ public class DuendeDeBotin extends Monstruo {
     @Override
     protected void alAlcanzarAlHeroe(Heroe heroe, Agenda agenda) {
         String nombre = RECOMPENSAS[azar.nextInt(RECOMPENSAS.length)];
-        Cofre recompensa = catalogo.crear(nombre);
-        recompensa.interaccion(heroe, agenda);
+        Cofre cofre = catalogo.crear(nombre);
+        cofre.interaccion(heroe, agenda);
+        this.recompensa = cofre.mensajeDeInteraccion();
+    }
+
+    @Override
+    protected String descripcionDelAtaque() {
+        return "Atrapaste al " + getNombre() + ". " + this.recompensa;
     }
 
     /**
@@ -69,13 +76,12 @@ public class DuendeDeBotin extends Monstruo {
      */
     @Override
     public boolean interaccion(Heroe heroe, Agenda agenda) {
-        if (getEstado() != EstadoMonstruo.ACTIVO) {
-            return false;
+        boolean estabaActivo = getEstado() == EstadoMonstruo.ACTIVO;
+        super.interaccion(heroe, agenda); // si estaba activo, da la recompensa y arma el mensaje
+        if (estabaActivo) {
+            dormir();
         }
-
-        alAlcanzarAlHeroe(heroe, agenda);
-        dormir();
-        return true;
+        return estabaActivo;
     }
 
     /**
@@ -161,6 +167,14 @@ public class DuendeDeBotin extends Monstruo {
                 && plano.esTransitable(destino)
                 && plano.terreno(destino) != Terreno.ESCALERA
                 && plano.terreno(destino) != Terreno.PASILLO;
+    }
+
+    public Direccion direccionActual() {
+        return this.direccionActual;
+    }
+
+    public void restaurarDireccion(Direccion direccion) {
+        this.direccionActual = direccion;
     }
 
     /**

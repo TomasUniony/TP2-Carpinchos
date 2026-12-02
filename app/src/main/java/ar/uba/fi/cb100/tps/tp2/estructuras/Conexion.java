@@ -1,6 +1,8 @@
-package ar.uba.fi.cb100.tps.tp2.modelos.mundo;
+package ar.uba.fi.cb100.tps.tp2.estructuras;
 
 
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Plano;
+import ar.uba.fi.cb100.tps.tp2.modelos.mundo.Terreno;
 import org.jgrapht.graph.DefaultWeightedEdge;
 
 import ar.uba.fi.cb100.tps.tp2.modelos.Posicion;

@@ -94,4 +94,18 @@ public class CatalogoDeCofres {
         Collections.sort(nombres); // orden fijo: un HashMap no garantiza orden y la semilla dejaria de reproducir
         return this.crear(nombres.get(azar.nextInt(nombres.size())));
     }
+
+    /**
+     * Crea el cofre cuyo nombre es el indicado (por ejemplo, al cargar una partida).
+     * @throws IllegalArgumentException si ningun cofre del catalogo tiene ese nombre
+     */
+    public Cofre crearPorNombre(String nombre) {
+        for (String id : this.catalogo.keySet()) {
+            Cofre cofre = this.crear(id);
+            if (cofre.getNombre().equals(nombre)) {
+                return cofre;
+            }
+        }
+        throw new IllegalArgumentException("Cofre desconocido: " + nombre);
+    }
 }

@@ -54,6 +54,34 @@ public class Partida {
         this.dificultad = configuracion.dificultad();
     }
 
+    /**
+     * Retoma una partida guardada con piezas que ya existen.
+     * @throws IllegalArgumentException si alguna pieza es nula o los pasos son negativos
+     * SOBRECARGA
+     */
+    public Partida(Mazmorra mazmorra, Plano planoActual, Heroe heroe, Agenda agenda, long pasos, Dificultad dificultad) {
+        if (mazmorra == null || planoActual == null || heroe == null || agenda == null || dificultad == null || pasos < 0) {
+            throw new IllegalArgumentException("Datos de partida invalidos.");
+        }
+        this.mazmorra = mazmorra;
+        this.planoActual = planoActual;
+        this.heroe = heroe;
+        this.agenda = agenda;
+        this.pasos = pasos;
+        this.victoria = false;
+        this.dificultad = dificultad;
+        this.heroe.efectos().avisar(this.mensajes::add);
+        this.planoActual.celda(this.heroe.posicion()).agregar(this.heroe);
+    }
+
+    public Mazmorra mazmorra() {
+        return this.mazmorra;
+    }
+
+    public Dificultad dificultad() {
+        return this.dificultad;
+    }
+
     public boolean finalizada() {
         return this.victoria || !this.heroe.tieneEnergia();
     };
@@ -118,6 +146,7 @@ public class Partida {
         celdaDestino.agregar(this.heroe);
 
         this.resolverInteracciones(celdaDestino);
+        this.planoActual.actualizarCelda(destino);
         this.heroe.quitarEnergia(this.heroe.efectos().costoDe(terreno));
 
         if (!this.heroe.tieneEnergia() && !this.intentarRevivir()) {
@@ -146,7 +175,14 @@ public class Partida {
         }
         for (Monstruo monstruo : this.planoActual.monstruos()) {
             if (monstruo.getEstado() == EstadoMonstruo.ACTIVO) {
+                Posicion antes = monstruo.getPosicionActual();
                 monstruo.mover(this.planoActual, this.heroe.posicion());
+                this.planoActual.reubicar(monstruo, antes, monstruo.getPosicionActual());
+
+                if (monstruo.getPosicionActual().equals(this.heroe.posicion())) {
+                    this.resolverInteracciones(this.planoActual.celda(this.heroe.posicion()));
+                    this.planoActual.actualizarCelda(this.heroe.posicion());
+                }
             }
         }
     }
@@ -178,14 +214,17 @@ public class Partida {
             if (entidad == this.heroe) {
                 continue;
             }
+
+            boolean seConsume = entidad.interaccion(this.heroe, this.agenda); //el mensaje se pide despues de interactuar, si no es el del turno anterior
+            String mensaje = entidad.mensajeDeInteraccion(); //partida no sabe como se imprime
+
+            if (mensaje != null) {
+                this.mensajes.add(mensaje);
+            }
             if (entidad.interaccion(this.heroe, this.agenda)) {
-                //partida no sabe como se imprime
-                String mensaje = entidad.mensajeDeInteraccion();
-                if (mensaje != null) {
-                    this.mensajes.add(mensaje);
-                }
                 celda.quitar(entidad);
             }
+
         }
     }
 
