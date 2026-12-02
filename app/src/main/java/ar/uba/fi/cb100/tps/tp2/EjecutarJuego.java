@@ -25,12 +25,12 @@ public class EjecutarJuego {
         // Ventana provisional: VistaGrafica la ajusta cuando llega el primer plano.
         JuegoVisual juego = new JuegoVisual("La fuga de la mazmorra", 10, 10, 48);
         try {
-            //EntradaDeJuego entrada = new EntradaTeclado(juego);
-            //VistaDeJuego vista = new VistaGrafica(juego);
+            EntradaDeJuego entrada = new EntradaTeclado(juego);
+            VistaDeJuego vista = new VistaGrafica(juego);
 
-            Scanner scanner = new Scanner(System.in);
-            VistaDeJuego vista = new VistaPorConsola();
-            EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
+            //Scanner scanner = new Scanner(System.in);
+            //VistaDeJuego vista = new VistaPorConsola();
+            //EntradaDeJuego entrada = new EntradaConsola(vista, scanner);
 
             Configuracion configuracionInicial = GestorJson.obtenerConfiguracionInicial();
             Configuracion configuracionPartida = MenuDeInicio.mostrarMenu(configuracionInicial, ranking, entrada, vista);
