@@ -52,5 +52,11 @@
     "puntaje": 128,
     "dificultad": "DIFICIL",
     "fecha": "2026-12-02"
+  },
+  {
+    "nombre": "tato",
+    "puntaje": -56,
+    "dificultad": "DIFICIL",
+    "fecha": "2026-12-02"
   }
 ]
