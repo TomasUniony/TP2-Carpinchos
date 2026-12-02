@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import ar.uba.fi.cb100.tps.tp2.ValidadorDePlano;
 import ar.uba.fi.cb100.tps.tp2.estructuras.Conexion;
 import ar.uba.fi.cb100.tps.tp2.modelos.monstruos.CatalogoDeMonstruos;
 import org.jgrapht.Graph;
@@ -138,6 +139,8 @@ public class Mazmorra {
             String entradaPlano = GestorJson.armarJsonEntradaPlano(configuracion.dificultad(), semillaEstePlano, conSalida, cofresEstePlano, monstruosEstePlano);
 
             String stringPlanoSalida = generador.generar(entradaPlano); //genera el plano
+            ValidadorDePlano.validar(stringPlanoSalida);
+
             GestorJson.guardarJson(stringPlanoSalida, i + 1); //guarda el plano
 
             String[] arregloPlano = GestorJson.extraerPlano(stringPlanoSalida); //parsea la respuesta
