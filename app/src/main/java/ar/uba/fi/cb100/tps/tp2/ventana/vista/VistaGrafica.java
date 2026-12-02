@@ -42,7 +42,6 @@ public class VistaGrafica implements VistaDeJuego {
     private static final String TITULO = "La fuga de la mazmorra";
     
 
-    private final VistaDeJuego consola;
     private final Map<Terreno, Path> imagenesDeTerreno = new EnumMap<>(Terreno.class);
     private final Path imagenHeroe;
     private final Path imagenMonstruo;
@@ -63,7 +62,7 @@ public class VistaGrafica implements VistaDeJuego {
      * @throws IllegalArgumentException si la ventana es nula
      */
     public VistaGrafica(JuegoVisual juego) {
-        this(juego, new VistaPorConsola(), CARPETA_POR_DEFECTO);
+        this(juego, CARPETA_POR_DEFECTO);
     }
 
     /**
@@ -73,7 +72,7 @@ public class VistaGrafica implements VistaDeJuego {
      * @throws IllegalArgumentException si la ventana o la consola son nulas
      */
     public VistaGrafica(JuegoVisual juego, VistaDeJuego consola) {
-        this(juego, consola, CARPETA_POR_DEFECTO);
+        this(juego, CARPETA_POR_DEFECTO);
     }
 
     /**
@@ -83,12 +82,11 @@ public class VistaGrafica implements VistaDeJuego {
      * @param carpeta carpeta donde buscar las imagenes
      * @throws IllegalArgumentException si la ventana, la consola o la carpeta son nulas
      */
-    public VistaGrafica(JuegoVisual juego, VistaDeJuego consola, Path carpeta) {
-        if (juego == null || consola == null || carpeta == null) {
+    public VistaGrafica(JuegoVisual juego, Path carpeta) {
+        if (juego == null || carpeta == null) {
             throw new IllegalArgumentException("La ventana, la consola y la carpeta no pueden ser nulas");
         }
         this.juego = juego;
-        this.consola = consola;
         // Se comprueba todo al construir: si falta un PNG, falla ahora y no a mitad de la partida.
         this.imagenHeroe = rutaDe(carpeta, "heroe.png");
         this.imagenMonstruo = rutaDe(carpeta, "monstruo.png");
@@ -152,6 +150,7 @@ public class VistaGrafica implements VistaDeJuego {
     public void imprimirTablero(Plano plano, Heroe heroe) {
         if (plano != this.planoMostrado) { // cambio de plano (escalera o pasillo): se redibuja todo
             quitarPersonajes();
+            //menu tiene dimensiones distintas al plano
             this.juego.redimensionar(plano.cantidadFilas(), plano.cantidadColumna(), tamanioDeCelda(plano));  // ← esta línea
             this.juego.cargar(terrenoDe(plano));
             this.planoMostrado = plano;
@@ -214,7 +213,6 @@ public class VistaGrafica implements VistaDeJuego {
 
     @Override
     public void imprimirMensaje(String mensaje) {
-        this.consola.imprimirMensaje(mensaje);
         this.mensajes.add(mensaje);
         actualizarBarra();
     }
@@ -290,14 +288,16 @@ public class VistaGrafica implements VistaDeJuego {
 
     @Override
     public void imprimirResultado(boolean victoria) {
-        this.consola.imprimirResultado(victoria);
+        if(victoria == true){
+            this.juego.mostrarTexto("Victoria");
+        }else{
+            this.juego.mostrarTexto("Derrota");
+        }
     }
 
     //No muestro los controles
     @Override
-    public void imprimirControles(EntradaDeJuego entradaDeJuego){
-        return;
-    }
+    public void imprimirControles(EntradaDeJuego entradaDeJuego){}
 
     private static String tecla(EntradaDeJuego entrada, Accion accion) {
         return entrada.descripcionDe(Comando.accion(accion));
@@ -306,7 +306,7 @@ public class VistaGrafica implements VistaDeJuego {
     @Override
     public void imprimirMenuPrincipal(EntradaDeJuego entrada) {
         this.juego.mostrarTexto(
-            "La fuga de la mazmorra",
+            TITULO,
             "",
             tecla(entrada, Accion.ITEM1) + ") Jugar",
             tecla(entrada, Accion.ITEM2) + ") Dificultades",
